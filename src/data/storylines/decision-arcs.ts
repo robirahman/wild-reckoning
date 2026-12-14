@@ -3,6 +3,9 @@ import { StatId } from '../../types/stats';
 
 export const DECISION_ARC_STORYLINES: StorylineDefinition[] = [
   // ── The Wounded Stranger (all species) ──
+  // An injured animal of your own kind draws curiosity and caution, not
+  // care: animals don't nurse unrelated strangers. Going closer only means
+  // its scent is known, so later it is a familiar animal nearby.
   {
     id: 'wounded-stranger',
     name: 'The Wounded Stranger',
@@ -18,19 +21,19 @@ export const DECISION_ARC_STORYLINES: StorylineDefinition[] = [
         id: 'wounded-stranger-discover',
         delayMin: 0,
         delayMax: 0,
-        narrativeText: 'The signs of distress reach you before the sight. One of your kind, ahead, struggling. Its body labors with each breath.',
+        narrativeText: 'One of your kind, ahead, lying still where it should be moving. Its body heaves and twitches. The smell coming off it is sour and wrong.',
         statEffects: [],
         consequences: [],
         completionFlag: 'storyline-wounded-stranger-discovered',
         choices: [
           {
             id: 'help',
-            label: 'Help the stranger',
-            description: 'Move closer. Stay near.',
-            narrativeResult: 'You step closer. The injured one flinches, then goes still as your scent registers. You settle nearby, body heat bleeding across the gap between you.',
+            label: 'Go closer',
+            description: 'Close in and take its smell.',
+            narrativeResult: 'You edge in until its smell fills your head: blood, fear, something sour. It jerks, and you jump back. After that you keep your distance and watch it heave.',
             statEffects: [
               { stat: StatId.ADV, amount: -3, duration: 6, label: '-ADV (reduced vigilance)' },
-              { stat: StatId.HEA, amount: -3, duration: 4, label: '-HEA (exhausting care)' },
+              { stat: StatId.HEA, amount: -3, duration: 4, label: '-HEA (time not feeding)' },
             ],
             consequences: [],
             revocable: false,
@@ -38,9 +41,9 @@ export const DECISION_ARC_STORYLINES: StorylineDefinition[] = [
           },
           {
             id: 'ignore',
-            label: 'Move on',
-            description: 'Keep moving. Do not stop.',
-            narrativeResult: 'You turn and walk. Behind you, the injured one\'s breathing: fast, gurgling. Each step you take, quieter.',
+            label: 'Keep away',
+            description: 'Give it a wide berth.',
+            narrativeResult: 'You circle wide of it and keep going. Behind you the sounds of it grow fainter, and then you cannot hear it at all.',
             statEffects: [
               { stat: StatId.ADV, amount: 3, duration: 4, label: '+ADV (self-preservation)' },
             ],
@@ -51,22 +54,22 @@ export const DECISION_ARC_STORYLINES: StorylineDefinition[] = [
         ],
         branchMap: { 'help': 2, 'ignore': 1 },
       },
-      // Step 1: Ignore conclusion (branch target for 'ignore')
+      // Step 1: Keep-away conclusion (branch target for 'ignore')
       {
         id: 'wounded-stranger-forgotten',
         delayMin: 2,
         delayMax: 4,
-        narrativeText: 'Days pass. The smell of that place does not return to you. Whatever happened there is behind you now.',
+        narrativeText: 'You pass near that place again. The smell there is old and faint. Nothing is lying there now.',
         statEffects: [],
         consequences: [],
         completionFlag: 'storyline-wounded-stranger-ignore',
       },
-      // Step 2: Help conclusion (branch target for 'help')
+      // Step 2: Go-closer conclusion (branch target for 'help'): its scent is now familiar
       {
         id: 'wounded-stranger-reunion',
         delayMin: 3,
         delayMax: 6,
-        narrativeText: 'A familiar scent on a trail you use often. The one you stayed with is moving again, upright and feeding. It approaches without alarm, no tension in its gait, no stress smell. You tolerate the closeness.',
+        narrativeText: 'A smell you know, on a trail you use often: the one that was lying still. It is up and feeding now. It lifts its head, takes your scent, and goes back to feeding. Neither of you moves off.',
         statEffects: [
           { stat: StatId.ADV, amount: -5, duration: 8, label: '-ADV (familiar ally nearby)' },
         ],
