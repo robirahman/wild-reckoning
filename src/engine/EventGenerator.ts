@@ -431,8 +431,16 @@ export function resolveChoiceText(
 }
 
 /** Resolve a single event: fill templates, trigger sub-events */
+/** Pick the event's text, or one of its variants. Draws from the RNG only when variants exist. */
+export function pickNarrative(event: GameEvent, rng: { int(min: number, max: number): number }): string {
+  const variants = event.narrativeVariants;
+  if (!variants || variants.length === 0) return event.narrativeText;
+  const i = rng.int(0, variants.length);
+  return i === 0 ? event.narrativeText : variants[i - 1];
+}
+
 function resolveEvent(event: GameEvent, ctx: GenerationContext): ResolvedEvent {
-  const resolvedNarrative = resolveTemplate(event.narrativeText, ctx);
+  const resolvedNarrative = resolveTemplate(pickNarrative(event, ctx.rng), ctx);
   const choices = resolveChoiceText(event.choices, (text) => resolveTemplate(text, ctx));
 
   // Evaluate sub-event triggers

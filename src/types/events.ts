@@ -140,6 +140,18 @@ export interface GameEvent {
   type: EventType;
   category: EventCategory;
   narrativeText: string; // Supports {{template.variables}}
+  /**
+   * Alternative wordings of narrativeText for events that recur. One of
+   * narrativeText or these is picked at random each time the event fires,
+   * so a common event doesn't read the same way every time.
+   */
+  narrativeVariants?: string[];
+  /**
+   * What the animal ate, in the animal's terms ("Acorns", "Cedar browse").
+   * Only events with a foodSource count toward the death screen's top food
+   * source; never derive this label from the event id.
+   */
+  foodSource?: string;
   image?: string;
   statEffects: StatEffect[];
   consequences?: Consequence[];
