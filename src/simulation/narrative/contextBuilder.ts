@@ -116,7 +116,7 @@ export function weatherEntity(label: string, perceivedAs: string): NarrativeEnti
 export function conspecificEntity(
   perceivedAs: string,
   actualIdentity: string,
-  primarySense: 'sight' | 'smell' | 'sound' = 'sight',
+  primarySense: NarrativeEntity['primarySense'] = 'sight',
 ): NarrativeEntity {
   return {
     perceivedAs,

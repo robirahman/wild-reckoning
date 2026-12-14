@@ -128,7 +128,7 @@ export const HERD_ALARM_CONFIG: SocialTriggerConfig = {
     const text = pickContextualText(HERD_ALARM_NARRATIVES, fragmentCtx, ctx.rng);
     return {
       text,
-      entities: [{ perceivedAs: `${allyName}'s alarm snort`, actualIdentity: `${allyName} (herd member) alarm signaling`, wisdomThreshold: 0, primarySense: 'sound', archetype: 'conspecific' as const }],
+      entities: [{ perceivedAs: `${allyName}'s alarm snort`, actualIdentity: `alarm call from ${allyName}, a herd member`, wisdomThreshold: 0, primarySense: 'sound', archetype: 'conspecific' as const }],
       actionDetail: `${allyName} snorts. Tail up, white flash. She bolts. Every deer within earshot reacts.`,
       clinicalDetail: `Herd alarm response initiated by ${allyName}. Conspecific alarm snort detected; flight response triggered.`,
       intensity: 'high',
@@ -577,7 +577,7 @@ export const ALLY_WARNS_CONFIG: SocialTriggerConfig = {
     const allyName = ctx.npcs?.find((n) => n.type === 'ally' && n.alive)?.name ?? 'Your companion';
     return {
       text: `${allyName} freezes mid-step. One ear swiveled hard left. Weight shifting onto hind legs. You know this posture.`,
-      entities: [{ perceivedAs: `${allyName} frozen mid-step, ear swiveled`, actualIdentity: `${allyName} (ally) early warning signal`, wisdomThreshold: 0, primarySense: 'sight', archetype: 'conspecific' as const }],
+      entities: [{ perceivedAs: `${allyName} frozen mid-step, ear swiveled`, actualIdentity: `early warning from ${allyName}, an ally`, wisdomThreshold: 0, primarySense: 'sight', archetype: 'conspecific' as const }],
       actionDetail: `${allyName} freezes. Ear swiveled, weight back. Something that direction.`,
       clinicalDetail: `Ally early warning. ${allyName} detected threat and communicated via body language, preventing direct encounter.`,
       intensity: 'medium',

@@ -13,9 +13,9 @@ import type { EventCategory } from '../../types/events';
 export interface NarrativeEntity {
   /** What the animal perceives: size, color, smell, movement */
   perceivedAs: string;
-  /** What it actually is (for debriefing / clinical review) */
+  /** What it actually is, for the debriefing only: never shown in play */
   actualIdentity: string;
-  /** WIS threshold at which the animal "recognizes" this entity by name */
+  /** WIS at which the animal would know the entity (play text never names it) */
   wisdomThreshold: number;
   /** Sensory modality by which the animal first detects this */
   primarySense: 'sight' | 'smell' | 'sound' | 'touch' | 'vibration';
