@@ -111,9 +111,10 @@ function getReleaseChoices(): SimulationChoice[] {
       modifyOutcome(base) {
         return {
           ...base,
+          // Taking it slowly is gentler on the nerves, and teaches: each smell tested is learned
           statEffects: [
-            { stat: StatId.NOV, amount: 8, duration: 3, label: '+NOV' },
-            { stat: StatId.WIS, amount: -3, duration: 2, label: '-WIS' },
+            { stat: StatId.NOV, amount: 6, duration: 3, label: '+NOV' },
+            { stat: StatId.WIS, amount: 2, label: '+WIS' },
           ],
         };
       },
