@@ -54,8 +54,7 @@ export function compareWithSpecies(speciesId: string, fitness: number): (Species
   const bucket = Math.min(fitness, counts.length - 1);
   const fewer = counts.slice(0, bucket).reduce((a, b) => a + b, 0) / lives;
   const same = (counts[bucket] ?? 0) / lives;
-  // A hair of tolerance so shares on a boundary (0.30 + 0.15) don't fall short in floating point
-  const percentile = fewer + same / 2 + 1e-9;
+  const percentile = fewer + same / 2;
   const letter = fitness === 0 ? 'F'
     : percentile >= 0.9 ? 'A'
     : percentile >= 0.7 ? 'B'
