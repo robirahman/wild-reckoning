@@ -114,13 +114,14 @@ export const GREEN_SEA_TURTLE_CONFIG: SpeciesConfig = {
     matingSeasons: ['spring', 'summer'],
     matingSeasonResetMonth: 'March',
     autoMatingProbability: 0.015,
-    // A male that chases a female through the breeding shallows holds on long
-    // enough to mate about half the time (turtle-male-courtship)
+    // Males return to breed every year or two, more often than females, and a
+    // male that chases females through the breeding shallows mates with at
+    // least one in most seasons (turtle-male-courtship)
     maleCompetition: {
       enabled: true,
-      baseWinProb: 0.5,
-      maxWinProb: 0.5,
-      minWinProb: 0.5,
+      baseWinProb: 0.7,
+      maxWinProb: 0.7,
+      minWinProb: 0.7,
       heaFactor: 0,
       weightReferencePoint: 300,
       weightFactor: 0,
