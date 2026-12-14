@@ -294,10 +294,12 @@ export const createTurnSlice: GameSlice<TurnSlice> = (set, get) => ({
       }
       case 'death': {
         // For species with very low deathChanceMax (long-lived species),
-        // direct death consequences from events get a survival check.
+        // unrolled death consequences from event data get a survival check.
         // This prevents accumulation of rare-but-certain deaths over 500+ turns.
+        // A choice's death roll has already used the species' clamped chance,
+        // so it is not rolled a second time.
         const maxChance = config.predationVulnerability.deathChanceMax;
-        if (maxChance < 0.05 && state.rng.chance(1 - maxChance)) {
+        if (!consequence.rolled && maxChance < 0.05 && state.rng.chance(1 - maxChance)) {
           // Survived — narrow escape
           break;
         }

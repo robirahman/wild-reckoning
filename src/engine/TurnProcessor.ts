@@ -234,7 +234,7 @@ export function resolveTurn(state: GameState): {
           } else {
             // No escape options: resolve immediately with pure RNG
             if (state.rng.chance(prob)) {
-              eventConsequences.push({ type: 'death', cause: dc.cause });
+              eventConsequences.push({ type: 'death', cause: dc.cause, rolled: true });
               deathRollSurvived = false;
             } else {
               deathRollSurvived = true;

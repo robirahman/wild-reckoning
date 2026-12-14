@@ -72,7 +72,8 @@ export type Consequence =
   | { type: 'modify_weight'; amount: number }
   | { type: 'modify_age'; amount: number }
   | { type: 'modify_nutrients'; nutrient: 'minerals' | 'vitamins'; amount: number }
-  | { type: 'death'; cause: string }
+  /** `rolled`: the chance of this death was already rolled (a choice's deathChance), so it applies as is */
+  | { type: 'death'; cause: string; rolled?: boolean }
   | { type: 'trigger_event'; eventId: string }
   | { type: 'start_pregnancy'; offspringCount: number }
   | { type: 'sire_offspring'; offspringCount: number }
