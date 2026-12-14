@@ -7,8 +7,8 @@
 
 ## Simulation and balance
 
-- **Stress read as strength.** STR is "total stress, lower is better", but the mating contest (`computeBuckWinProbability`) and four arctic tern events treat a high value as an advantage.
 - **HOM** (homeostatic strain) is read almost nowhere; it is a gauge, not a mechanic. The physiology model's hypothermia counter is never read.
+- **Young with their mother.** Only the polar bear sets `dependentSurvival`; in the other species, young cannot die while nursing except with their mother or by infanticide, so their real early mortality sits in the post-weaning survival rate. Moving it would make deaths happen when they really do (fawns in their first weeks) without changing totals.
 - **Injuries.** The severity levels' `statEffects` and `worseningChance` are never applied: an injury matters through its count (predator odds, fights) and its healing time, and every unrested injury worsens at a flat 10% a turn. No choice lets the animal rest an injury.
 - **Ecosystem links** (`src/data/ecosystem.ts`) name regions that do not exist (`northern-forest`, `great-lakes-forest`, `appalachian-forest`, `amboseli-basin`, `hudson-bay-coast`, `arctic-sea-ice`, `caribbean-reef`, `atlantic-coast`, `pacific-northwest-river`), so predator–prey population cycles never run where the deer, wolf, polar bear, salmon and turtle live. Predator encounter rates read those populations, so fixing the ids changes balance and needs a recalibration.
 - **Simulation events carry only template tags** (`foraging`, `predator`, ...), not the situation's (`winter`, `wolf`), which limits tag-based art, journal lines and behaviour settings.

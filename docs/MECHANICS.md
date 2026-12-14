@@ -244,7 +244,7 @@ Modifiers are ticked (decremented) each turn in `advanceTurn`. Expired modifiers
 
 Wisdom has diminishing returns: each gain is scaled by `1 - WIS/100` and rounded (`turnSlice.applyStatEffects`), so a young animal learns a lot from its first scares and an old one little from the hundredth. Losses are not scaled.
 
-`STAT_IN_PLAY` in `src/types/stats.ts` lists, for each stat, every place the engine reads it; the stats panel shows the same lines to players. HOM is read almost nowhere, and STR (total stress) is still read as if it were strength in mating contests (see docs/TODO.md).
+`STAT_IN_PLAY` in `src/types/stats.ts` lists, for each stat, every place the engine reads it; the stats panel shows the same lines to players. HOM is read almost nowhere (see docs/TODO.md).
 
 ### Initial Stat Bases (white-tailed deer; each species sets its own `baseStats`)
 
@@ -529,7 +529,7 @@ Resolved in `TurnProcessor.resolveTurn()` when the `attempted-buck-challenge` fl
 prob = baseWinProb
      + HEA × heaFactor
      + (weight - weightReferencePoint) × weightFactor
-     + (STR - 50) × 0.002                 (reads STR as strength; see docs/TODO.md)
+     + max(0, lowStressThreshold - STR) × lowStressFactor   (a calm male's bonus)
      - injuryCount × injuryPenalty
      - parasiteCount × parasitePenalty
 
@@ -679,7 +679,9 @@ For statistics, `categorizeDeathCause` (`src/engine/DeathCauses.ts`) sorts each 
 
 - **Iteroparous species:** offspring that reached adulthood (`matured`). Young still dependent on their mother die with her. Weaned young outlive their parent: when the parent dies, each independent, not-yet-mature offspring rolls its remaining survival with the same model (`resolveIndependentOffspring`), and those that would mature count.
 - **Semelparous species:** the estimated surviving adults from the eggs spawned.
-- **Fathers** count the offspring they sired.
+- **Fathers** count the offspring they sired. A father's young are born after the species' gestation and raised by their mother: they count up from minus the gestation, are weaned on her schedule, and go on with her if the father dies. The father is not told when they die or grow up.
+- **Young with their mother** only die with her or by infanticide, unless the species sets `dependentSurvival`, a per-turn survival while dependent (minus the young-age penalty). The polar bear uses it, since about half of cubs die before weaning, mostly in their mother's poor years.
+- **Breeding intervals.** Species that must rebuild their reserves before breeding again set `restTurnsAfterBirth`: the 'reproductive-rest' flag blocks breeding until that many turns after the last birth. Green sea turtles nest about every three years.
 
 ### Grades
 
