@@ -40,6 +40,8 @@ export interface SimulationContext {
   worldMemory?: WorldMemory;
   /** NPC behavior states (for checking predator intent, etc.) */
   npcBehaviorStates?: Record<string, NPCBehaviorState>;
+  /** How often each event fired recently, keyed by base id (sim templates as sim-<template id>). */
+  recentEvents?: Record<string, number>;
 }
 
 // ── Simulation Choices ──

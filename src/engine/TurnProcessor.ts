@@ -9,14 +9,21 @@ import type { SimulationContext } from '../simulation/events/types';
 import { tickHealth, tickBodyState } from './HealthSystem';
 import { computeBuckWinProbability, determineOffspringCount } from './ReproductionSystem';
 import { getRegionDefinition } from '../data/regions';
+import type { TurnBudget, ScheduledEvents } from './EventBudget';
 
 /**
  * Build the event generation context from game state and delegate to
  * the EventGenerator. Returns the resolved events for this turn.
  */
-export function generateTurnEvents(state: GameState): ResolvedEvent[] {
+export function generateTurnEvents(
+  state: GameState,
+  budget?: TurnBudget & { scheduled: ScheduledEvents },
+  recentEvents?: Record<string, number>,
+): ResolvedEvent[] {
   const currentNode = state.map?.nodes.find(n => n.id === state.map!.currentLocationId);
   return generateEvents({
+    budget,
+    recentEvents,
     animal: state.animal,
     time: state.time,
     behavior: state.behavioralSettings,

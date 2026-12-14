@@ -12,6 +12,8 @@ export const WHITE_TAILED_DEER_CONFIG: SpeciesConfig = {
   metabolismId: 'white-tailed-deer',
   naturalHealingRate: 3,
   attentionBudget: 18,
+  // Busy and quiet months: fawning in late spring, the rut in autumn
+  activityByMonth: { May: 'busy', June: 'busy', October: 'busy', November: 'busy' },
   defaultRegion: 'northern-minnesota',
   defaultRegionDisplayName: 'Northern Minnesota',
 

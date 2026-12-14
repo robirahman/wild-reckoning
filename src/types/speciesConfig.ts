@@ -240,6 +240,12 @@ export interface SpeciesConfig {
   /** Time unit per turn. 'week' = 4 turns/month (default). 'month' = 1 turn/month. */
   turnUnit?: 'week' | 'month' | 'day';
 
+  /** Months when more, or less, happens in this animal's life than usual
+   *  (a rut, a migration, a denning winter). Busy months draw 3–4 events a
+   *  turn and lean toward two choices; quiet months draw 2–3 with one choice.
+   *  Unlisted months are normal (2–4). See engine/EventBudget.ts. */
+  activityByMonth?: Partial<Record<Month, 'quiet' | 'busy'>>;
+
   /** Per-turn passive HEA recovery (0–5). Represents natural healing capacity.
    *  Long-lived species need this to counteract cumulative event-based HEA drain.
    *  Applied each turn as a temporary +HEA modifier when effective HEA is below base. */

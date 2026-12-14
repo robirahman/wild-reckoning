@@ -100,6 +100,13 @@ export const createTurnSlice: GameSlice<TurnSlice> = (set, get) => ({
       if (decayingStats.has(effect.stat) && scaledAmount > 0) {
         scaledAmount = Math.max(1, Math.round(scaledAmount * 0.5));
       }
+      // Wisdom is learned: the more the animal already knows, the less each
+      // new experience adds. Gains shrink with the room left, so Wisdom
+      // levels off in the 80s instead of pinning at 100 within a year.
+      if (effect.stat === StatId.WIS && scaledAmount > 0) {
+        const known = computeEffectiveValue(stats[StatId.WIS]);
+        scaledAmount = Math.round(scaledAmount * Math.max(0, 1 - known / 100));
+      }
       if (scaledAmount === 0) continue;
       const modifier = {
         id: `effect-${state.time.turn}-${effect.stat}-${Math.random().toString(36).slice(2, 6)}`,

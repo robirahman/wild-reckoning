@@ -59,6 +59,8 @@ export const GREEN_SEA_TURTLE_CONFIG: SpeciesConfig = {
   turnUnit: 'month',
   naturalHealingRate: 50,  // Must outpace cumulative event HEA drain over 800+ monthly turns
   attentionBudget: 16,
+  // Busy and quiet months: the summer nesting season
+  activityByMonth: { June: 'busy', July: 'busy', August: 'busy' },
 
   // Well-fed turtles invest fat reserves into immune recovery.
   // Trades 2 lbs/month for +10 HEA when above adult weight (250 lbs).

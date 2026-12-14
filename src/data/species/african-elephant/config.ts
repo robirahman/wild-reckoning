@@ -70,6 +70,8 @@ export const AFRICAN_ELEPHANT_CONFIG: SpeciesConfig = {
     weightCostPerHeal: 20,  // lbs lost per healing turn
   },
   attentionBudget: 22,
+  // Busy and quiet months: the long dry season; the long rains are easy living
+  activityByMonth: { April: 'quiet', May: 'quiet', July: 'busy', August: 'busy', September: 'busy' },
 
   hydration: {
     baseDehydrationRate: 0.3,

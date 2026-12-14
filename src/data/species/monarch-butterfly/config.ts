@@ -48,6 +48,8 @@ export const MONARCH_BUTTERFLY_CONFIG: SpeciesConfig = {
   diseaseDeathChanceAtCritical: 0.15,
   naturalHealingRate: 2,  // Weekly turns; fragile but recovers between events
   attentionBudget: 12,
+  // Busy and quiet months: the spring and autumn migrations; clustered and still through the winter
+  activityByMonth: { March: 'busy', April: 'busy', September: 'busy', October: 'busy', December: 'quiet', January: 'quiet', February: 'quiet' },
 
   predationVulnerability: {
     injuryProbIncrease: 0.10,

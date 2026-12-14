@@ -6,6 +6,7 @@ import { renderAnimalPerspective, toDebriefingEntry } from '../narrative/rendere
 import { detectSituations } from './situations/detector';
 import type { Situation, InteractionTemplate, MatchResult } from './situations/types';
 import { matchTemplates } from './situations/matcher';
+import { noveltyFactor } from '../../engine/EventBudget';
 
 // ── Template Registry (generative event system) ──
 
@@ -146,7 +147,8 @@ export function generateSimulationEvents(ctx: SimulationContext): ResolvedEvent[
   for (const match of templateMatches) {
     const bMult = behaviorMultiplierForTags(match.template.tags, ctx);
     const sMult = stateMultiplierForTags(match.template.tags, ctx);
-    weights.push(Math.max(0, match.weight * bMult * sMult));
+    const novelty = noveltyFactor({ id: `sim-${match.template.id}`, category: match.template.category }, ctx.recentEvents);
+    weights.push(Math.max(0, match.weight * bMult * sMult * novelty));
   }
 
   const results: ResolvedEvent[] = [];

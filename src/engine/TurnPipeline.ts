@@ -21,6 +21,7 @@ import type { ScenarioOutcome } from '../types/scenario';
 import type { TurnRecord } from '../store/slices/types';
 import { StatId, computeEffectiveValue } from '../types/stats';
 import { generateTurnEvents, resolveTurn, buildSimulationContext } from './TurnProcessor';
+import { planTurnBudget, countScheduled, recentEventCounts, noveltyWindow } from './EventBudget';
 import { introduceNPC, introduceAllOfType, incrementEncounter, progressRelationship } from './NPCSystem';
 import { tickStorylines } from './StorylineSystem';
 import { generateAmbientText, synthesizeJournalEntry } from './AmbientTextGenerator';
@@ -89,8 +90,31 @@ export function beginTurn(store: GameStore): boolean {
   tickTerritoryForTurn(store);
 
   state = store.getState();
+  // Storylines first: their steps take their place in this turn's budget
+  const storylineResult = tickStorylines({
+    animal: state.animal,
+    time: state.time,
+    behavior: state.behavioralSettings,
+    config: state.speciesBundle.config,
+    rng: state.rng,
+    npcs: state.npcs,
+    activeStorylines: state.activeStorylines,
+    currentEvents: previousEvents,
+    currentWeather: state.currentWeather ?? undefined,
+    regionDef: getRegionDefinition(state.animal.region),
+    ecosystem: state.ecosystem,
+  });
+
+  const config = state.speciesBundle.config;
+  const budget = planTurnBudget(config, state.time, state.rng, state.turnHistory.length === 0);
+  const recentEvents = recentEventCounts(state.turnHistory, state.time.turn, noveltyWindow(config.turnUnit));
+
   // Legacy and simulation events, deduplicated by category inside the generator
-  const generated = generateTurnEvents(state).map((event) => {
+  const generated = generateTurnEvents(
+    state,
+    { ...budget, scheduled: countScheduled(storylineResult.injectedEvents) },
+    recentEvents,
+  ).map((event) => {
     const image = event.definition.image ?? pickIllustration(event.definition, state.rng);
     return image ? { ...event, definition: { ...event.definition, image } } : event;
   });
@@ -106,20 +130,6 @@ export function beginTurn(store: GameStore): boolean {
   }
 
   state = store.getState();
-  const storylineResult = tickStorylines({
-    animal: state.animal,
-    time: state.time,
-    behavior: state.behavioralSettings,
-    config: state.speciesBundle.config,
-    rng: state.rng,
-    npcs: state.npcs,
-    activeStorylines: state.activeStorylines,
-    currentEvents: previousEvents,
-    currentWeather: state.currentWeather ?? undefined,
-    regionDef: getRegionDefinition(state.animal.region),
-    ecosystem: state.ecosystem,
-  });
-
   const timeSkip: ResolvedEvent[] = state.lastTimeSkip
     ? [timeSkipEvent(state.lastTimeSkip, state.speciesBundle.config, state.time.turn)]
     : [];

@@ -47,6 +47,8 @@ export const GRAY_WOLF_CONFIG: SpeciesConfig = {
 
   diseaseDeathChanceAtCritical: 0.10,
   naturalHealingRate: 2,
+  // Busy and quiet months: breeding in late winter, pups at the den in spring
+  activityByMonth: { February: 'busy', April: 'busy', May: 'busy', June: 'busy' },
 
   predationVulnerability: {
     injuryProbIncrease: 0.04,
