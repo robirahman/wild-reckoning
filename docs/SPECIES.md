@@ -15,30 +15,55 @@ zeros and occasional very high values.
 ## Wild Animals
 
 ### White-tailed Deer (*Odocoileus virginianus*)
-| Parameter | Target | Notes |
-|-----------|--------|-------|
-| Lifespan | 4.5 years (median wild) | Most die by age 5; max ~15y |
-| Adult weight | 100-300 lbs | Does 90-160, bucks 130-300 |
-| r/K type | K-selected | 1-3 fawns/year, high parental investment |
-| Fawn survival | 30-40% to 18 months | Predation, starvation, exposure |
+Northern Minnesota, from about one year old, in simulation mode (physiology, anatomy, harm).
+
+| Parameter | Target | Game (100 lives, cautious play) |
+|-----------|--------|------|
+| Lifespan | Median 3–5 years in hunted northern herds; max ~15–20 | Mean 4.6 y, median 3.8 |
+| Adult weight | Does 90–160 lb, bucks 130–300 | Seasonal cycle; starvation below 40% of a healthy weight |
+| Fawns | 1–3 a year; 30–50% survive their first year | Twins most years; fawns of fathers and mothers treated alike |
+| Offspring reaching adulthood, among breeders | About 2 per sex | Female 2.20, male 2.12 |
+| Causes of death | Hunting leads in Minnesota, then wolves, winter starvation, vehicles | Hunting 36%, predation 18%, starvation 18%, exhaustion 14% |
 | Turn unit | week | |
-| Metabolism | Physiology engine | Winter metabolic depression 25% |
+
+Choices matter: always taking the risky option gives 0.9 offspring reaching adulthood and 59% hunting deaths; always the safe one gives 3.7 but more winter starvation (80 lives each).
+
+### Gray Wolf (*Canis lupus*)
+Northern Minnesota, from 18 months; breeding age 22 months.
+
+| Parameter | Target | Game (400 lives) |
+|-----------|--------|------|
+| Survival | Yearlings and adults 0.65–0.8 a year in Minnesota (Fuller 1989, *Wildlife Monographs* 105; Fuller, Mech & Cochrane 2003) | Mean 5.0 y, median 4.3, 90th percentile 9.3, max 12.8; 94% reach breeding age |
+| Pups | 50–70% survive their first year in good years (Fuller et al. 2003; Mech et al. 2008, *J. Wildl. Dis.*) | ~52% of a mother's pups and 66% of a father's reach about 11 months |
+| Weight | Males ~75–85 lb, females ~60–70 lb (Mech 1974, *Mammalian Species* 37) | 65 lb in March to 80 lb in November |
+| Causes of death | Other wolves 30–40%+ where wolves are naturally regulated (Mech 1977; Cubaynes et al. 2014); people where people are (Fuller 1989; Barber-Meyer et al. 2021) | Other wolves 35%, people 31% (shooting, vehicles, trapping), mange 10%, moose 10%, old age 6% |
+| Offspring reaching adulthood, among breeders | About 2 per sex | Female 2.10, male 2.01 |
+| Turn unit | week | |
 
 ### African Elephant (*Loxodonta africana*)
-| Parameter | Target | Notes |
-|-----------|--------|-------|
-| Lifespan | 65 years (median wild) | Max ~70y |
-| Adult weight | 5,000-14,000 lbs | Cows 6,000, bulls 10,000+ |
-| r/K type | K-selected | 1 calf every 4-5 years |
-| Calf survival | ~58% to maturity | High parental investment |
+East African savanna, from age 3; breeding age 13.
+
+| Parameter | Target | Game (500 lives) |
+|-----------|--------|------|
+| Juvenile mortality | 1–3% a year (Moss 2001, *J. Zool.* 255, Amboseli), higher in droughts (Foley et al. 2008; Dudley et al. 2001) | 0.9% a year at 3–13; 91% reach breeding age |
+| Adult mortality | 1–2% a year in prime adults (Moss 2001) | 0.6–0.9% at 13–45, then rising steeply in the 60s |
+| Lifespan | Max ~70 | Mean 50.3 y, median 59.8, max 72.5 |
+| Calves | First calf at 16–18 at high density, then every 5–9 years (Laws, Parker & Johnstone 1975) | First conception at 13, 8–9 years between calves; ~80% of calves survive their first year |
+| Weight | Bulls keep growing into their 40s (Lee & Moss 1995) | Cows 6,070–6,520 lb over the year; bulls 10,800 to 12,500 lb |
+| Causes of death | Poachers target big-tusked adults (Wittemyer et al. 2014) | Old age 44%, poaching 20%, drought 13%, disease 10%, farmers 4%, lions 4% |
+| Offspring reaching adulthood, among breeders | About 2 per sex | Female 2.12, male 2.27 |
 | Turn unit | month | |
 
 ### Chinook Salmon (*Oncorhynchus tshawytscha*)
-| Parameter | Target | Notes |
-|-----------|--------|-------|
-| Lifespan | 3-5 years | Die after spawning |
-| Adult weight | 10-50 lbs | Ocean phase; kings can reach 60+ |
-| r/K type | r-selected (semelparous) | 4,000-12,000 eggs, ~0.02% survival |
+From 18 months, about six months into ocean life; spawns once and dies.
+
+| Parameter | Target | Game (4,000 lives) |
+|-----------|--------|------|
+| Survival to spawning | Smolt-to-adult return about 1–5%; from six months at sea, 3–5% | 3.9% spawn |
+| River run | 70–90% of adults that start upriver reach the spawning gravel | 86% |
+| Age at spawning | 3–5 years | 3.75–4.9 years |
+| Offspring reaching adulthood, per spawner | About 2 | Hens 1.94–2.06, males 1.98–2.05 (two seed sets) |
+| Causes of death | Marine mammals and fishing at sea; heat, stranding and predators in the river | Seals 36%, sea lions 35%, orcas 14%, fishing 9%, after spawning 4% |
 | Turn unit | week | |
 
 ### Polar Bear (*Ursus maritimus*)
@@ -93,28 +118,37 @@ year). Males mate in the breeding shallows (`turtle-male-courtship`).
 | Turn unit | week | Lineage mode (multi-generational) |
 
 ### Fig Pollinator Wasp (*Pegoscapus mexicanus*)
-| Parameter | Target | Notes |
-|-----------|--------|-------|
-| Lifespan | 1-3 days (adult) | ~48 hours from emergence to death |
-| Adult weight | ~18 μg | Ultra-micro |
-| r/K type | r-selected (semelparous) | ~300 eggs, ~0.3% survival |
-| Turn unit | day (6hr) | Lineage mode |
+From emergence inside the natal fig; six-hour turns.
+
+| Parameter | Target | Game (4,000 lives) |
+|-----------|--------|------|
+| Adult life | 1–3 days outside the fig | Females about 2 days, males about 1.4 |
+| Females | A foundress yields ~100–200 offspring, mostly daughters, so ~1–2% of emerging females must find and enter a receptive fig | 1.6% lay eggs; 2.1 per laying female |
+| Males | Mate inside the natal fig and chew the exit tunnel; most succeed | 84% credited; 2.2 each |
+| Causes of death | Running out of reserves while searching, ants, spiders, birds, the wrong fig | Females: reserves ran out 37%, ants 20%, webs 19%, birds 10% |
+| Turn unit | day (6 hours) | |
 
 ### Common Octopus (*Octopus vulgaris*)
-| Parameter | Target | Notes |
-|-----------|--------|-------|
-| Lifespan | 12-18 months | Die after brooding eggs |
-| Adult weight | 6-22 lbs | |
-| r/K type | r-selected (semelparous) | 100K-500K eggs, ~0.0001% survival |
+From settlement on the reef; spawns once.
+
+| Parameter | Target | Game (4,000 lives) |
+|-----------|--------|------|
+| Survival to spawning | 100,000–500,000 eggs per female and about 2 surviving to breed: if 0.1–1% of paralarvae settle, a settler's odds of spawning are about 1–5% | 2.6% spawn, at 12–14 months, in spring or summer |
+| After spawning | Females guard the eggs without eating for about a month, then die; males decline for weeks after mating | Females live 2–7 weeks after laying (vigil, hatching); males up to six |
+| Offspring reaching adulthood, per spawner | About 2 | Female 2.40, male 2.25 |
+| Causes of death | Fish, morays, dolphins; failure to settle; fishing | Groupers 34%, morays 22%, dolphins 16%, other reef predators 14%, failed to settle 7%, fishing 3% |
 | Turn unit | week | |
 
 ### Honeybee Worker (*Apis mellifera*)
-| Parameter | Target | Notes |
-|-----------|--------|-------|
-| Lifespan | 5-7 weeks (summer) | Winter workers 4-6 months |
-| Adult weight | ~100 mg | |
-| r/K type | N/A (sterile worker) | Fitness = 0 by design |
-| Turn unit | day (6hr) | |
+A summer worker from emergence; six-hour turns. Grading of eusocial species is unchanged pending design (docs/TODO.md).
+
+| Parameter | Target | Game (60 lives) |
+|-----------|--------|------|
+| Lifespan | Summer workers about 3–6 weeks; winter workers 4–6 months | Mean 25 days, median 26, max 48 |
+| Jobs by age | Cleaning and nursing in the first days, comb building and guarding in weeks 2–3, foraging from about day 21 | Same schedule (ages advance by the day); 72% live to forage, first flight at day 22 on average |
+| Causes of death | Foraging predators, stinging in defence, varroa, wear | Kingbirds 35%, stinging 28%, varroa 18%, old age 7% |
+| Fitness | Sterile worker | 0 by design |
+| Turn unit | day (6 hours) | |
 
 ### Arctic Tern (*Sterna paradisaea*)
 | Parameter | Target | Notes |

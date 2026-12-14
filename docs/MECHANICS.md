@@ -681,6 +681,8 @@ For statistics, `categorizeDeathCause` (`src/engine/DeathCauses.ts`) sorts each 
 - **Semelparous species:** the estimated surviving adults from the eggs spawned.
 - **Fathers** count the offspring they sired. A father's young are born after the species' gestation and raised by their mother: they count up from minus the gestation, are weaned on her schedule, and go on with her if the father dies. The father is not told when they die or grow up.
 - **Young with their mother** only die with her or by infanticide, unless the species sets `dependentSurvival`, a per-turn survival while dependent (minus the young-age penalty). The polar bear uses it, since about half of cubs die before weaning, mostly in their mother's poor years.
+- **A father's young carry their mother's risks** where the species sets `siredDependentSurvival` (her death, infanticide), which a mother's own young meet through her events. Young that die while dependent can have their own causes (`dependentDeathCauses`: a tadpole's pool dries out; a froglet is eaten in the leaf litter).
+- **After spawning.** One-time breeders die on the turn they spawn unless the species sets `postSpawnTurns`: a female octopus lives on for weeks guarding her eggs (her brooding and hatching events), a male declines after mating.
 - **Breeding intervals.** Species that must rebuild their reserves before breeding again set `restTurnsAfterBirth`: the 'reproductive-rest' flag blocks breeding until that many turns after the last birth. Green sea turtles nest about every three years.
 
 ### Grades
