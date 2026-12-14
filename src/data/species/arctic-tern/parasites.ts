@@ -9,6 +9,9 @@ export const ARCTIC_TERN_PARASITES: Record<string, ParasiteDefinition> = {
     description: 'A blood parasite transmitted by mosquitoes that infects red blood cells, causing anemia, lethargy, and organ damage. Migratory birds are exposed in temperate stopover sites where mosquitoes breed. Chronic infections reduce flight endurance and can flare during the stress of long migrations.',
     transmissionMethod: 'Bite from infected mosquitoes at temperate stopover sites',
     affectedSpecies: ['arctic-tern'],
+    // Seabirds of the high Arctic and Antarctic carry little malaria, and adults
+    // mostly clear it; it saps endurance far more often than it kills.
+    deathChanceAtCritical: 0.0005,
     stages: [
       {
         severity: 'minor',
@@ -19,34 +22,34 @@ export const ARCTIC_TERN_PARASITES: Record<string, ParasiteDefinition> = {
         ],
         secondaryEffects: [],
         turnDuration: { min: 2, max: 6 },
-        progressionChance: 0.14,
-        remissionChance: 0.10,
+        progressionChance: 0.08,
+        remissionChance: 0.25,
       },
       {
         severity: 'moderate',
         description: 'Anemia is setting in as the parasites destroy your red blood cells. Your endurance has dropped noticeably. Long-distance flight is exhausting, and you struggle to keep up with the flock during migration.',
         statEffects: [
           { stat: StatId.IMM, amount: 16 },
-          { stat: StatId.HEA, amount: -10 },
+          { stat: StatId.HEA, amount: -5 },
           { stat: StatId.HOM, amount: 10 },
         ],
         secondaryEffects: ['anemia', 'reduced flight endurance'],
         turnDuration: { min: 2, max: 5 },
-        progressionChance: 0.10,
-        remissionChance: 0.05,
+        progressionChance: 0.03,
+        remissionChance: 0.20,
       },
       {
         severity: 'severe',
         description: 'Severe anemia and organ damage. Your spleen is enlarged, your liver struggling. You can barely maintain altitude. If this flares during migration, you will fall into the ocean with no land in sight.',
         statEffects: [
           { stat: StatId.IMM, amount: 24 },
-          { stat: StatId.HEA, amount: -20 },
+          { stat: StatId.HEA, amount: -10 },
           { stat: StatId.HOM, amount: 16 },
         ],
         secondaryEffects: ['organ failure risk', 'critical flight impairment'],
         turnDuration: { min: 1, max: 3 },
         progressionChance: 0,
-        remissionChance: 0.02,
+        remissionChance: 0.25,
       },
     ],
   },
@@ -58,6 +61,9 @@ export const ARCTIC_TERN_PARASITES: Record<string, ParasiteDefinition> = {
     description: 'Tiny wingless insects that live on feathers and feed on feather barbs and skin debris. Heavy infestations degrade feather quality, reducing insulation and flight efficiency. Preening helps control them, but stressed or injured birds often cannot keep up with grooming.',
     transmissionMethod: 'Direct contact with infested birds in colony nesting sites',
     affectedSpecies: ['arctic-tern'],
+    // Nearly every tern carries lice; preening keeps them down. They fray
+    // feathers but do not kill a bird outright.
+    deathChanceAtCritical: 0,
     stages: [
       {
         severity: 'minor',
@@ -68,34 +74,34 @@ export const ARCTIC_TERN_PARASITES: Record<string, ParasiteDefinition> = {
         ],
         secondaryEffects: [],
         turnDuration: { min: 3, max: 8 },
-        progressionChance: 0.12,
-        remissionChance: 0.15,
+        progressionChance: 0.08,
+        remissionChance: 0.25,
       },
       {
         severity: 'moderate',
         description: 'The infestation has spread across your body. Feather barbs are ragged and misaligned. Flight is less efficient, costing you more energy per mile. Insulation is compromised in cold conditions.',
         statEffects: [
           { stat: StatId.IMM, amount: 12 },
-          { stat: StatId.HEA, amount: -6 },
+          { stat: StatId.HEA, amount: -3 },
           { stat: StatId.CLI, amount: 8 },
         ],
         secondaryEffects: ['degraded feather quality', 'increased flight cost'],
         turnDuration: { min: 2, max: 5 },
-        progressionChance: 0.08,
-        remissionChance: 0.06,
+        progressionChance: 0.05,
+        remissionChance: 0.20,
       },
       {
         severity: 'severe',
         description: 'Your plumage is severely compromised. Patches of feathers are missing or fragmented. Flight is labored and you are losing body heat rapidly. Waterproofing is failing.',
         statEffects: [
           { stat: StatId.IMM, amount: 18 },
-          { stat: StatId.HEA, amount: -14 },
+          { stat: StatId.HEA, amount: -6 },
           { stat: StatId.CLI, amount: 15 },
         ],
         secondaryEffects: ['critical feather loss', 'waterproofing failure'],
         turnDuration: { min: 1, max: 3 },
         progressionChance: 0,
-        remissionChance: 0.02,
+        remissionChance: 0.15,
       },
     ],
   },

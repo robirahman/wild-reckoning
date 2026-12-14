@@ -1,6 +1,17 @@
 import type { GameEvent } from '../../../types/events';
 import { StatId } from '../../../types/stats';
 
+// Weight effects (modify_weight) are in lb per 100 lb of body weight: for a
+// species without a massType the engine multiplies them by weight / 100, so
+// an amount of 3 is 3% of the tern's body mass (about 3 g).
+// Death odds are literal (see predationVulnerability in config.ts); the
+// engine makes them up to 30% deadlier for a bird under adversity (an adult's
+// risk is about 1.15 times the stated base). (They no longer read STR,
+// total stress, as protection.) Young
+// terns die far more often than adults, mostly of starvation and exhaustion
+// on their first crossings and winters at sea; the hazards marked "young"
+// below carry that extra risk until the age of first breeding.
+
 export const ARCTIC_TERN_EVENTS: GameEvent[] = [
   // ══════════════════════════════════════════════
   //  CHICK/JUVENILE PHASE
@@ -36,7 +47,7 @@ export const ARCTIC_TERN_EVENTS: GameEvent[] = [
       { stat: StatId.HOM, amount: -3, label: '-HOM' },
     ],
     consequences: [
-      { type: 'modify_weight', amount: 0.008 },
+      { type: 'modify_weight', amount: 3 },
     ],
     conditions: [
       { type: 'age_range', max: 3 },
@@ -74,7 +85,7 @@ export const ARCTIC_TERN_EVENTS: GameEvent[] = [
           { stat: StatId.STR, amount: -3, label: '-STR' },
         ],
         consequences: [
-          { type: 'modify_weight', amount: 0.012 },
+          { type: 'modify_weight', amount: 3 },
         ],
         revocable: false,
         style: 'default',
@@ -86,7 +97,7 @@ export const ARCTIC_TERN_EVENTS: GameEvent[] = [
         narrativeResult: 'You dip your beak and snag a small fish from the surface. Your breast feathers stay dry. The fish is thin and goes down fast.',
         statEffects: [],
         consequences: [
-          { type: 'modify_weight', amount: 0.005 },
+          { type: 'modify_weight', amount: 1.5 },
         ],
         revocable: false,
         style: 'default',
@@ -111,7 +122,7 @@ export const ARCTIC_TERN_EVENTS: GameEvent[] = [
       { stat: StatId.TRA, amount: -3, label: '-TRA' },
     ],
     consequences: [
-      { type: 'modify_weight', amount: 0.015 },
+      { type: 'modify_weight', amount: 4 },
     ],
     conditions: [
       { type: 'has_flag', flag: 'has-migrated' },
@@ -135,7 +146,7 @@ export const ARCTIC_TERN_EVENTS: GameEvent[] = [
       { stat: StatId.WIS, amount: 3, duration: 2, label: '+WIS' },
     ],
     consequences: [
-      { type: 'modify_weight', amount: 0.008 },
+      { type: 'modify_weight', amount: 2 },
     ],
     conditions: [
       { type: 'age_range', min: 3 },
@@ -172,7 +183,7 @@ export const ARCTIC_TERN_EVENTS: GameEvent[] = [
         revocable: false,
         style: 'default',
         deathChance: {
-          probability: 0.03,
+          probability: 0.01,
           cause: 'The skua caught you on a low pass. Its heavy beak crushed your skull.',
         },
       },
@@ -188,7 +199,7 @@ export const ARCTIC_TERN_EVENTS: GameEvent[] = [
         revocable: false,
         style: 'default',
         deathChance: {
-          probability: 0.02,
+          probability: 0.004,
           cause: 'The skua broke through the mob and took you off the nest.',
         },
       },
@@ -227,9 +238,8 @@ export const ARCTIC_TERN_EVENTS: GameEvent[] = [
         revocable: false,
         style: 'default',
         deathChance: {
-          probability: 0.04,
+          probability: 0.01,
           cause: 'The gull caught you mid-dive. Its beak closed around your body.',
-          statModifiers: [{ stat: StatId.STR, factor: -0.0005 }],
         },
       },
       {
@@ -275,9 +285,8 @@ export const ARCTIC_TERN_EVENTS: GameEvent[] = [
         revocable: false,
         style: 'default',
         deathChance: {
-          probability: 0.03,
+          probability: 0.004,
           cause: 'The peregrine adjusted its stoop and caught you just above the waves.',
-          statModifiers: [{ stat: StatId.STR, factor: -0.0005 }],
         },
       },
       {
@@ -293,9 +302,8 @@ export const ARCTIC_TERN_EVENTS: GameEvent[] = [
         revocable: false,
         style: 'default',
         deathChance: {
-          probability: 0.06,
+          probability: 0.012,
           cause: 'The peregrine read the turn. Talons closed around your body at full stoop speed.',
-          statModifiers: [{ stat: StatId.STR, factor: -0.0005 }],
         },
       },
     ],
@@ -322,6 +330,20 @@ export const ARCTIC_TERN_EVENTS: GameEvent[] = [
     ],
     consequences: [
       { type: 'set_flag', flag: 'will-migrate' },
+    ],
+    subEvents: [
+      {
+        // The first ocean crossing kills more young terns than anything else
+        eventId: 'tern-first-crossing-death',
+        chance: 0.12,
+        conditions: [{ type: 'age_range', max: 12 }],
+        narrativeText: 'Open water in every direction. The fat under your skin burns away faster than the water passes beneath you. Your wings stop answering.',
+        footnote: '(Exhaustion on the first crossing)',
+        statEffects: [],
+        consequences: [
+          { type: 'death', cause: 'Exhausted on your first ocean crossing. Your wings gave out over open water.' },
+        ],
+      },
     ],
     conditions: [
       { type: 'season', seasons: ['autumn'] },
@@ -353,14 +375,16 @@ export const ARCTIC_TERN_EVENTS: GameEvent[] = [
           { stat: StatId.CLI, amount: -4, label: '-CLI' },
         ],
         consequences: [
-          { type: 'modify_weight', amount: -0.008 },
+          { type: 'modify_weight', amount: -3 },
         ],
         revocable: false,
         style: 'danger',
         deathChance: {
-          probability: 0.05,
+          probability: 0.03,
           cause: 'Wind drove you into the waves. Waterlogged feathers. Could not lift off.',
-          statModifiers: [{ stat: StatId.STR, factor: -0.0008 }],
+          // Storm wrecks kill young, inexperienced birds most: an old hand's
+          // odds are about a third lower than a first-year's
+          statModifiers: [{ stat: StatId.WIS, factor: -0.0001 }],
         },
       },
       {
@@ -372,16 +396,19 @@ export const ARCTIC_TERN_EVENTS: GameEvent[] = [
           { stat: StatId.WIS, amount: 3, label: '+WIS' },
         ],
         consequences: [
-          { type: 'modify_weight', amount: -0.004 },
+          { type: 'modify_weight', amount: -5 },
         ],
         revocable: false,
         style: 'default',
       },
     ],
+    // The ocean crossings, south in autumn and north in spring. (The will-migrate
+    // flag lasts only until the next autumn turn, so it almost never let these fire.)
     conditions: [
-      { type: 'has_flag', flag: 'will-migrate' },
+      { type: 'month', months: ['September', 'October', 'April', 'May'] },
+      { type: 'age_range', min: 3 },
     ],
-    weight: 14,
+    weight: 26,
     cooldown: 4,
     tags: ['migration', 'environmental', 'weather'],
   },
@@ -403,7 +430,7 @@ export const ARCTIC_TERN_EVENTS: GameEvent[] = [
           { stat: StatId.TRA, amount: -3, label: '-TRA' },
         ],
         consequences: [
-          { type: 'modify_weight', amount: 0.004 },
+          { type: 'modify_weight', amount: 1 },
         ],
         revocable: false,
         style: 'default',
@@ -420,7 +447,7 @@ export const ARCTIC_TERN_EVENTS: GameEvent[] = [
       },
     ],
     conditions: [
-      { type: 'has_flag', flag: 'will-migrate' },
+      { type: 'month', months: ['September', 'October'] },  // The southward crossing
       { type: 'age_range', min: 3 },
     ],
     weight: 12,
@@ -450,7 +477,7 @@ export const ARCTIC_TERN_EVENTS: GameEvent[] = [
         revocable: false,
         style: 'default',
         deathChance: {
-          probability: 0.02,
+          probability: 0.005,
           cause: 'Something large moved beneath you in the dark water. A pull from below.',
         },
       },
@@ -464,14 +491,15 @@ export const ARCTIC_TERN_EVENTS: GameEvent[] = [
           { stat: StatId.WIS, amount: 3, label: '+WIS' },
         ],
         consequences: [
-          { type: 'modify_weight', amount: -0.006 },
+          { type: 'modify_weight', amount: -3 },
         ],
         revocable: false,
         style: 'default',
       },
     ],
     conditions: [
-      { type: 'has_flag', flag: 'will-migrate' },
+      { type: 'month', months: ['September', 'October', 'April', 'May'] },  // The ocean crossings
+      { type: 'age_range', min: 3 },
     ],
     weight: 10,
     cooldown: 3,
@@ -555,9 +583,9 @@ export const ARCTIC_TERN_EVENTS: GameEvent[] = [
         statEffects: [
           { stat: StatId.TRA, amount: 2, label: '+TRA' },
         ],
-        consequences: [
-          { type: 'set_flag', flag: 'mated-this-season' },
-        ],
+        // Another male, another fish, later in the summer. (This used to set a
+        // flag that never cleared, so one refusal ended breeding for life.)
+        consequences: [],
         revocable: false,
         style: 'default',
       },
@@ -566,12 +594,13 @@ export const ARCTIC_TERN_EVENTS: GameEvent[] = [
       { type: 'species', speciesIds: ['arctic-tern'] },
       { type: 'season', seasons: ['summer'] },
       { type: 'sex', sex: 'female' },
-      { type: 'age_range', min: 24 },
-      { type: 'no_flag', flag: 'pregnant' },
-      { type: 'no_flag', flag: 'mated-this-season' },
+      { type: 'age_range', min: 36 },  // Terns first breed at 3-4 years
+      { type: 'no_flag', flag: 'eggs-incubating' },
+      { type: 'no_flag', flag: 'chicks-dependent' },
+      { type: 'no_flag', flag: 'mating-complete' },
     ],
-    weight: 8,
-    cooldown: 18,  // ~1.5 years between successful nestings (many fail in real life)
+    weight: 60,
+    cooldown: 1,  // Pairs form at the colony each summer
     tags: ['reproduction', 'social'],
   },
 
@@ -704,6 +733,9 @@ export const ARCTIC_TERN_EVENTS: GameEvent[] = [
         ],
         consequences: [
           { type: 'set_flag', flag: 'courtship-success' },
+          // The display flight is the male's bid for a mate: the engine settles it
+          // next turn on his condition and, if a female takes him, credits the chicks
+          { type: 'set_flag', flag: 'aerial-display' },
         ],
         revocable: false,
         style: 'default',
@@ -722,11 +754,12 @@ export const ARCTIC_TERN_EVENTS: GameEvent[] = [
     conditions: [
       { type: 'sex', sex: 'male' },
       { type: 'season', seasons: ['summer'] },
-      { type: 'age_range', min: 24 },
+      { type: 'age_range', min: 36 },  // Terns first breed at 3-4 years
       { type: 'no_flag', flag: 'mating-complete' },
+      { type: 'no_flag', flag: 'aerial-display' },
     ],
-    weight: 14,
-    cooldown: 3,
+    weight: 120,
+    cooldown: 1,  // A male turned down can display again later in the summer
     tags: ['reproduction', 'mate'],
   },
 
@@ -749,7 +782,7 @@ export const ARCTIC_TERN_EVENTS: GameEvent[] = [
           { stat: StatId.HEA, amount: -3, label: '-HEA' },
         ],
         consequences: [
-          { type: 'modify_weight', amount: -0.005 },
+          { type: 'modify_weight', amount: -2 },
         ],
         revocable: false,
         style: 'default',
@@ -806,7 +839,7 @@ export const ARCTIC_TERN_EVENTS: GameEvent[] = [
       { stat: StatId.CLI, amount: 5, label: '+CLI' },
     ],
     consequences: [
-      { type: 'modify_weight', amount: 0.010 },
+      { type: 'modify_weight', amount: 3 },
     ],
     conditions: [
       { type: 'has_flag', flag: 'has-migrated' },
@@ -837,12 +870,12 @@ export const ARCTIC_TERN_EVENTS: GameEvent[] = [
           { stat: StatId.NOV, amount: 5, label: '+NOV' },
         ],
         consequences: [
-          { type: 'modify_weight', amount: 0.010 },
+          { type: 'modify_weight', amount: 3 },
         ],
         revocable: false,
         style: 'default',
         deathChance: {
-          probability: 0.03,
+          probability: 0.008,
           cause: 'A cable caught your wing and pulled you under the surface.',
         },
       },
@@ -900,7 +933,7 @@ export const ARCTIC_TERN_EVENTS: GameEvent[] = [
           { stat: StatId.WIS, amount: 3, label: '+WIS' },
         ],
         consequences: [
-          { type: 'modify_weight', amount: -0.003 },
+          { type: 'modify_weight', amount: -1 },
         ],
         revocable: false,
         style: 'default',
@@ -985,7 +1018,7 @@ export const ARCTIC_TERN_EVENTS: GameEvent[] = [
       { stat: StatId.HOM, amount: -3, label: '-HOM' },
     ],
     conditions: [
-      { type: 'has_flag', flag: 'will-migrate' },
+      { type: 'month', months: ['September', 'October'] },  // The southward crossing
     ],
     weight: 10,
     cooldown: 4,
@@ -1045,7 +1078,7 @@ export const ARCTIC_TERN_EVENTS: GameEvent[] = [
     category: 'foraging',
     narrativeText: '{{npc.ally.name}} returns from the south, beak full of sand eels. Other terns notice the direction and launch one by one, heading south. You follow. A dense school of sand eels churns just below the surface.',
     statEffects: [{ stat: StatId.WIS, amount: 2, label: '+WIS' }],
-    consequences: [{ type: 'modify_weight', amount: 1 }],
+    consequences: [{ type: 'modify_weight', amount: 2 }],
     choices: [],
     subEvents: [],
     conditions: [
@@ -1130,7 +1163,7 @@ export const ARCTIC_TERN_EVENTS: GameEvent[] = [
           { stat: StatId.HOM, amount: -12, label: '-HOM' },
         ],
         consequences: [
-          { type: 'modify_weight', amount: 0.1 }, // Significant for a bird
+          { type: 'modify_weight', amount: 4 },
           { type: 'modify_population', speciesName: 'Chinook Salmon', amount: -0.05 },
         ],
         revocable: false,
@@ -1145,7 +1178,7 @@ export const ARCTIC_TERN_EVENTS: GameEvent[] = [
           { stat: StatId.HOM, amount: -5, label: '-HOM' },
         ],
         consequences: [
-          { type: 'modify_weight', amount: 0.04 },
+          { type: 'modify_weight', amount: 2 },
         ],
         revocable: false,
         style: 'default',
@@ -1201,18 +1234,30 @@ export const ARCTIC_TERN_EVENTS: GameEvent[] = [
       { stat: StatId.HOM, amount: 8, label: '+HOM' },
     ],
     consequences: [
-      { type: 'modify_weight', amount: -0.010 },
+      { type: 'modify_weight', amount: -8 },
     ],
     subEvents: [
       {
         eventId: 'tern-starvation-death',
-        chance: 0.04,
+        chance: 0.016,
         conditions: [],
         narrativeText: 'Your wings folded mid-flight. You dropped into the water and did not surface.',
         footnote: '(Starvation)',
         statEffects: [],
         consequences: [
           { type: 'death', cause: 'Starvation over open ocean. No fish. No strength to fly.' },
+        ],
+      },
+      {
+        // Young: they have not yet learned where and when the fish come up
+        eventId: 'tern-starvation-death-young',
+        chance: 0.11,
+        conditions: [{ type: 'age_range', max: 35 }],
+        narrativeText: 'You dive and come up empty, again and again. The older birds rise with fish where you find none. Your wingbeats go slack.',
+        footnote: '(Starvation)',
+        statEffects: [],
+        consequences: [
+          { type: 'death', cause: 'Starved at sea, young and thin. The fish were always somewhere else.' },
         ],
       },
     ],
@@ -1245,13 +1290,24 @@ export const ARCTIC_TERN_EVENTS: GameEvent[] = [
     subEvents: [
       {
         eventId: 'tern-skua-ambush-kill',
-        chance: 0.07,
+        chance: 0.006,
         conditions: [],
         narrativeText: 'The skua pinned you on the water and held you under with its feet.',
         footnote: '(Killed by great skua)',
         statEffects: [],
         consequences: [
           { type: 'death', cause: 'Killed by a great skua. Ambushed from behind and drowned.' },
+        ],
+      },
+      {
+        eventId: 'tern-skua-ambush-kill-young',  // Young: slow to read an attack
+        chance: 0.04,
+        conditions: [{ type: 'age_range', max: 35 }],
+        narrativeText: 'You twist too late. The skua is on you before your wings find the air.',
+        footnote: '(Killed by great skua)',
+        statEffects: [],
+        consequences: [
+          { type: 'death', cause: 'Killed by a great skua. Too slow to turn.' },
         ],
       },
     ],
@@ -1276,7 +1332,7 @@ export const ARCTIC_TERN_EVENTS: GameEvent[] = [
     subEvents: [
       {
         eventId: 'tern-fox-kill',
-        chance: 0.05,
+        chance: 0.006,
         conditions: [],
         narrativeText: 'The fox caught you lifting off. Its jaws closed before your wings found air.',
         footnote: '(Killed by arctic fox)',
@@ -1308,7 +1364,7 @@ export const ARCTIC_TERN_EVENTS: GameEvent[] = [
     subEvents: [
       {
         eventId: 'tern-merlin-kill',
-        chance: 0.06,
+        chance: 0.008,
         conditions: [],
         narrativeText: 'The merlin hit you from above at full speed. Its talons pierced your body.',
         footnote: '(Killed by merlin)',
@@ -1317,9 +1373,20 @@ export const ARCTIC_TERN_EVENTS: GameEvent[] = [
           { type: 'death', cause: 'Taken by a merlin during migration. Struck from above at speed.' },
         ],
       },
+      {
+        eventId: 'tern-merlin-kill-young',  // Young: stragglers at the edge of the flock
+        chance: 0.05,
+        conditions: [{ type: 'age_range', max: 35 }],
+        narrativeText: 'You lag at the edge of the flock. Something small and fast drops onto the straggler, and the straggler is you.',
+        footnote: '(Killed by merlin)',
+        statEffects: [],
+        consequences: [
+          { type: 'death', cause: 'Taken by a merlin at the edge of the flock. Talons through your back.' },
+        ],
+      },
     ],
     conditions: [
-      { type: 'has_flag', flag: 'will-migrate' },
+      { type: 'month', months: ['September', 'October', 'April', 'May'] },  // The ocean crossings
     ],
     weight: 10,
     cooldown: 4,
@@ -1342,7 +1409,7 @@ export const ARCTIC_TERN_EVENTS: GameEvent[] = [
     ],
     conditions: [
       { type: 'no_parasite', parasiteId: 'avian-malaria' },
-      { type: 'season', seasons: ['summer'] },
+      { type: 'month', months: ['September', 'October', 'April', 'May'] },  // Stopovers on migration
     ],
     cooldown: 9999,
     weight: 3,

@@ -116,9 +116,12 @@ year). Males mate in the breeding shallows (`turtle-male-courtship`).
 ### Arctic Tern (*Sterna paradisaea*)
 | Parameter | Target | Notes |
 |-----------|--------|-------|
-| Lifespan | 25-35 years (median ~30y) | Longest migration of any bird |
+| Survival to breeding age | ~30% from the game start (fledgling, 3 months) to age 3 | Survival from just after hatching to one year 0.12 (Iceland; Petersen, cited in Mallory et al. 2018); 30-40% of fledglings recruit |
+| Adult survival | ~0.88 a year | 0.883 in Nunavut (Mallory et al. 2018, Polar Research); 0.82-0.875 in older UK studies; >0.89 at three Gulf of Maine colonies (Devlin et al. 2008) |
+| Lifespan | Adults: median ~9 years; a few 30+ (record ~34) | Old age is a small share of deaths; most adults die at sea (starvation, storms, exhaustion) or to predators |
+| Breeding | First at 3-4 years; 1-3 eggs, usually 2; 0.5-0.8 fledglings per pair per year | Both parents raise the chicks |
 | Adult weight | 86-127g (3-4 oz) | |
-| r/K type | K-selected | 1-3 chicks/year, ~35% survival to maturity |
+| r/K type | K-selected | |
 | Turn unit | month | |
 
 ### Poison Dart Frog (*Oophaga pumilio*)
