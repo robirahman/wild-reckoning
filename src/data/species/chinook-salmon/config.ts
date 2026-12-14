@@ -96,8 +96,8 @@ export const CHINOOK_SALMON_CONFIG: SpeciesConfig = {
     // Offspring counted are those expected to return and spawn themselves: about
     // 2 per spawner (stable run) from ~10-18K eggs, i.e. ~0.015% egg-to-spawner
     // survival; the redd (nest-quality flags) moves it from half to 1.5x.
-    eggSurvivalBase: 0.00011,
-    eggSurvivalWisFactor: 0.0000018,
+    eggSurvivalBase: 0.00013,
+    eggSurvivalWisFactor: 0.0000021,
     spawningMigrationFlag: 'spawning-migration-begun',
     spawningGroundsFlag: 'reached-spawning-grounds',
     spawningCompleteFlag: 'spawning-complete',

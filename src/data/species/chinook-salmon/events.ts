@@ -120,7 +120,7 @@ export const CHINOOK_SALMON_EVENTS: GameEvent[] = [
         revocable: false,
         style: 'default',
         deathChance: {
-          probability: 0.045,
+          probability: 0.038,
           cause: 'Caught by a harbor seal.',
           statModifiers: [{ stat: StatId.HEA, factor: -0.0003 }],
         },
@@ -136,7 +136,7 @@ export const CHINOOK_SALMON_EVENTS: GameEvent[] = [
         revocable: false,
         style: 'danger',
         deathChance: {
-          probability: 0.09,
+          probability: 0.08,
           cause: 'The seal followed you into the darkness.',
           statModifiers: [{ stat: StatId.HEA, factor: -0.0003 }],
         },
@@ -168,7 +168,7 @@ export const CHINOOK_SALMON_EVENTS: GameEvent[] = [
         revocable: false,
         style: 'default',
         deathChance: {
-          probability: 0.035,
+          probability: 0.03,
           cause: 'An orca picked you out of the scattering school.',
           statModifiers: [{ stat: StatId.HEA, factor: -0.0003 }],
         },
@@ -182,7 +182,7 @@ export const CHINOOK_SALMON_EVENTS: GameEvent[] = [
         revocable: false,
         style: 'danger',
         deathChance: {
-          probability: 0.08,
+          probability: 0.07,
           cause: 'The orca drove through the school and took you.',
           statModifiers: [{ stat: StatId.HEA, factor: -0.0003 }],
         },
@@ -290,7 +290,7 @@ export const CHINOOK_SALMON_EVENTS: GameEvent[] = [
         revocable: false,
         style: 'danger',
         deathChance: {
-          probability: 0.06,
+          probability: 0.08,
           cause: "A paw slammed down. Over in an instant.",
           statModifiers: [{ stat: StatId.HEA, factor: -0.0003 }],
         },
@@ -304,7 +304,7 @@ export const CHINOOK_SALMON_EVENTS: GameEvent[] = [
         revocable: false,
         style: 'default',
         deathChance: {
-          probability: 0.03,
+          probability: 0.04,
           cause: 'Caught while holding in the shallows.',
           statModifiers: [{ stat: StatId.HEA, factor: -0.0003 }],
         },
@@ -405,7 +405,7 @@ export const CHINOOK_SALMON_EVENTS: GameEvent[] = [
         revocable: false,
         style: 'danger',
         deathChance: {
-          probability: 0.04,
+          probability: 0.05,
           cause: 'Dashed against the rocks at the base of the falls.',
           statModifiers: [{ stat: StatId.HEA, factor: -0.0003 }],
         },
@@ -773,7 +773,7 @@ export const CHINOOK_SALMON_EVENTS: GameEvent[] = [
         revocable: false,
         style: 'default',
         deathChance: {
-          probability: 0.045,
+          probability: 0.038,
           cause: 'Cornered in the kelp. Nowhere left to turn.',
           statModifiers: [{ stat: StatId.HEA, factor: -0.0003 }],
         },
@@ -789,7 +789,7 @@ export const CHINOOK_SALMON_EVENTS: GameEvent[] = [
         revocable: false,
         style: 'danger',
         deathChance: {
-          probability: 0.09,
+          probability: 0.08,
           cause: 'In open water, the sea lion was faster. It caught you from below.',
           statModifiers: [{ stat: StatId.HEA, factor: -0.0003 }],
         },
@@ -900,7 +900,7 @@ export const CHINOOK_SALMON_EVENTS: GameEvent[] = [
         revocable: false,
         style: 'danger',
         deathChance: {
-          probability: 0.05,
+          probability: 0.06,
           cause: 'The warm water overwhelmed your body. Heart stopped.',
           statModifiers: [{ stat: StatId.HEA, factor: -0.0003 }],
         },
@@ -1384,6 +1384,8 @@ export const CHINOOK_SALMON_EVENTS: GameEvent[] = [
         ],
         consequences: [
           { type: 'modify_weight', amount: -1 },
+          // Posturing at the edge of the redd wins only some of the eggs
+          { type: 'set_flag', flag: 'nest-quality-poor' },
         ],
         revocable: false,
         style: 'default',
@@ -1746,7 +1748,7 @@ export const CHINOOK_SALMON_EVENTS: GameEvent[] = [
         revocable: false,
         style: 'danger',
         deathChance: {
-          probability: 0.06,
+          probability: 0.08,
           cause: 'Caught while leaping the cascade',
           statModifiers: [{ stat: StatId.HEA, factor: -0.0003 }],
         },
@@ -1877,7 +1879,7 @@ export const CHINOOK_SALMON_EVENTS: GameEvent[] = [
         revocable: false,
         style: 'default',
         deathChance: {
-          probability: 0.03,
+          probability: 0.04,
           cause: 'Exhausted in the fish ladder. The current pushed you back and held you against the grate.',
           statModifiers: [{ stat: StatId.HEA, factor: -0.0003 }],
         },
@@ -1895,7 +1897,7 @@ export const CHINOOK_SALMON_EVENTS: GameEvent[] = [
         revocable: false,
         style: 'danger',
         deathChance: {
-          probability: 0.08,
+          probability: 0.10,
           cause: 'Struck the concrete face and tumbled back into the tailrace. The turbines pulled you under.',
           statModifiers: [{ stat: StatId.HEA, factor: -0.0003 }],
         },
@@ -1936,7 +1938,7 @@ export const CHINOOK_SALMON_EVENTS: GameEvent[] = [
         revocable: false,
         style: 'default',
         deathChance: {
-          probability: 0.03,
+          probability: 0.04,
           cause: 'The warm water overwhelmed your body. Heart stopped in the thermal refuge.',
           statModifiers: [{ stat: StatId.HEA, factor: -0.0003 }],
         },
@@ -1953,7 +1955,7 @@ export const CHINOOK_SALMON_EVENTS: GameEvent[] = [
         revocable: false,
         style: 'danger',
         deathChance: {
-          probability: 0.07,
+          probability: 0.09,
           cause: 'Cardiac arrest in overheated water. Your body drifted downstream.',
           statModifiers: [{ stat: StatId.HEA, factor: -0.0003 }],
         },
