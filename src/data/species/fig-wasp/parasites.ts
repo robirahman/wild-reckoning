@@ -19,7 +19,7 @@ export const FIG_WASP_PARASITES: Record<string, ParasiteDefinition> = {
         ],
         secondaryEffects: [],
         turnDuration: { min: 2, max: 5 },
-        progressionChance: 0.20,
+        progressionChance: 0.10,
         remissionChance: 0.10,
       },
       {
@@ -32,7 +32,7 @@ export const FIG_WASP_PARASITES: Record<string, ParasiteDefinition> = {
         ],
         secondaryEffects: ['delayed development', 'reduced body size'],
         turnDuration: { min: 2, max: 4 },
-        progressionChance: 0.15,
+        progressionChance: 0.08,
         remissionChance: 0.03,
       },
       {
@@ -67,7 +67,7 @@ export const FIG_WASP_PARASITES: Record<string, ParasiteDefinition> = {
         ],
         secondaryEffects: [],
         turnDuration: { min: 2, max: 4 },
-        progressionChance: 0.15,
+        progressionChance: 0.10,
         remissionChance: 0.08,
       },
       {
@@ -80,7 +80,7 @@ export const FIG_WASP_PARASITES: Record<string, ParasiteDefinition> = {
         ],
         secondaryEffects: ['tissue consumption', 'progressive replacement'],
         turnDuration: { min: 1, max: 3 },
-        progressionChance: 0.15,
+        progressionChance: 0.10,
         remissionChance: 0.01,
       },
       {
