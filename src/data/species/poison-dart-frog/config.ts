@@ -201,12 +201,19 @@ export const POISON_DART_FROG_CONFIG: SpeciesConfig = {
     offspringSurvivalYoungThreshold: 12,
     offspringSurvivalMin: 0.80,
     offspringSurvivalMax: 0.995,
-    offspringDeathCauses: [
+    // Tadpoles die in their pools; froglets on the forest floor
+    dependentDeathCauses: [
       'Bromeliad pool dried out',
       'Eaten by a predatory insect larva',
       'Starved, mother stopped returning with eggs',
       'Washed out of pool by heavy rain',
       'Killed by a tadpole-eating spider',
+    ],
+    offspringDeathCauses: [
+      'Eaten by a wandering spider in the leaf litter',
+      'Taken by a ground-foraging bird',
+      'Dried out in the leaf litter during a dry spell',
+      'Eaten by a snake that tolerates the toxins',
     ],
     pregnantFlag: 'carrying-eggs',
     dependentFlag: 'carrying-tadpoles',

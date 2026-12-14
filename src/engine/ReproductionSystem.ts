@@ -160,7 +160,7 @@ export function resolveIndependentOffspring(
           // Still with its mother
           if (!rollDependentSurvival(o, config, rng)) {
             o.alive = false;
-            o.causeOfDeath = rng.pick(repro.offspringDeathCauses);
+            o.causeOfDeath = rng.pick(repro.dependentDeathCauses ?? repro.offspringDeathCauses);
             return o;
           }
           continue;
@@ -269,7 +269,9 @@ export function tickReproduction(
       : rollDependentSurvival(o, config, rng);
     if (!survived) {
       o.alive = false;
-      o.causeOfDeath = rng.pick(reproConfig.offspringDeathCauses);
+      o.causeOfDeath = rng.pick(
+        o.independent ? reproConfig.offspringDeathCauses : reproConfig.dependentDeathCauses ?? reproConfig.offspringDeathCauses,
+      );
       // A father never learns what became of his young
       if (!o.siredByPlayer) {
         narratives.push(

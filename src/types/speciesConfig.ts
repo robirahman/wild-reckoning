@@ -88,6 +88,8 @@ export interface IteroparousReproConfig {
   offspringSurvivalMin: number;
   offspringSurvivalMax: number;
   offspringDeathCauses: string[];
+  /** Causes for young that die while still with their mother; defaults to offspringDeathCauses */
+  dependentDeathCauses?: string[];
   pregnantFlag: GameFlag;
   dependentFlag: GameFlag;
   independenceFlag: GameFlag;

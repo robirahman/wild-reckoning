@@ -132,9 +132,10 @@ export const ARCTIC_TERN_INJURIES: Record<string, InjuryDefinition> = {
     ],
   },
 
-  'beak-damage': {
-    id: 'beak-damage',
-    name: 'Beak Damage',
+  // Distinct from the octopus's 'beak-damage', so each can have its own icon
+  'bill-damage': {
+    id: 'bill-damage',
+    name: 'Bill Damage',
     bodyParts: [
       'upper mandible',
       'lower mandible',

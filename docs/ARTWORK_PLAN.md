@@ -485,7 +485,7 @@ export const PARASITE_ICONS: Partial<Record<string, string>> = {
 
 ### 4.3 Injury icons
 
-Purpose: identifies the injury on its card in "Health Complications" (decorative, `alt=""`). Sixty-eight keys. `leg-fracture` is defined twice (the shared registry, used by the deer and the wolf, and the elephant's own) and `beak-damage` twice (octopus and tern); each key gets one icon.
+Purpose: identifies the injury on its card in "Health Complications" (decorative, `alt=""`). Sixty-nine keys. `leg-fracture` is defined twice (the shared registry, used by the deer and the wolf, and the elephant's own); each key gets one icon.
 
 File: `public/images/injuries/{injuryId}.webp`, 256 x 256, transparent, 30 KB. Prompt: style block (accent: none) + icon format block with "No inset." + subject. Attach the icon anchor. Injury icons have no inset, like the mockup's fractured leg bone.
 
@@ -547,7 +547,8 @@ Status column: Shown = the species can receive it and the Health Complications p
 | `mandible-damage` | Mandible Damage | fig-wasp | Unused | 3 | A pair of insect mandibles, one with a chipped tooth. |
 | `arm-loss` | Arm Loss | common-octopus | Shown | 2 | An octopus arm with its tip missing and a small, rounded regrowth bud at the end. |
 | `arm-damage` | Arm Damage | common-octopus | Shown | 2 | An octopus arm with a ragged, torn tip and missing suckers. |
-| `beak-damage` | Beak Damage | common-octopus (also arctic-tern) | Unused | 3 | A plain two-part beak (upper and lower jaw) in profile with a small chip missing from the upper tip, drawn simply enough that it could be a bird's bill or an octopus beak. |
+| `beak-damage` | Beak Damage | common-octopus | Unused | 3 | An octopus's parrot-like beak, upper and lower jaw in profile, with a small chip missing from the upper tip. |
+| `bill-damage` | Bill Damage | arctic-tern | Unused | 3 | A slender, pointed tern bill in profile with a chip missing near the tip. |
 | `mantle-puncture` | Mantle Puncture | common-octopus | Unused | 3 | An octopus mantle (the rounded body sac) with a small puncture. |
 | `wing-damage` | Wing Damage | honeybee-worker | Unused | 3 | A honeybee forewing outline with its veins drawn and a small tear in the membrane. |
 | `leg-loss` | Leg Damage | honeybee-worker | Unused | 3 | A honeybee leg with damaged claws at the foot. |
@@ -631,6 +632,7 @@ export const INJURY_ICONS: Partial<Record<string, string>> = {
   'arm-loss': 'injuries/arm-loss.webp',
   'arm-damage': 'injuries/arm-damage.webp',
   'beak-damage': 'injuries/beak-damage.webp',
+  'bill-damage': 'injuries/bill-damage.webp',
   'mantle-puncture': 'injuries/mantle-puncture.webp',
   // honeybee-worker
   'wing-damage': 'injuries/wing-damage.webp',
@@ -1249,11 +1251,11 @@ Inconsistencies found while planning. Notes marked **Fixed** were corrected in t
 5. **Fixed.** The Parasitic Infections and Health Complications panels read the species' own lists, so every parasite a species can catch shows its card and icon.
 6. **Changed.** What the deer gets in simulation mode. Parasites: `liver-fluke`, `winter-tick` and `meningeal-worm` (sim parasite exposure) and `deer-tick` (sim insect harassment). Injuries: the harm simulation's conditions now map to nine generic wounds named for what happened (`laceration`, `puncture-wound`, `bleeding-wound`, `bruising`, `burn`, `frostbite`, `sprain`, `dislocation`, `fracture`, in `src/data/injuries/index.ts`), instead of every bite, burn and frostbite becoming `antler-wound`. A lost rut fight still gives `antler-wound`. The other deer parasites and injuries are added only by legacy events marked `simulated: true` (skipped in simulation mode) or by nothing.
 7. **Fixed.** Every species now shows the body-condition gauge (4.4), so `BODY_CONDITION_ART` entries for any species display.
-8. `beak-damage` is defined by both `common-octopus` and `arctic-tern`, for two very different beaks, and `INJURY_ICONS` is keyed by id alone. The plan draws a generic beak; renaming one id (for example the tern's to `bill-damage`) would allow two specific icons. `leg-fracture` also has two definitions (shared and elephant); one generic bone icon fits both.
+8. **Fixed.** The tern's beak injury is now `bill-damage`, separate from the octopus's `beak-damage`, so each gets its own icon. `leg-fracture` still has two definitions (shared and elephant); one generic bone icon fits both.
 9. The gray wolf's bundle spreads in the five shared deer parasites and the shared injuries; no wolf event adds the deer ones. `sarcoptic-mange` (wolf) and `mange-mites` (polar bear) are the same organism.
 10. Defined but never added by anything (Tier 3 icons): parasites `gi-roundworm`, `lone-star-tick`, `nasal-bot-fly`, `chronic-wasting-disease`, `epizootic-hemorrhagic-disease` (deer, in simulation mode), `sarcoptic-mange`, `canine-distemper`, `rabies`, `parvovirus`, `trypanosomiasis`, `ich-white-spot`, `bacterial-kidney-disease`, `mange-mites`, `morbillivirus`, `barnacle-overload`, `oe-protozoan`, `fungal-infection`, `dicyemid-parasite`, `aggregata-coccidian`, `deformed-wing-virus`, `avian-cholera`, `cestode-tapeworm`, `myxosporidian`; and the injuries marked Unused in 4.3.
 11. Region `parasitePrevalence` is not read anywhere. It names `lung-fluke`, which no file defines (no icon is planned for it).
-12. Undefined regions. `salmon-tern-threat-estuary` and `tern-salmon-smolt-forage` require region `pacific-northwest-river`, which is not in `REGION_DEFINITIONS`, so they can never fire (no picture is planned for them alone). `src/data/ecosystem.ts` also names regions that are not defined (`amboseli-basin`, `appalachian-forest`, `arctic-sea-ice`, `atlantic-coast`, `caribbean-reef`, `great-lakes-forest`, `hudson-bay-coast`, `northern-forest`). The ambient text now uses real region ids.
+12. Undefined regions. `salmon-tern-threat-estuary` requires region `pacific-northwest-river`, which is not in `REGION_DEFINITIONS`, so it can never fire (no picture is planned for it alone); `tern-salmon-smolt-forage` now fires at the Arctic breeding colony in summer. `src/data/ecosystem.ts` also names regions that are not defined (`amboseli-basin`, `appalachian-forest`, `arctic-sea-ice`, `atlantic-coast`, `caribbean-reef`, `great-lakes-forest`, `hudson-bay-coast`, `northern-forest`). The ambient text now uses real region ids.
 13. **Fixed.** The `farmstead` region is now the "Intensive Livestock Facility", with formulated feed, rats, flies and litter beetles, matching what both farm species describe. (The chicken's `fox-bite` is never added.)
 14. **Fixed.** Honeybee ageing. Species with 6-hour turns used to age only at the month boundary, so a worker was "0 months" old for its whole life and never reached the 3-to-4 age gate for `bee-first-flight`. They now age a day at a time, the bee's events use ages in months (first flight from day 21), and about 70 percent of summer workers live to forage. The outdoor pictures moved up to Tier 2.
 15. Fig wasp games in the headless `GameAPI` harness (seeds 7000 to 7029) all ended on their first turn when the plan was written, so the fig wasp's priorities follow its life cycle rather than measured frequency; worth measuring again after the fig wasp's calibration.

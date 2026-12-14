@@ -1184,9 +1184,11 @@ export const ARCTIC_TERN_EVENTS: GameEvent[] = [
         style: 'default',
       },
     ],
+    // Salmon and char smolts run out of northern rivers in early summer, when
+    // terns are feeding chicks at colonies near the river mouths
     conditions: [
-      { type: 'region', regionIds: ['pacific-northwest-river'] },
-      { type: 'population_above', speciesName: 'Chinook Salmon', threshold: 0 },
+      { type: 'region', regionIds: ['arctic-breeding-colony'] },
+      { type: 'season', seasons: ['summer'] },
     ],
     weight: 15,
     cooldown: 10,

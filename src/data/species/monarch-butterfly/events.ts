@@ -19,10 +19,10 @@ export const MONARCH_BUTTERFLY_EVENTS: GameEvent[] = [
     foodSource: 'Milkweed',
     type: 'active',
     category: 'foraging',
-    narrativeText: "A thick stand of milkweed. The chemical signature registers through your tarsi the moment you land. The cardiac glycosides seep into your tissues with each feeding.",
+    narrativeText: "A thick stand of milkweed. You bite a notch across a leaf vein and the sticky white sap stops flowing, then you eat the leaf beyond it. The bitter poison settles into your body with every mouthful.",
     narrativeVariants: [
-      'A thick stand of milkweed. The moment you land, the taste of it comes up through your feet: bitter, right. The bitterness seeps into you as you feed.',
-      'Milkweed, dense and tall. Your feet taste it as soon as they touch a leaf. Each time you feed, more of its bitter poison settles into your body.',
+      'Milkweed, dense and tall. White sap beads where your jaws cut and gums your mouth. You bite across the vein to stop it, then feed on, and the bitterness settles into you.',
+      'A broad milkweed leaf under your feet. You eat in from its edge, steadily, and its bitter poison builds up in your body as you grow.',
     ],
     statEffects: [
       { stat: StatId.HOM, amount: -8, label: '-HOM' },
