@@ -60,6 +60,20 @@ export interface IteroparousReproConfig {
   offspringLabelTriple: string;
   dependenceTurns: number;
   maturationTurns: number;
+  /**
+   * Per-turn survival of young still with their mother (starvation, exposure,
+   * predation), before the young-age penalty. When unset, dependent young
+   * only die with their mother or by infanticide.
+   */
+  dependentSurvival?: number;
+  /**
+   * Turns after giving birth before a female can breed again, for species
+   * that must rebuild their reserves first (sea turtles nest every two to four
+   * years). The 'reproductive-rest' flag marks the wait.
+   */
+  restTurnsAfterBirth?: number;
+  /** What the mother sees at birth, when 'small, wet and weak, close against you' doesn't fit (eggs left in the sand) */
+  birthNarrative?: string;
   offspringBaseSurvival: number;
   offspringSurvivalWinterPenalty: number;
   offspringSurvivalSummerBonus: number;

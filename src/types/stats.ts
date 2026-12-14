@@ -72,8 +72,8 @@ export const STAT_DESCRIPTIONS: Record<StatId, string> = {
  *   NOV: contextMultiplier, migration events; above 70, TRA rises (PhysiologySystem)
  *   WIS: deathChance statModifiers in event data; offspring and egg survival (ReproductionSystem, turnSlice)
  *   HEA: death at zero (TurnPipeline); deathChance statModifiers; litter and egg counts, mating contests, fights
- *   STR: lowers immune capacity (simulation/physiology/engine); raises the mating-contest win chance
- *        (computeBuckWinProbability) and lowers death chance in four arctic tern events
+ *   STR: lowers immune capacity (simulation/physiology/engine); below the species' lowStressThreshold
+ *        it raises the mating-contest win chance (computeBuckWinProbability)
  */
 export const STAT_IN_PLAY: Record<StatId, string> = {
   [StatId.IMM]: 'Makes health events more likely, and raises the chance that a parasite in its final stage kills you.',
@@ -84,7 +84,7 @@ export const STAT_IN_PLAY: Record<StatId, string> = {
   [StatId.NOV]: 'Makes migration events more likely; above 70 it slowly raises Trauma.',
   [StatId.WIS]: 'Lowers the risk of dying in some dangerous encounters and slightly improves your young\'s survival.',
   [StatId.HEA]: 'At zero you die. Higher Health makes dangerous encounters less deadly and helps you breed and win fights.',
-  [StatId.STR]: 'A deer\'s immune defences weaken as it rises, but mating contests and a few arctic tern dangers count a high value in your favour.',
+  [StatId.STR]: 'A deer\'s immune defences weaken as it rises, and a male under little stress wins more mating contests.',
 };
 
 /** Display level derived from numeric value (0-100) */

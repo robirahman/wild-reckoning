@@ -115,6 +115,19 @@ export function rollOffspringSurvival(
 }
 
 /**
+ * Per-turn survival roll for young still with their mother, for species that
+ * set dependentSurvival; otherwise they only die with her.
+ */
+export function rollDependentSurvival(offspring: Offspring, config: SpeciesConfig, rng: Rng): boolean {
+  const repro = config.reproduction;
+  if (repro.type !== 'iteroparous' || repro.dependentSurvival === undefined) return true;
+  if (offspring.ageTurns < 0) return true; // not born yet
+  let p = repro.dependentSurvival;
+  if (offspring.ageTurns < repro.offspringSurvivalYoungThreshold) p -= repro.offspringSurvivalYoungPenalty;
+  return rng.chance(Math.max(0, Math.min(1, p)));
+}
+
+/**
  * When a parent dies, its weaned young don't die with it: they go on alone.
  * Roll each independent, not-yet-mature offspring's remaining turns with the
  * same survival model, so the parent's fitness counts the ones that reach
@@ -139,7 +152,15 @@ export function resolveIndependentOffspring(
       o.ageTurns++;
       if (o.siredByPlayer && o.ageTurns === 0) o.bornInYear = t.year;
       if (!o.independent) {
-        if (o.ageTurns < repro.dependenceTurns) continue;
+        if (o.ageTurns < repro.dependenceTurns) {
+          // Still with its mother
+          if (!rollDependentSurvival(o, config, rng)) {
+            o.alive = false;
+            o.causeOfDeath = rng.pick(repro.offspringDeathCauses);
+            return o;
+          }
+          continue;
+        }
         o.independent = true;
       }
       if (!rollOffspringSurvival(o, t.season, config, rng)) {
@@ -192,21 +213,32 @@ export function tickReproduction(
       };
       flagsToAdd.push(reproConfig.dependentFlag);
       flagsToRemove.push(reproConfig.pregnantFlag);
+      if (reproConfig.restTurnsAfterBirth) flagsToAdd.push('reproductive-rest');
 
-      const label = count === 1 
-        ? reproConfig.offspringLabelSingle 
-        : (count === 2 ? reproConfig.offspringLabelTwin : reproConfig.offspringLabelTriple);
-        
-      const born = `${label.charAt(0).toUpperCase()}${label.slice(1)} ${count === 1 ? 'is' : 'are'} born`;
-      narratives.push(
-        `${born}: small, wet and weak, close against you.`,
-      );
+      if (reproConfig.birthNarrative) {
+        narratives.push(reproConfig.birthNarrative);
+      } else {
+        const label = count === 1
+          ? reproConfig.offspringLabelSingle
+          : (count === 2 ? reproConfig.offspringLabelTwin : reproConfig.offspringLabelTriple);
+        const born = `${label.charAt(0).toUpperCase()}${label.slice(1)} ${count === 1 ? 'is' : 'are'} born`;
+        narratives.push(
+          `${born}: small, wet and weak, close against you.`,
+        );
+      }
     } else {
       updated = {
         ...updated,
         pregnancy: { ...updated.pregnancy, turnsRemaining: newTurnsRemaining },
       };
     }
+  }
+
+  // A female that must rebuild her reserves can breed again once enough turns
+  // have passed since she last gave birth
+  if (reproConfig.restTurnsAfterBirth && animal.flags.has('reproductive-rest')) {
+    const lastBirth = Math.max(-Infinity, ...updated.offspring.filter((o) => !o.siredByPlayer).map((o) => o.bornOnTurn));
+    if (time.turn - lastBirth >= reproConfig.restTurnsAfterBirth) flagsToRemove.push('reproductive-rest');
   }
 
   // 2. Tick all living offspring
@@ -226,11 +258,16 @@ export function tickReproduction(
       anyJustBecameIndependent = true;
     }
 
-    // Survival roll for independent, non-matured offspring
-    if (o.independent && !o.matured) {
-      if (!rollOffspringSurvival(o, time.season, config, rng, animal.flags)) {
-        o.alive = false;
-        o.causeOfDeath = rng.pick(reproConfig.offspringDeathCauses);
+    // Survival roll for independent, non-matured offspring, and for young
+    // still with their mother where the species sets dependentSurvival
+    const survived = o.independent
+      ? o.matured || rollOffspringSurvival(o, time.season, config, rng, animal.flags)
+      : rollDependentSurvival(o, config, rng);
+    if (!survived) {
+      o.alive = false;
+      o.causeOfDeath = rng.pick(reproConfig.offspringDeathCauses);
+      // A father never learns what became of his young
+      if (!o.siredByPlayer) {
         narratives.push(
           `A cold realization settles over you: one of your offspring has not survived. ` +
           `${o.causeOfDeath}.`,
@@ -241,10 +278,12 @@ export function tickReproduction(
     // Maturation check
     if (o.alive && o.independent && o.ageTurns >= reproConfig.maturationTurns && !o.matured) {
       o.matured = true;
-      narratives.push(
-        `One of your offspring has reached maturity. They disappear into the wild to find their own path, ` +
-        `carrying your genetic legacy with them.`,
-      );
+      if (!o.siredByPlayer) {
+        narratives.push(
+          `One of your offspring has reached maturity. They disappear into the wild to find their own path, ` +
+          `carrying your genetic legacy with them.`,
+        );
+      }
     }
 
     // A father's young depend on their mother, not on the player
@@ -296,6 +335,7 @@ export function tickReproduction(
     !updated.pregnancy &&
     !updated.matedThisSeason &&
     !hasDependents &&
+    !animal.flags.has('reproductive-rest') &&
     animal.age >= reproConfig.matingMinAge &&
     isMatingTime(reproConfig, time)
   ) {
@@ -392,7 +432,8 @@ export function computeBuckWinProbability(
   let prob = comp.baseWinProb;
   prob += heaStat * comp.heaFactor;
   prob += (weight - comp.weightReferencePoint) * comp.weightFactor;
-  prob += (strStat - 50) * 0.002; 
+  // Total stress (STR, lower is better) wears a male down; a calm one gets the species' low-stress bonus
+  prob += Math.max(0, comp.lowStressThreshold - strStat) * comp.lowStressFactor;
 
   prob -= injuries * comp.injuryPenalty;
   prob -= parasites * comp.parasitePenalty;

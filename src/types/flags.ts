@@ -1,5 +1,6 @@
 export type GameFlag = 
   | 'pregnant'
+  | 'reproductive-rest'
   | 'will-migrate'
   | 'has-migrated'
   | 'returned-from-migration'
