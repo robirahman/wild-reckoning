@@ -11,6 +11,10 @@ export const CHINOOK_SALMON_EVENTS: GameEvent[] = [
     type: 'active',
     category: 'foraging',
     narrativeText: "A dense swarm of krill rises from below. The water thickens with their bodies. You open your mouth and swim through, filtering thousands with each pass.",
+    narrativeVariants: [
+      'Krill rise from below in a swarm so thick the water clouds with them. You swim through it again and again, mouth open, taking them in.',
+      'The water fills with tiny bodies, rising from below, dense as silt. You open your mouth and drive through the swarm, pass after pass. They crunch faintly as you swallow.',
+    ],
     statEffects: [
       { stat: StatId.HOM, amount: -8, label: '-HOM' },
       { stat: StatId.ADV, amount: -3, label: '-ADV' },
@@ -29,6 +33,11 @@ export const CHINOOK_SALMON_EVENTS: GameEvent[] = [
     type: 'active',
     category: 'foraging',
     narrativeText: "Silver flashes ahead. A school of herring. You accelerate into the ball of fish, snapping at stragglers. The school reforms behind you.",
+    narrativeVariants: [
+      'Flashes of silver ahead, many, turning together. Herring. You drive into the ball of them and snap at the slow ones. Behind you the school closes up again.',
+      'The water ahead glitters and shifts: a school of small fish, packed tight. You burst into it, jaws snapping at the stragglers. The ball splits around you and forms again.',
+      'A ball of herring, flickering silver. You hit it fast. Stragglers scatter and you snap them up. The school knits itself back together behind your tail.',
+    ],
     statEffects: [
       { stat: StatId.HOM, amount: -5, label: '-HOM' },
     ],
@@ -46,6 +55,10 @@ export const CHINOOK_SALMON_EVENTS: GameEvent[] = [
     type: 'active',
     category: 'foraging',
     narrativeText: "The water grows cold and dark as you descend. Pressure builds against your body. The krill are concentrated in dense layers down here, but the cold saps your muscles.",
+    narrativeVariants: [
+      'Down, into colder, darker water. Pressure squeezes your body. The krill are packed in thick layers here, but the cold drains the strength from your muscles.',
+      'The light fades as you go deeper, and the cold climbs into your flesh. Pressure presses in on every side. Dense bands of krill hang in the dark. Your muscles slow.',
+    ],
     statEffects: [
       { stat: StatId.CLI, amount: 5, label: '+CLI' },
       { stat: StatId.HOM, amount: -3, label: '-HOM' },
@@ -220,6 +233,10 @@ export const CHINOOK_SALMON_EVENTS: GameEvent[] = [
     type: 'active',
     category: 'predator',
     narrativeText: "A pressure wave from above, then violent impact. A beak clamps on your tail, tearing scales loose. You wrench free and dive. The bird surfaces empty.",
+    narrativeVariants: [
+      'The water above you bursts. A beak clamps on your tail and scales tear away. You twist free and drive downward. Above, the bird comes up with nothing.',
+      'A shock through the water from above, then a hard grip on your tail. Scales rip loose. You thrash once, wrench free and dive. The bird rises empty.',
+    ],
     statEffects: [
       { stat: StatId.ADV, amount: 5, label: '+ADV' },
       { stat: StatId.TRA, amount: 5, label: '+TRA' },
@@ -1572,6 +1589,10 @@ export const CHINOOK_SALMON_EVENTS: GameEvent[] = [
     type: 'active',
     category: 'foraging',
     narrativeText: "Below you, a dense layer of krill and lanternfish is rising with the dusk. The concentration of food down there is far greater than the surface. But the cold deepens with every body-length, and your swim bladder aches with the pressure.",
+    narrativeVariants: [
+      'As the light fades, a thick layer of krill and small glowing fish rises from the deep. There is far more food down there than up here. But every body-length down is colder, and the pressure aches in your swim bladder.',
+      'Food is rising from below with the dusk: krill and small glowing fish, packed far thicker than anything near the surface. Below you the water is colder with every body-length, and your belly aches with the pressure.',
+    ],
     statEffects: [],
     choices: [
       {

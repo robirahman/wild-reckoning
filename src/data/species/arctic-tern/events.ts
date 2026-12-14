@@ -54,6 +54,11 @@ export const ARCTIC_TERN_EVENTS: GameEvent[] = [
     type: 'active',
     category: 'foraging',
     narrativeText: 'Silver flickers below the surface. A school of sand eels, turning in the current. You hover, wings blurring, locking the image through polarized light.',
+    narrativeVariants: [
+      'Silver flickers under the surface: a school of sand eels, turning together in the current. You hang in the air, wings beating fast, eyes fixed on them.',
+      'Below you the water flashes silver, a school of sand eels turning. You hover in place, wings a blur, and hold them in your eye.',
+      'Sand eels, a whole school of them, glinting just under the surface. You stop in the air and hang there, beating hard, watching them turn.',
+    ],
     statEffects: [
       { stat: StatId.TRA, amount: -3, label: '-TRA' },
     ],
@@ -118,6 +123,10 @@ export const ARCTIC_TERN_EVENTS: GameEvent[] = [
     type: 'active',
     category: 'foraging',
     narrativeText: 'The tide has pulled back, leaving rock pools. Small fish and shrimp flick in the shallows. You step through the cold water, striking at movement.',
+    narrativeVariants: [
+      'The sea has pulled back and left pools among the rocks. Small fish and shrimp flick in them. You wade the cold water and strike at anything that moves.',
+      'Low water. Rock pools, full of small darting things. You step through the cold shallows and stab at every flicker.',
+    ],
     statEffects: [
       { stat: StatId.WIS, amount: 3, duration: 2, label: '+WIS' },
     ],
@@ -194,6 +203,10 @@ export const ARCTIC_TERN_EVENTS: GameEvent[] = [
     type: 'active',
     category: 'predator',
     narrativeText: 'A herring gull circles low over the colony edge. Its heavy beak hangs open. It is watching the nests.',
+    narrativeVariants: [
+      'A big gull drifts low over the edge of the colony, heavy beak open. Its head turns slowly. It is looking at the nests.',
+      'A gull circles over the colony\'s edge, low and slow, beak hanging open, eyes on the nests below.',
+    ],
     statEffects: [
       { stat: StatId.ADV, amount: 8, label: '+ADV' },
     ],
@@ -803,6 +816,10 @@ export const ARCTIC_TERN_EVENTS: GameEvent[] = [
     type: 'active',
     category: 'foraging',
     narrativeText: 'A large floating shape drags cables through the water, churning up dead fish and scraps. Gulls swarm around it. The smell of fish is strong. The cables whip unpredictably.',
+    narrativeVariants: [
+      'A huge floating shape drags lines through the water behind it. Dead fish and scraps churn up in its wake. Gulls swarm over it, screaming. Fish smell everywhere. The lines snap and swing.',
+      'Behind the big roaring shape on the water, the sea boils with scraps and dead fish. Gulls crowd the air above it. The smell pulls at you. Its trailing lines lash from side to side.',
+    ],
     statEffects: [],
     choices: [
       {
@@ -1209,6 +1226,10 @@ export const ARCTIC_TERN_EVENTS: GameEvent[] = [
     type: 'passive',
     category: 'predator',
     narrativeText: 'A great skua comes in low over the water, behind the sun. You do not see it until it strikes. The impact knocks you sideways into the waves.',
+    narrativeVariants: [
+      'Out of the sun, low over the water, a skua. You see nothing until it hits you. The blow throws you sideways into the waves.',
+      'Glare, and then a heavy body slamming into you from the bright side. A skua. You are knocked sideways into the water.',
+    ],
     statEffects: [
       { stat: StatId.TRA, amount: 12, label: '+TRA' },
       { stat: StatId.HEA, amount: -6, label: '-HEA' },

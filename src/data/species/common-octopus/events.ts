@@ -279,6 +279,10 @@ export const COMMON_OCTOPUS_EVENTS: GameEvent[] = [
     type: 'active',
     category: 'foraging',
     narrativeText: 'A large spider crab crosses a rocky outcrop. Slow, well-armored. Your suckers taste its chemical trail on the rock.',
+    narrativeVariants: [
+      'A big spider crab picks its way over the rocks, slow and armored. Its trail is on the stone, and your suckers taste it.',
+      'Crab taste on the rock, fresh. There: a large spider crab crossing the outcrop, slow, plated hard.',
+    ],
     statEffects: [],
     choices: [
       {
@@ -329,6 +333,10 @@ export const COMMON_OCTOPUS_EVENTS: GameEvent[] = [
     type: 'passive',
     category: 'foraging',
     narrativeText: 'A bed of mussels clings to submerged rock. You pry them open one by one, suckers gripping each shell, tasting the meat inside. Tedious. Reliable.',
+    narrativeVariants: [
+      'Mussels crowd a rock, shell against shell. You grip one with your suckers and pull until it opens, taste the meat, take the next. Slow work. It never fails.',
+      'A rock thick with mussels. One by one your suckers seize a shell and pry. Each one opens in the end. The meat tastes of salt. Slow, and certain.',
+    ],
     statEffects: [
       { stat: StatId.HEA, amount: 2, label: '+HEA' },
       { stat: StatId.WIS, amount: 2, label: '+WIS' },
@@ -450,6 +458,10 @@ export const COMMON_OCTOPUS_EVENTS: GameEvent[] = [
     type: 'active',
     category: 'predator',
     narrativeText: 'A moray eel slides from a crack in the reef. Its mouth gapes rhythmically. Your suckers taste its chemical signature in the water. Morays hunt octopuses by scent and can follow a trail into any crevice.',
+    narrativeVariants: [
+      'A moray slides out of a crack in the reef, mouth opening and closing, opening and closing. Its taste is in the water around you. Its head swings along your trail.',
+      'Eel taste, sudden and strong. A moray pours out of the reef, gaping, its head swinging as it follows the water toward you.',
+    ],
     statEffects: [
       { stat: StatId.ADV, amount: 8, label: '+ADV' },
     ],
@@ -471,7 +483,7 @@ export const COMMON_OCTOPUS_EVENTS: GameEvent[] = [
         id: 'camouflage-freeze',
         label: 'Freeze and camouflage',
         description: 'Match the reef. Don\'t move.',
-        narrativeResult: 'You flatten against rock. Chromatophores fire in a cascade. Papillae sprout to mimic algae. The moray slides within centimeters of your arm, tongue tasting the water. It moves on.',
+        narrativeResult: 'You flatten against rock. Chromatophores fire in a cascade. Papillae sprout to mimic algae. The moray slides past so close it almost touches your arm, tasting the water. It moves on.',
         statEffects: [
           { stat: StatId.WIS, amount: 5, label: '+WIS' },
         ],
@@ -571,6 +583,10 @@ export const COMMON_OCTOPUS_EVENTS: GameEvent[] = [
     type: 'passive',
     category: 'predator',
     narrativeText: 'A conger eel emerges from the deeper reef at dusk. A rope of muscle many times your length, with a gape wide enough to take you whole. It slides past your den entrance. Your chromatophores match the crevice interior. It does not see you.',
+    narrativeVariants: [
+      'At dusk a conger eel comes up from the deeper reef, a long rope of muscle with a mouth wide enough for all of you. It slides past the mouth of your den. Your skin has gone the color of the crevice walls. It does not see you.',
+      'Something long moves past your den in the fading light: a conger eel, far longer than you, its mouth wide enough to swallow you whole. You hold still, skin matched to the rock. It slides on without seeing you.',
+    ],
     statEffects: [
       { stat: StatId.ADV, amount: 6, label: '+ADV' },
       { stat: StatId.TRA, amount: 4, label: '+TRA' },
@@ -1104,6 +1120,10 @@ export const COMMON_OCTOPUS_EVENTS: GameEvent[] = [
     type: 'active',
     category: 'foraging',
     narrativeText: 'The light fades. Your chemoreceptors sharpen in the dark water. The reef smells different at night: sleeping fish, active crabs, different chemical signatures.',
+    narrativeVariants: [
+      'The light goes. In the dark the reef tastes different: fish asleep in the cracks, crabs out and moving. Your arms reach into the water and read it.',
+      'Darkness over the reef. Your suckers taste everything: sleeping fish, crabs on the move, shrimp in the crevices. The night reef is full.',
+    ],
     statEffects: [],
     choices: [
       {

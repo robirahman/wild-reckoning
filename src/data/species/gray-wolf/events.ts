@@ -12,6 +12,10 @@ const wolfEvents: GameEvent[] = [
     category: 'foraging',
     narrativeText:
       'A white-tailed doe bursts from the undergrowth. The scent of autumn fat hits your nose. She is running uphill, hooves tearing at the ground. Your muscles lock.',
+    narrativeVariants: [
+      'The undergrowth explodes and a doe breaks from it, white tail up. Her fat smell floods your nose. She drives uphill, hooves ripping the ground. Every muscle in you locks.',
+      'A doe, flushed from the brush, close enough to smell the fat on her. She is bounding uphill, hooves tearing at the dirt, white tail flashing. Your body goes rigid, ready.',
+    ],
     statEffects: [
       { stat: StatId.HOM, amount: 5, label: '+HOM' },
       { stat: StatId.ADV, amount: 3, label: '+ADV' },
@@ -159,6 +163,10 @@ const wolfEvents: GameEvent[] = [
     category: 'foraging',
     narrativeText:
       'Ravens circling above the pines. Below, a deer carcass half-hidden in the brush. Ribs still red, the meat gone cold. No other predator scent on it yet.',
+    narrativeVariants: [
+      'Ravens wheeling and calling over the pines. Under them, half-hidden in the brush, a deer carcass. The ribs are still red. The meat is cold. Nothing else with teeth has been at it yet.',
+      'Raven noise overhead, and the smell of old blood under it. A deer lies half-hidden in the brush, ribs red and open, meat gone cold. No other hunter\'s scent on it. Not yet.',
+    ],
     statEffects: [
       { stat: StatId.HOM, amount: -4, label: '-HOM' },
       { stat: StatId.ADV, amount: -3, label: '-ADV' },
@@ -271,7 +279,11 @@ const wolfEvents: GameEvent[] = [
     type: 'passive',
     category: 'foraging',
     narrativeText:
-      'A snowshoe hare explodes from under a spruce bough. You lunge and catch it mid-leap. A quick crunch of bone. Barely a mouthful. You swallow it in three bites, bones and all, and lick blood from your muzzle.',
+      'A snowshoe hare explodes from under a spruce bough. You lunge and catch it mid-leap. A quick crunch of bone. Not much meat on it. You swallow it in three bites, bones and all, and lick blood from your muzzle.',
+    narrativeVariants: [
+      'A hare bursts from under a spruce bough. You lunge and take it in the air. Bone crunches. There is not much of it. Three bites, bones and all, and you lick the blood from your muzzle.',
+      'Something small and fast breaks from the spruce: a hare. You snap it out of its leap. A crunch, a kick, stillness. You eat it in three bites, fur and bones, and lick your muzzle clean. Not much meat.',
+    ],
     statEffects: [
       { stat: StatId.HOM, amount: -2, label: '-HOM' },
     ],
@@ -422,6 +434,10 @@ const wolfEvents: GameEvent[] = [
     category: 'social',
     narrativeText:
       'The alpha begins. A single low note from his chest rising into the cold air. The others join: the breeding female higher, the yearlings adding wavering harmonics. You add your voice. The vibration fills your ribs, your teeth, your bones. The sound rolls out over the trees and keeps going.',
+    narrativeVariants: [
+      'One low note from the alpha\'s chest, rising. The breeding female comes in above it. The yearlings add their wavering voices. Yours rises before you choose it. The sound fills your ribs and teeth and rolls out over the trees.',
+      'The alpha lifts his head and starts low. The others join one by one, the breeding female high, the yearlings wavering between. You throw your voice in with theirs. Your chest hums with it. The sound goes out over the trees and does not come back.',
+    ],
     statEffects: [
       { stat: StatId.WIS, amount: 4, label: '+WIS' },
       { stat: StatId.TRA, amount: -6, label: '-TRA' },
@@ -548,6 +564,10 @@ const wolfEvents: GameEvent[] = [
     category: 'social',
     narrativeText:
       'The pack converges at dusk. One by one they appear from the timber. Tails wagging, muzzles pushed together, high-pitched whines. You press your face against the alpha\'s neck. Everyone is accounted for.',
+    narrativeVariants: [
+      'Dusk, and the pack comes back together. One shape, then another, out of the timber. Tails sweeping, muzzles pushed into muzzles, thin high whines. You push your face into the alpha\'s neck. Every smell you know is here.',
+      'They come out of the timber one by one as the light goes. Wagging, whining, licking at mouths. You shove in among them and press your face against the alpha\'s neck. All of them, all here.',
+    ],
     statEffects: [
       { stat: StatId.TRA, amount: -8, label: '-TRA' },
       { stat: StatId.ADV, amount: -5, label: '-ADV' },
