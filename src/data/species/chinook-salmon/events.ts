@@ -514,7 +514,7 @@ export const CHINOOK_SALMON_EVENTS: GameEvent[] = [
     id: 'salmon-spawning-event',
     type: 'active',
     category: 'reproduction',
-    narrativeText: "Your body is battered, skin mottled, jaw hooked. You release eggs into the redd. The water clouds with milt. You sweep gravel over them with the last of your strength.",
+    narrativeText: "Your body is battered, skin mottled and peeling. Over the gravel hollow you press flank to flank with another and shudder, and your body empties into the current. The water clouds. Loose gravel tumbles back over the hollow.",
     statEffects: [],
     consequences: [
       { type: 'spawn' },

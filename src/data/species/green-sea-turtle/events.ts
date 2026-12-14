@@ -269,6 +269,8 @@ const turtleEvents: GameEvent[] = [
     conditions: [
       { type: 'species', speciesIds: ['green-sea-turtle'] },
       { type: 'region', regionIds: ['nesting-beach-caribbean'] },
+      // Only females come ashore, to lay
+      { type: 'sex', sex: 'female' },
     ],
     weight: 8,
     cooldown: 6,
@@ -930,6 +932,8 @@ const turtleEvents: GameEvent[] = [
     conditions: [
       { type: 'species', speciesIds: ['green-sea-turtle'] },
       { type: 'region', regionIds: ['nesting-beach-caribbean'] },
+      // Only females come ashore, to lay
+      { type: 'sex', sex: 'female' },
       { type: 'season', seasons: ['summer'] },
     ],
     weight: 10,

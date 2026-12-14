@@ -1669,8 +1669,8 @@ const deerEvents: GameEvent[] = [
       {
         id: 'deer-settle-claim',
         label: 'Make this your home range',
-        description: 'Begin leaving rub marks and establishing trails.',
-        narrativeResult: 'You rub your antlers on the saplings and scrape the ground bare in three places. Over the following days you learn where the food is and where the predator-scent trails run.',
+        description: 'Leave your scent here and wear in your own trails.',
+        narrativeResult: 'You rub your face along the saplings and paw the ground bare in three places. Over the following days you learn where the food is and where the predator-scent trails run.',
         statEffects: [{ stat: StatId.WIS, amount: 5, label: '+WIS' }, { stat: StatId.NOV, amount: -5, label: '-NOV' }],
         consequences: [
           { type: 'set_flag', flag: 'dispersal-settled' },

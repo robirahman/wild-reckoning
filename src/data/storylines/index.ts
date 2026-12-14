@@ -484,7 +484,7 @@ export const STORYLINES: StorylineDefinition[] = [
         id: 'spawning-grounds-2',
         delayMin: 1,
         delayMax: 3,
-        narrativeText: 'The redd is yours. Your tail sweeps gravel aside, hollowing a depression in the streambed. Eggs release into the cold current. Your muscles barely respond.',
+        narrativeText: 'A hollow in the gravel, cold current pouring through it. You press in beside another, flank to flank, and shudder. The water clouds around you both. Your muscles barely respond.',
         statEffects: [
           { stat: StatId.WIS, amount: 10, duration: 4, label: '+WIS (purpose fulfilled)' },
           { stat: StatId.TRA, amount: -5, duration: 3, label: '-TRA (journey complete)' },

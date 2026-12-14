@@ -24,6 +24,7 @@ export function generateAmbientText(ctx: AmbientTextContext): string | null {
     if (entry.speciesIds && !entry.speciesIds.includes(ctx.speciesId)) continue;
     if (entry.regionIds && !entry.regionIds.includes(ctx.regionId)) continue;
     if (entry.weatherTypes && (!ctx.weatherType || !entry.weatherTypes.includes(ctx.weatherType))) continue;
+    if (entry.sexes && (!ctx.animalSex || !entry.sexes.includes(ctx.animalSex))) continue;
 
     // Species/region/weather-specific entries get a bonus weight for relevance
     let w = entry.weight ?? 1;
