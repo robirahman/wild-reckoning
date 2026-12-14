@@ -5,6 +5,7 @@ export const PIG_EVENTS: GameEvent[] = [
   // ── Industrial Feeding Events ──
   {
     id: 'pig-industrial-feeding',
+    foodSource: 'Grain feed',
     type: 'passive',
     category: 'foraging',
     narrativeText: 'A clatter from the feeder. The smell of grain hits before you see it. You shove toward the trough and eat until it is empty.',
@@ -25,6 +26,7 @@ export const PIG_EVENTS: GameEvent[] = [
   },
   {
     id: 'pig-feed-competition',
+    foodSource: 'Grain feed',
     type: 'passive',
     category: 'social',
     narrativeText: 'A larger pig shoulders you off the trough. You grab mouthfuls between shoves, snout bruised against metal.',
@@ -45,6 +47,7 @@ export const PIG_EVENTS: GameEvent[] = [
   },
   {
     id: 'pig-growth-promoters',
+    foodSource: 'Grain feed',
     type: 'passive',
     category: 'health',
     narrativeText: 'The feed smells wrong today. A sharp chemical note under the grain. Your heart races after eating. Your muscles twitch and ache.',

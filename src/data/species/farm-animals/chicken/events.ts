@@ -23,6 +23,7 @@ export const CHICKEN_EVENTS: GameEvent[] = [
   // ── Industrial Feeding Events ──
   {
     id: 'chicken-industrial-feeding',
+    foodSource: 'Feed pellets',
     type: 'passive',
     category: 'foraging',
     narrativeText: 'Pellets rattle into the trough. The light never changes. You eat, because eating is the only thing to do here.',

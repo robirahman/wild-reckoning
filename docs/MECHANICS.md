@@ -219,12 +219,12 @@ Internal values are 0–100. Players see qualitative labels:
 
 | Range | Label |
 |-------|-------|
-| 0–15 | Low |
-| 16–30 | - Medium |
-| 31–50 | Medium |
-| 51–70 | + Medium |
-| 71–85 | High |
-| 86–100 | + High |
+| 0–15 | Very low |
+| 16–30 | Low |
+| 31–50 | Moderate |
+| 51–70 | High |
+| 71–85 | Very high |
+| 86–100 | Extreme |
 
 ### Stat Modifiers
 

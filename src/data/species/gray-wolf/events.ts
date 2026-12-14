@@ -8,6 +8,7 @@ const wolfEvents: GameEvent[] = [
 
   {
     id: 'wolf-deer-chase',
+    foodSource: 'White-tailed deer',
     type: 'active',
     category: 'foraging',
     narrativeText:
@@ -69,6 +70,7 @@ const wolfEvents: GameEvent[] = [
 
   {
     id: 'wolf-moose-confrontation',
+    foodSource: 'Moose',
     type: 'active',
     category: 'foraging',
     narrativeText:
@@ -136,6 +138,7 @@ const wolfEvents: GameEvent[] = [
 
   {
     id: 'wolf-elk-ambush',
+    foodSource: 'Elk',
     type: 'active',
     category: 'foraging',
     narrativeText:
@@ -159,6 +162,7 @@ const wolfEvents: GameEvent[] = [
 
   {
     id: 'wolf-scavenge-kill',
+    foodSource: 'Deer carrion',
     type: 'active',
     category: 'foraging',
     narrativeText:
@@ -207,6 +211,7 @@ const wolfEvents: GameEvent[] = [
 
   {
     id: 'wolf-pack-takedown',
+    foodSource: 'White-tailed deer',
     type: 'passive',
     category: 'foraging',
     narrativeText:
@@ -229,6 +234,7 @@ const wolfEvents: GameEvent[] = [
 
   {
     id: 'wolf-surplus-kill',
+    foodSource: 'White-tailed deer',
     type: 'active',
     category: 'foraging',
     narrativeText:
@@ -276,6 +282,7 @@ const wolfEvents: GameEvent[] = [
 
   {
     id: 'wolf-rabbit-hunt',
+    foodSource: 'Snowshoe hare',
     type: 'passive',
     category: 'foraging',
     narrativeText:
@@ -705,6 +712,7 @@ const wolfEvents: GameEvent[] = [
 
   {
     id: 'wolf-livestock-raid',
+    foodSource: 'Cattle',
     type: 'active',
     category: 'predator',
     narrativeText:
@@ -1345,6 +1353,7 @@ const wolfEvents: GameEvent[] = [
 
   {
     id: 'wolf-coordinated-elk-hunt',
+    foodSource: 'Elk',
     type: 'active',
     category: 'foraging',
     narrativeText: 'Elk herd grazing in the valley below. The scent of them fills the air. {{npc.ally.name}} is with you. Together you can drive and ambush.',
@@ -1411,6 +1420,7 @@ const wolfEvents: GameEvent[] = [
   },
   {
     id: 'wolf-coordinated-moose-hunt',
+    foodSource: 'Moose',
     type: 'active',
     category: 'foraging',
     narrativeText: 'A bull moose in a frozen streambed. The smell of it is overwhelming: rut, browse, wet hide. You and {{npc.ally.name}} are starving. A moose can kill a wolf with a single kick. But the reward is weeks of food.',
@@ -1465,6 +1475,7 @@ const wolfEvents: GameEvent[] = [
   },
   {
     id: 'wolf-lone-hunt-penalty',
+    foodSource: 'Snowshoe hare',
     type: 'passive',
     category: 'foraging',
     narrativeText: 'Hunting alone. No packmates to drive prey or take turns at the chase. You catch a snowshoe hare. A few mouthfuls for an animal that needs elk.',

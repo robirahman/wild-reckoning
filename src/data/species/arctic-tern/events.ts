@@ -28,6 +28,7 @@ export const ARCTIC_TERN_EVENTS: GameEvent[] = [
 
   {
     id: 'tern-colony-feeding',
+    foodSource: 'Sand eels',
     type: 'active',
     category: 'foraging',
     narrativeText: 'A sand eel dangles above you, gripped in a beak. You lunge and miss. The fish slaps wet against your face before you manage to clamp down on it.',
@@ -51,6 +52,7 @@ export const ARCTIC_TERN_EVENTS: GameEvent[] = [
 
   {
     id: 'tern-plunge-dive',
+    foodSource: 'Sand eels',
     type: 'active',
     category: 'foraging',
     narrativeText: 'Silver flickers below the surface. A school of sand eels, turning in the current. You hover, wings blurring, locking the image through polarized light.',
@@ -100,6 +102,7 @@ export const ARCTIC_TERN_EVENTS: GameEvent[] = [
 
   {
     id: 'tern-krill-swarm',
+    foodSource: 'Krill',
     type: 'active',
     category: 'foraging',
     narrativeText: 'The water below is stained pink-red with krill. Millions of crustaceans churn near the surface. Other terns plunge around you, petrels wheeling above.',
@@ -120,6 +123,7 @@ export const ARCTIC_TERN_EVENTS: GameEvent[] = [
 
   {
     id: 'tern-tidal-pool-foraging',
+    foodSource: 'Small fish and shrimp',
     type: 'active',
     category: 'foraging',
     narrativeText: 'The tide has pulled back, leaving rock pools. Small fish and shrimp flick in the shallows. You step through the cold water, striking at movement.',
@@ -794,6 +798,7 @@ export const ARCTIC_TERN_EVENTS: GameEvent[] = [
 
   {
     id: 'tern-ice-edge-feeding',
+    foodSource: 'Krill and small fish',
     type: 'active',
     category: 'foraging',
     narrativeText: 'Where dark water meets ice edge, the surface churns with life. Krill clouds, fish schools, whale spouts in the distance. You hover above a lead in the ice, watching for movement below.',
@@ -813,6 +818,7 @@ export const ARCTIC_TERN_EVENTS: GameEvent[] = [
 
   {
     id: 'tern-fishing-boat',
+    foodSource: 'Fish scraps',
     type: 'active',
     category: 'foraging',
     narrativeText: 'A large floating shape drags cables through the water, churning up dead fish and scraps. Gulls swarm around it. The smell of fish is strong. The cables whip unpredictably.',
@@ -1034,6 +1040,7 @@ export const ARCTIC_TERN_EVENTS: GameEvent[] = [
 
   {
     id: 'tern-colony-foraging-info',
+    foodSource: 'Sand eels',
     type: 'passive',
     category: 'foraging',
     narrativeText: '{{npc.ally.name}} returns from the south, beak full of sand eels. Other terns notice the direction and launch one by one, heading south. You follow. A dense school of sand eels churns just below the surface.',
@@ -1105,6 +1112,7 @@ export const ARCTIC_TERN_EVENTS: GameEvent[] = [
   },
   {
     id: 'tern-salmon-smolt-forage',
+    foodSource: 'Salmon smolts',
     type: 'active',
     category: 'foraging',
     narrativeText: "The river mouth churns with silver. Thousands of salmon smolts pour from freshwater into the sea. Other terns and gulls are already plunging into the brackish water, each emerging with a fish.",

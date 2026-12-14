@@ -1,13 +1,95 @@
+.headerBar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-sm);
+}
+
 .turnHeader {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  column-gap: var(--space-md);
   font-family: var(--font-ui);
+}
+
+.controls {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.speed {
+  display: inline-flex;
+}
+
+/* History, Save, Quit, Journal, Sound, theme and Menu share one look */
+.headerButton {
+  background: none;
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  padding: 2px 8px;
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.headerButton:hover {
+  background: var(--color-bar-bg);
+}
+
+.quitButton {
+  color: var(--color-danger);
+}
+
+.historyButton {
+  margin-right: 10px;
+}
+
+/* Menu disclosure (phones) */
+.menu {
+  position: relative;
+}
+
+.menuButton {
+  font-weight: 600;
+}
+
+.menuPanel {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 6px);
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 170px;
+  padding: var(--space-sm);
+  background: var(--color-panel-bg);
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+}
+
+.menuPanel .headerButton {
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 12px;
+  font-size: 0.9rem;
+  text-align: left;
 }
 
 .date {
   font-size: 1.1rem;
   font-weight: 600;
+}
+
+.dateText {
+  white-space: nowrap;
 }
 
 .turn {
@@ -41,5 +123,58 @@
 
   .turn {
     font-size: 0.95rem;
+  }
+}
+
+/* Phones: date and weather with the Menu on the first row, History, turn and
+   speed on the second; notes span the width below. Save, Quit, Journal, Sound
+   and the theme switch live in the Menu (see GameControls). */
+@media (max-width: 600px) {
+  .headerBar {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas:
+      "date date menu"
+      "turn speed speed";
+    align-items: center;
+    column-gap: var(--space-sm);
+    row-gap: 6px;
+  }
+
+  .turnHeader,
+  .controls {
+    display: contents;
+  }
+
+  .date {
+    grid-area: date;
+    font-size: 0.9rem;
+  }
+
+  .weatherBadge {
+    margin-left: 6px;
+  }
+
+  .turn {
+    grid-area: turn;
+    white-space: nowrap;
+  }
+
+  .speed {
+    grid-area: speed;
+    justify-self: end;
+  }
+
+  .menu {
+    grid-area: menu;
+    justify-self: end;
+  }
+
+  .note {
+    grid-column: 1 / -1;
+  }
+
+  .headerButton {
+    min-height: 32px;
   }
 }

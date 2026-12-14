@@ -21,6 +21,8 @@ export interface SeasonalBrowseEntry {
   /** Additional random check: probability this entry is used vs fallback (1.0 = always) */
   chance?: number;
 
+  /** What the animal eats here, in its own terms; omit where it finds next to nothing */
+  foodSource?: string;
   /** Bonus/penalty calories on top of baseline */
   bonusCalories: number;
   /** HOM stat change */
@@ -138,6 +140,7 @@ export const SEASONAL_BROWSE_CONFIG: SeasonalBrowseConfig = {
     {
       season: 'winter',
       weather: 'snow',
+      foodSource: 'Dead grass under snow',
       bonusCalories: -30,
       homChange: 3,
       narrative: 'You paw through snow to reach dead grass. Nosing aside frozen leaves. Enough to quiet the gut-ache, barely.',
@@ -146,6 +149,7 @@ export const SEASONAL_BROWSE_CONFIG: SeasonalBrowseConfig = {
     // Winter — mild (default winter)
     {
       season: 'winter',
+      foodSource: 'Balsam fir and cedar',
       bonusCalories: 0,
       homChange: 2,
       narrative: 'The cedar is browsed bare as high as you can reach. You strip balsam fir instead. Resinous, bitter. It fills the rumen.',
@@ -154,6 +158,7 @@ export const SEASONAL_BROWSE_CONFIG: SeasonalBrowseConfig = {
     // Spring
     {
       season: 'spring',
+      foodSource: 'Clover and maple shoots',
       bonusCalories: 50,
       homChange: -5,
       narrative: 'New buds on every branch. Green shoots pushing through leaf litter. You graze on dandelion, fresh clover, young maple leaves. The taste is sharp and wet.',
@@ -162,6 +167,7 @@ export const SEASONAL_BROWSE_CONFIG: SeasonalBrowseConfig = {
     // Summer
     {
       season: 'summer',
+      foodSource: 'Wildflowers and forbs',
       bonusCalories: 40,
       homChange: -4,
       narrative: 'Wildflowers in the clearings, forbs along the creek, mushrooms in the damp leaf litter. You eat without hurrying. The rumen works steadily.',
@@ -171,6 +177,7 @@ export const SEASONAL_BROWSE_CONFIG: SeasonalBrowseConfig = {
     {
       season: 'autumn',
       chance: 0.4,
+      foodSource: 'Acorns',
       bonusCalories: 100,
       homChange: -6,
       narrative: 'Acorns everywhere on the forest floor. You crunch through them steadily. Bitter taste first, then rich and oily. Your ribs are padding over.',
@@ -179,6 +186,7 @@ export const SEASONAL_BROWSE_CONFIG: SeasonalBrowseConfig = {
     // Autumn — normal
     {
       season: 'autumn',
+      foodSource: 'Dried grass and fallen fruit',
       bonusCalories: 20,
       homChange: -2,
       narrative: 'Dried grasses, fallen fruit, the last forbs. You work through what is available.',
@@ -188,6 +196,7 @@ export const SEASONAL_BROWSE_CONFIG: SeasonalBrowseConfig = {
 
   fallback: {
     season: 'any',
+    foodSource: 'Forest browse',
     bonusCalories: 0,
     homChange: 0,
     narrative: 'You browse on what the forest offers. The rumen fills.',
@@ -225,6 +234,7 @@ export const RISKY_FORAGING_CONFIG: RiskyForagingConfig = {
             const caught = innerCtx.rng.chance(0.03);
             return {
               ...base,
+              foodSource: 'Orchard fruit',
               statEffects: [
                 { stat: StatId.ADV, amount: 5, duration: 2, label: '+ADV' },
                 { stat: StatId.NOV, amount: 3, duration: 2, label: '+NOV' },
@@ -271,6 +281,7 @@ export const RISKY_FORAGING_CONFIG: RiskyForagingConfig = {
           modifyOutcome(base) {
             return {
               ...base,
+              foodSource: 'Corn',
               statEffects: [{ stat: StatId.HOM, amount: 8, duration: 3, label: '+HOM' }],
               consequences: [{ type: 'add_calories' as const, amount: 5 * KCAL_PER_LB, source: 'cornfield-gorge' }],
             };
@@ -285,6 +296,7 @@ export const RISKY_FORAGING_CONFIG: RiskyForagingConfig = {
           modifyOutcome(base) {
             return {
               ...base,
+              foodSource: 'Corn',
               statEffects: [{ stat: StatId.HOM, amount: -3, label: '-HOM' }],
               consequences: [{ type: 'add_calories' as const, amount: 2 * KCAL_PER_LB, source: 'cornfield-cautious' }],
             };
@@ -327,6 +339,7 @@ export const RISKY_FORAGING_CONFIG: RiskyForagingConfig = {
                 { stat: StatId.HOM, amount: -4, label: '-HOM' },
                 { stat: StatId.IMM, amount: -3, label: '-IMM' },
               ],
+              foodSource: 'Mushrooms',
               consequences: [{ type: 'modify_nutrients', nutrient: 'minerals', amount: 8 }],
             };
           },

@@ -89,6 +89,7 @@ export function createSeasonalBrowseTrigger(config: SeasonalBrowseConfig): Simul
           ? [{ type: 'add_calories' as const, amount: entry.bonusCalories, source: 'seasonal-browse' }]
           : [],
         narrativeText,
+        foodSource: entry.foodSource,
         narrativeContext: buildNarrativeContext({
           eventCategory: config.category,
           eventType: 'seasonal-browse',

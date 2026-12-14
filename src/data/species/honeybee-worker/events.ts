@@ -301,6 +301,7 @@ export const HONEYBEE_WORKER_EVENTS: GameEvent[] = [
 
   {
     id: 'bee-nectar-foraging',
+    foodSource: 'Nectar',
     type: 'active',
     category: 'foraging',
     narrativeText: 'Clover, goldenrod, wild bergamot. Each flower offers a trace of nectar. You must visit hundreds to fill your honey stomach.',
@@ -416,6 +417,7 @@ export const HONEYBEE_WORKER_EVENTS: GameEvent[] = [
 
   {
     id: 'bee-pesticide-exposure',
+    foodSource: 'Nectar',
     type: 'active',
     category: 'health',
     narrativeText: 'The flowers ahead smell sweet, but underneath the floral scent, something chemical. The petals are coated. The pollen is coated.',

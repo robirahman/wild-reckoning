@@ -39,6 +39,7 @@ import { isSimulationMode } from '../simulation/mode';
 import { drainDebriefingEntries } from '../simulation/events/SimEventGenerator';
 import { computeInstincts } from '../simulation/instinct/engine';
 import { isMatingTime } from './ReproductionSystem';
+import { countFoodSources } from './foodSources';
 
 export type GameStore = Pick<StoreApi<GameState>, 'getState' | 'setState'>;
 
@@ -321,7 +322,8 @@ function trackEncountersAndLifetimeStats(store: GameStore, events: ResolvedEvent
   let predatorsEvaded = 0;
   let preyEaten = 0;
   let rivalsDefeated = 0;
-  const foodSourceHits: Record<string, number> = {};
+  // Only events that name what the animal ate count toward its top food source
+  const foodSourceHits = countFoodSources(events, turnResult.eventOutcomes);
 
   for (const outcome of turnResult.eventOutcomes) {
     const event = events.find((e) => e.definition.id === outcome.eventId);
@@ -330,7 +332,6 @@ function trackEncountersAndLifetimeStats(store: GameStore, events: ResolvedEvent
     const ateSomething = outcome.consequences.some((c) => c.type === 'modify_weight' && c.amount > 0);
 
     if (tags.includes('foraging') && ateSomething) {
-      foodSourceHits[event.definition.id] = (foodSourceHits[event.definition.id] || 0) + 1;
       if (state.speciesBundle.config.diet !== 'herbivore') preyEaten++;
     }
     if (tags.includes('predator') && outcome.deathRollSurvived === true) {
@@ -366,8 +367,8 @@ function trackEncountersAndLifetimeStats(store: GameStore, events: ResolvedEvent
     const animal = store.getState().animal;
     const lifetime = animal.lifetimeStats;
     const foodSources = { ...lifetime.foodSources };
-    for (const [id, count] of Object.entries(foodSourceHits)) {
-      foodSources[id] = (foodSources[id] || 0) + count;
+    for (const [food, count] of Object.entries(foodSourceHits)) {
+      foodSources[food] = (foodSources[food] || 0) + count;
     }
     store.setState({
       animal: {

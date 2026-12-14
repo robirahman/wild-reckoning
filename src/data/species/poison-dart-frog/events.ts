@@ -25,6 +25,7 @@ export const POISON_DART_FROG_EVENTS: GameEvent[] = [
 
   {
     id: 'frog-mother-feeds-egg',
+    foodSource: 'Mother\'s eggs',
     type: 'passive',
     category: 'foraging',
     narrativeText: 'The water shudders. Heavy vibrations travel up the plant wall. A shape appears at the rim and something round and soft drops into the pool beside you. Food.',
@@ -68,6 +69,7 @@ export const POISON_DART_FROG_EVENTS: GameEvent[] = [
 
   {
     id: 'frog-ant-foraging',
+    foodSource: 'Ants',
     type: 'active',
     category: 'foraging',
     narrativeText: 'A line of ants crosses the leaf litter. You detect their chemical traces through the pads of your feet. Each one carries compounds your skin needs.',
@@ -118,6 +120,7 @@ export const POISON_DART_FROG_EVENTS: GameEvent[] = [
 
   {
     id: 'frog-mite-hunt',
+    foodSource: 'Mites',
     type: 'active',
     category: 'foraging',
     narrativeText: 'Under a rotting log, mites cluster in the damp. Your tongue finds them one by one. Their chemical taste is strong.',
@@ -141,6 +144,7 @@ export const POISON_DART_FROG_EVENTS: GameEvent[] = [
 
   {
     id: 'frog-fruit-fly-feast',
+    foodSource: 'Fruit flies',
     type: 'passive',
     category: 'foraging',
     narrativeText: 'A fallen fruit crawls with tiny flies. You sit at its edge and pick them off. They carry no useful compounds, but they fill the gut.',

@@ -1,6 +1,8 @@
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { AnimalIdentity } from './AnimalIdentity';
 import { StatCategory } from './StatCategory';
+import { StatBar } from './StatBar';
+import { BodyConditionGauge } from './BodyConditionGauge';
 import { useGameStore } from '../../store/gameStore';
 import { StatId, StatCategory as StatCategoryEnum, computeEffectiveValue } from '../../types';
 import { STAT_NAMES, STAT_DESCRIPTIONS } from '../../types/stats';
@@ -57,10 +59,20 @@ function computeTrends(
   return trends;
 }
 
+/** The headline gauges, in plain words; the nine stats sit below as their breakdown */
+const HEADLINE_STATS: { statId: StatId; label: string }[] = [
+  { statId: StatId.HEA, label: 'Health' },
+  { statId: StatId.STR, label: 'Stress' },
+  { statId: StatId.WIS, label: 'Experience' },
+];
+
+const ALL_STAT_IDS = new Set<string>(Object.values(StatId));
+
 export function StatsPanel() {
   const stats = useGameStore((s) => s.animal.stats);
   const turnHistory = useGameStore((s) => s.turnHistory);
   const highlightedStat = useGameStore((s) => s.highlightedStat);
+  const [detailsOpen, setDetailsOpen] = useState(false);
 
   // Compute effective values for display
   const effectiveValues = useMemo(() => {
@@ -87,6 +99,10 @@ export function StatsPanel() {
 
   const social = useGameStore((s) => s.animal.social);
 
+  // A result badge pointing at a stat opens the breakdown so the stat can be seen
+  const highlightIsStat = !!highlightedStat && ALL_STAT_IDS.has(highlightedStat);
+  const showDetails = detailsOpen || highlightIsStat;
+
   return (
     <div className={styles.statsPanel}>
       <h2 className={styles.title}>Your Stats</h2>
@@ -106,7 +122,33 @@ export function StatsPanel() {
           <span style={{ marginLeft: 8, fontSize: '0.8rem' }}>(Dominance: {social.dominance})</span>
         </div>
       )}
-      <div className={styles.categories}>
+      <div className={styles.headline}>
+        <BodyConditionGauge />
+        {HEADLINE_STATS.map(({ statId, label }) => (
+          <StatBar
+            key={statId}
+            variant="headline"
+            label={label}
+            statId={statId}
+            value={effectiveValues[statId]}
+            trend={trends[statId]}
+            modifiers={allModifiers}
+            highlighted={highlightedStat === statId}
+          />
+        ))}
+      </div>
+      <button
+        type="button"
+        className={styles.detailsToggle}
+        aria-expanded={showDetails}
+        aria-controls="stat-breakdown"
+        onClick={() => setDetailsOpen((open) => !open)}
+      >
+        <span aria-hidden="true">{showDetails ? '\u25BE' : '\u25B8'}</span>
+        {showDetails ? 'Hide stat breakdown' : 'Show stat breakdown'}
+        <span className={styles.detailsToggleCount}>(all 9 stats)</span>
+      </button>
+      <div id="stat-breakdown" className={styles.categories} hidden={!showDetails}>
         {CATEGORIES.map((cat) => (
           <StatCategory
             key={cat.label}

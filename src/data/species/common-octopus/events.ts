@@ -77,6 +77,7 @@ export const COMMON_OCTOPUS_EVENTS: GameEvent[] = [
 
   {
     id: 'octopus-first-hunt',
+    foodSource: 'Crabs and mussels',
     type: 'active',
     category: 'foraging',
     narrativeText: 'A shore crab sits on sand between two rocks. Your suckers taste its chemical trail. Your arms twitch.',
@@ -173,6 +174,7 @@ export const COMMON_OCTOPUS_EVENTS: GameEvent[] = [
 
   {
     id: 'octopus-rock-tool',
+    foodSource: 'Clams',
     type: 'active',
     category: 'foraging',
     narrativeText: 'A large clam is wedged into a crevice, shell sealed tight. Your suckers cannot pry it open. Loose rocks lie nearby.',
@@ -276,6 +278,7 @@ export const COMMON_OCTOPUS_EVENTS: GameEvent[] = [
 
   {
     id: 'octopus-crab-hunt',
+    foodSource: 'Crabs',
     type: 'active',
     category: 'foraging',
     narrativeText: 'A large spider crab crosses a rocky outcrop. Slow, well-armored. Your suckers taste its chemical trail on the rock.',
@@ -330,6 +333,7 @@ export const COMMON_OCTOPUS_EVENTS: GameEvent[] = [
 
   {
     id: 'octopus-mussel-feast',
+    foodSource: 'Mussels',
     type: 'passive',
     category: 'foraging',
     narrativeText: 'A bed of mussels clings to submerged rock. You pry them open one by one, suckers gripping each shell, tasting the meat inside. Tedious. Reliable.',
@@ -355,6 +359,7 @@ export const COMMON_OCTOPUS_EVENTS: GameEvent[] = [
 
   {
     id: 'octopus-fish-ambush',
+    foodSource: 'Fish and crabs',
     type: 'active',
     category: 'foraging',
     narrativeText: 'A damselfish darts in and out of a coral head. Faster than crabs, more alert. Your suckers taste its trail in the water.',
@@ -1117,6 +1122,7 @@ export const COMMON_OCTOPUS_EVENTS: GameEvent[] = [
 
   {
     id: 'octopus-night-hunt',
+    foodSource: 'Crabs, fish and shrimp',
     type: 'active',
     category: 'foraging',
     narrativeText: 'The light fades. Your chemoreceptors sharpen in the dark water. The reef smells different at night: sleeping fish, active crabs, different chemical signatures.',

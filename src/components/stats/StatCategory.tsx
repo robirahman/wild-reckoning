@@ -16,7 +16,7 @@ interface StatCategoryProps {
 export function StatCategory({ label, stats, values, trends, modifiers, highlightedStat }: StatCategoryProps) {
   return (
     <div className={styles.category}>
-      <h4 className={styles.categoryLabel}>{label} =</h4>
+      <h4 className={styles.categoryLabel}>{label}</h4>
       {stats.map((statId) => (
         <StatBar
           key={statId}

@@ -9,6 +9,7 @@ const deerEvents: GameEvent[] = [
 
   {
     id: 'deer-acorn-mast-year',
+    foodSource: 'Acorns',
     type: 'active',
     category: 'foraging',
     simulated: true,
@@ -31,6 +32,7 @@ const deerEvents: GameEvent[] = [
 
   {
     id: 'deer-mushroom-patch',
+    foodSource: 'Mushrooms',
     type: 'active',
     category: 'foraging',
     simulated: true,
@@ -67,6 +69,7 @@ const deerEvents: GameEvent[] = [
 
   {
     id: 'deer-apple-orchard',
+    foodSource: 'Fallen apples',
     type: 'active',
     category: 'foraging',
     simulated: true,
@@ -116,6 +119,7 @@ const deerEvents: GameEvent[] = [
 
   {
     id: 'deer-corn-field-raid',
+    foodSource: 'Corn',
     type: 'active',
     category: 'foraging',
     simulated: true,
@@ -161,6 +165,7 @@ const deerEvents: GameEvent[] = [
 
   {
     id: 'deer-clover-meadow',
+    foodSource: 'Clover',
     type: 'passive',
     category: 'foraging',
     simulated: true,

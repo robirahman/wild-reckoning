@@ -1,4 +1,5 @@
 import type { GameSlice, UISlice } from './types';
+import { TUTORIAL_STEPS } from '../../data/tutorial';
 
 export const createUISlice: GameSlice<UISlice> = (set, get) => ({
   phase: 'menu',
@@ -16,7 +17,8 @@ export const createUISlice: GameSlice<UISlice> = (set, get) => ({
   advanceTutorial: () => {
     const current = get().tutorialStep;
     if (current !== null) {
-      if (current >= 4) { // Max tutorial steps
+      // Finishing the last step marks the tutorial seen, like skipping it does
+      if (current >= TUTORIAL_STEPS.length - 1) {
         localStorage.setItem('wild-reckoning-tutorial-seen', 'true');
         set({ tutorialStep: null });
       } else {

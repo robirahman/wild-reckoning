@@ -8,6 +8,7 @@ export const FIG_WASP_EVENTS: GameEvent[] = [
 
   {
     id: 'figwasp-gall-feeding',
+    foodSource: 'Fig gall tissue',
     type: 'active',
     category: 'foraging',
     narrativeText: 'Nutritive tissue surrounds you on all sides. The gall wall is warm and close. You feed.',
