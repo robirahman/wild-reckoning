@@ -8,6 +8,7 @@ const turtleEvents: GameEvent[] = [
 
   {
     id: 'turtle-seagrass-meadow-feast',
+    foodSource: 'Seagrass',
     type: 'active',
     category: 'foraging',
     narrativeText:
@@ -29,6 +30,7 @@ const turtleEvents: GameEvent[] = [
 
   {
     id: 'turtle-algae-reef-grazing',
+    foodSource: 'Algae',
     type: 'active',
     category: 'foraging',
     narrativeText:
@@ -97,6 +99,7 @@ const turtleEvents: GameEvent[] = [
 
   {
     id: 'turtle-deep-dive-feeding',
+    foodSource: 'Algae',
     type: 'active',
     category: 'foraging',
     narrativeText:
@@ -118,6 +121,7 @@ const turtleEvents: GameEvent[] = [
 
   {
     id: 'turtle-degraded-seagrass-bed',
+    foodSource: 'Seagrass',
     type: 'active',
     category: 'foraging',
     narrativeText:
@@ -140,6 +144,7 @@ const turtleEvents: GameEvent[] = [
 
   {
     id: 'turtle-coral-reef-grazing',
+    foodSource: 'Algae',
     type: 'active',
     category: 'foraging',
     narrativeText:
@@ -643,6 +648,7 @@ const turtleEvents: GameEvent[] = [
 
   {
     id: 'turtle-seagrass-fluke-exposure',
+    foodSource: 'Seagrass',
     type: 'passive',
     category: 'health',
     narrativeText:
@@ -677,6 +683,7 @@ const turtleEvents: GameEvent[] = [
 
   {
     id: 'turtle-contaminated-seagrass-grazing',
+    foodSource: 'Seagrass',
     type: 'passive',
     category: 'health',
     narrativeText:

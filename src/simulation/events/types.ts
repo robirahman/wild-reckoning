@@ -80,6 +80,11 @@ export interface SimulationOutcome {
   narrativeContext?: NarrativeContext;
   /** Additional tags to merge with the template's base tags */
   extraTags?: string[];
+  /**
+   * What the animal eats in this outcome, in its own terms ("Acorns"). Copied
+   * to the GameEvent's foodSource so it counts toward the top food source.
+   */
+  foodSource?: string;
 }
 
 // ── Simulation Trigger ──

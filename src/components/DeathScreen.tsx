@@ -104,11 +104,9 @@ export function DeathScreen() {
     return bundle ? bundle.config.name : u.speciesId;
   });
 
-  // Find top food source
-  const topFoodEntry = Object.entries(animal.lifetimeStats.foodSources).sort((a, b) => b[1] - a[1])[0];
-  const favoriteFood = topFoodEntry 
-    ? topFoodEntry[0].split('-').slice(1).map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ')
-    : null;
+  // Top food source: the food label the animal ate most often, shown as written
+  const topFoodEntry = Object.entries(animal.lifetimeStats.foodSources ?? {}).sort((a, b) => b[1] - a[1])[0];
+  const favoriteFood = topFoodEntry ? topFoodEntry[0] : null;
 
   // Wandering and weather don't apply to an animal that never left its pen
   const captive = isCaptive(config);

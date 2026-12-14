@@ -14,6 +14,7 @@ export const allEvents: GameEvent[] = [
 
   {
     id: 'foraging-blueberry-shrub',
+    foodSource: 'Blueberries',
     type: 'active',
     category: 'foraging',
     simulated: true,
@@ -49,6 +50,7 @@ export const allEvents: GameEvent[] = [
 
   {
     id: 'foraging-acorn-mast',
+    foodSource: 'Acorns',
     type: 'active',
     category: 'foraging',
     simulated: true,
@@ -69,6 +71,7 @@ export const allEvents: GameEvent[] = [
 
   {
     id: 'foraging-browse-saplings',
+    foodSource: 'Maple buds and bark',
     type: 'active',
     category: 'foraging',
     simulated: true,
@@ -108,6 +111,7 @@ export const allEvents: GameEvent[] = [
 
   {
     id: 'foraging-crop-field',
+    foodSource: 'Field crops',
     type: 'active',
     category: 'foraging',
     simulated: true,
@@ -875,6 +879,7 @@ export const allEvents: GameEvent[] = [
 
   {
     id: 'migration-winter-yard-browse',
+    foodSource: 'Cedar browse',
     type: 'passive',
     category: 'foraging',
     simulated: true,
@@ -959,6 +964,7 @@ export const allEvents: GameEvent[] = [
 
   {
     id: 'migration-winter-yard-predator',
+    foodSource: 'Cedar browse',
     type: 'active',
     category: 'predator',
     simulated: true,
@@ -1116,6 +1122,7 @@ export const allEvents: GameEvent[] = [
 
   {
     id: 'chain-crop-field-return',
+    foodSource: 'Field crops',
     type: 'active',
     category: 'foraging',
     simulated: true,
@@ -1315,6 +1322,7 @@ export const allEvents: GameEvent[] = [
 
   {
     id: 'social-territorial-dispute',
+    foodSource: 'Tender young browse',
     type: 'active',
     category: 'social',
     narrativeText: "Another deer is already at the browse patch, the one with tender young growth and the sheltering overhang. It sees you and lowers its head, ears flattened, one forehoof stamping. The muscles in its neck bunch tight.",
@@ -1361,6 +1369,7 @@ export const allEvents: GameEvent[] = [
 
   {
     id: 'foraging-mushroom-patch',
+    foodSource: 'Mushrooms',
     type: 'active',
     category: 'foraging',
     simulated: true,

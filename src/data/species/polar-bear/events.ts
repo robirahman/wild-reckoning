@@ -8,6 +8,7 @@ export const POLAR_BEAR_EVENTS: GameEvent[] = [
 
   {
     id: 'pb-seal-breathing-hole',
+    foodSource: 'Ringed seal',
     type: 'active',
     category: 'foraging',
     narrativeText:
@@ -59,6 +60,7 @@ export const POLAR_BEAR_EVENTS: GameEvent[] = [
 
   {
     id: 'pb-seal-haul-out-raid',
+    foodSource: 'Bearded seal',
     type: 'active',
     category: 'foraging',
     narrativeText:
@@ -81,6 +83,7 @@ export const POLAR_BEAR_EVENTS: GameEvent[] = [
 
   {
     id: 'pb-beluga-hunt',
+    foodSource: 'Beluga whale',
     type: 'active',
     category: 'foraging',
     narrativeText:
@@ -102,6 +105,7 @@ export const POLAR_BEAR_EVENTS: GameEvent[] = [
 
   {
     id: 'pb-whale-carcass',
+    foodSource: 'Whale blubber',
     type: 'passive',
     category: 'foraging',
     narrativeText:
@@ -124,6 +128,7 @@ export const POLAR_BEAR_EVENTS: GameEvent[] = [
 
   {
     id: 'pb-kelp-foraging',
+    foodSource: 'Kelp',
     type: 'active',
     category: 'foraging',
     narrativeText:
@@ -398,6 +403,7 @@ export const POLAR_BEAR_EVENTS: GameEvent[] = [
 
   {
     id: 'pb-garbage-dump',
+    foodSource: 'Garbage',
     type: 'active',
     category: 'foraging',
     narrativeText:
@@ -455,6 +461,7 @@ export const POLAR_BEAR_EVENTS: GameEvent[] = [
 
   {
     id: 'pb-rival-confrontation',
+    foodSource: 'Seal carcass',
     type: 'active',
     category: 'social',
     narrativeText:
@@ -1241,6 +1248,7 @@ export const POLAR_BEAR_EVENTS: GameEvent[] = [
   },
   {
     id: 'pb-arctic-tern-colony-raid',
+    foodSource: 'Tern eggs and chicks',
     type: 'active',
     category: 'foraging',
     narrativeText: "Thousands of terns ahead, screaming. They dive-bomb anything that moves. The ground is covered with nests. Eggs and small, downy chicks. The smell of protein.",

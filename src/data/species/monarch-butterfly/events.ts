@@ -8,6 +8,7 @@ export const MONARCH_BUTTERFLY_EVENTS: GameEvent[] = [
 
   {
     id: 'monarch-milkweed-patch',
+    foodSource: 'Milkweed',
     type: 'active',
     category: 'foraging',
     narrativeText: "A thick stand of milkweed. The chemical signature registers through your tarsi the moment you land. The cardiac glycosides seep into your tissues with each feeding.",
@@ -31,6 +32,7 @@ export const MONARCH_BUTTERFLY_EVENTS: GameEvent[] = [
 
   {
     id: 'monarch-nectar-meadow',
+    foodSource: 'Nectar',
     type: 'active',
     category: 'foraging',
     narrativeText: "Coneflowers, black-eyed Susans, blazing star. You uncoil your proboscis and probe flower after flower. The sun heats your wings as you feed.",
@@ -53,6 +55,7 @@ export const MONARCH_BUTTERFLY_EVENTS: GameEvent[] = [
 
   {
     id: 'monarch-pesticide-milkweed',
+    foodSource: 'Milkweed',
     type: 'active',
     category: 'foraging',
     narrativeText: "Milkweed grows along the edge of a crop field. The leaves look healthy, but a faint chemical trace clings to the plant surface.",
@@ -128,6 +131,7 @@ export const MONARCH_BUTTERFLY_EVENTS: GameEvent[] = [
 
   {
     id: 'monarch-goldenrod-fuel',
+    foodSource: 'Nectar',
     type: 'active',
     category: 'foraging',
     narrativeText: "Goldenrod fields, dense and yellow. You feed urgently, storing lipids in your abdomen. Every milligram of fat is distance you can fly later.",
@@ -638,6 +642,7 @@ export const MONARCH_BUTTERFLY_EVENTS: GameEvent[] = [
 
   {
     id: 'monarch-gulf-states-crossing',
+    foodSource: 'Nectar',
     type: 'passive',
     category: 'migration',
     narrativeText: "The air is thick with other monarchs, all flowing the same direction through live oaks and mesquite. Asters and tropical milkweed line the roadsides. You stop to refuel.",

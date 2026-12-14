@@ -8,6 +8,7 @@ export const CHINOOK_SALMON_EVENTS: GameEvent[] = [
 
   {
     id: 'salmon-krill-feast',
+    foodSource: 'Krill',
     type: 'active',
     category: 'foraging',
     narrativeText: "A dense swarm of krill rises from below. The water thickens with their bodies. You open your mouth and swim through, filtering thousands with each pass.",
@@ -26,6 +27,7 @@ export const CHINOOK_SALMON_EVENTS: GameEvent[] = [
 
   {
     id: 'salmon-baitfish-school',
+    foodSource: 'Herring',
     type: 'active',
     category: 'foraging',
     narrativeText: "Silver flashes ahead. A school of herring. You accelerate into the ball of fish, snapping at stragglers. The school reforms behind you.",
@@ -624,6 +626,7 @@ export const CHINOOK_SALMON_EVENTS: GameEvent[] = [
 
   {
     id: 'salmon-squid-hunt',
+    foodSource: 'Squid',
     type: 'active',
     category: 'foraging',
     narrativeText: "Far below, bioluminescent flashes pulse in the dark water. Each flash is something living, something edible. The cold deepens with every body-length of descent.",
@@ -662,6 +665,7 @@ export const CHINOOK_SALMON_EVENTS: GameEvent[] = [
 
   {
     id: 'salmon-plankton-bloom',
+    foodSource: 'Herring and anchovies',
     type: 'passive',
     category: 'foraging',
     narrativeText: "The water is thick with plankton. Everything in the water column is feeding. Herring, anchovies, jellyfish. You eat until your body aches.",
@@ -681,6 +685,7 @@ export const CHINOOK_SALMON_EVENTS: GameEvent[] = [
 
   {
     id: 'salmon-current-ride',
+    foodSource: 'Small drifting prey',
     type: 'passive',
     category: 'foraging',
     narrativeText: "You find the edge of an ocean current. Strong, steady, flowing the direction you need. You ease into it. Your muscles unwind. Small prey tumbles past in the flow and you snap at it without effort.",
@@ -1569,6 +1574,7 @@ export const CHINOOK_SALMON_EVENTS: GameEvent[] = [
 
   {
     id: 'salmon-deep-dive-hunt',
+    foodSource: 'Krill and lanternfish',
     type: 'active',
     category: 'foraging',
     narrativeText: "Below you, a dense layer of krill and lanternfish is rising with the dusk. The concentration of food down there is far greater than the surface. But the cold deepens with every body-length, and your swim bladder aches with the pressure.",

@@ -162,7 +162,8 @@ export interface LifetimeStats {
   maxWeight: number;
   regionsVisited: string[]; // Use array for easier serialization
   maxGeneration: number;
-  foodSources: Record<string, number>; // Event ID -> Count
+  /** What the animal ate, by the food label events name (GameEvent.foodSource) -> times eaten */
+  foodSources: Record<string, number>;
 }
 
 export const INITIAL_LIFETIME_STATS: LifetimeStats = {

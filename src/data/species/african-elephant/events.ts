@@ -8,6 +8,7 @@ export const AFRICAN_ELEPHANT_EVENTS: GameEvent[] = [
 
   {
     id: 'elephant-acacia-browsing',
+    foodSource: 'Acacia leaves',
     type: 'active',
     category: 'foraging',
     narrativeText:
@@ -24,6 +25,7 @@ export const AFRICAN_ELEPHANT_EVENTS: GameEvent[] = [
 
   {
     id: 'elephant-bark-stripping',
+    foodSource: 'Baobab bark',
     type: 'active',
     category: 'foraging',
     narrativeText:
@@ -39,6 +41,7 @@ export const AFRICAN_ELEPHANT_EVENTS: GameEvent[] = [
 
   {
     id: 'elephant-crop-raiding',
+    foodSource: 'Maize',
     type: 'active',
     category: 'foraging',
     narrativeText:
@@ -639,6 +642,7 @@ export const AFRICAN_ELEPHANT_EVENTS: GameEvent[] = [
 
   {
     id: 'elephant-marula-fruit',
+    foodSource: 'Marula fruit',
     type: 'active',
     category: 'foraging',
     narrativeText:
@@ -714,6 +718,7 @@ export const AFRICAN_ELEPHANT_EVENTS: GameEvent[] = [
 
   {
     id: 'elephant-grass-fire-aftermath',
+    foodSource: 'Fresh green shoots',
     type: 'passive',
     category: 'foraging',
     narrativeText:
@@ -1191,6 +1196,7 @@ export const AFRICAN_ELEPHANT_EVENTS: GameEvent[] = [
 
   {
     id: 'elephant-seasonal-fruit',
+    foodSource: 'Wild figs',
     type: 'active',
     category: 'seasonal',
     narrativeText:
