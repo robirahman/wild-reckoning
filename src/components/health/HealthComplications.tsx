@@ -13,6 +13,7 @@ export function HealthComplications() {
       {injuries.map((injury) => (
         <InjuryCard
           key={`${injury.definitionId}-${injury.bodyPartDetail}`}
+          injuryId={injury.definitionId}
           name={injury.definitionId.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase())}
           description={`Your ${injury.bodyPartDetail} was injured. ${injury.turnsRemaining} turns remaining until healed${injury.isResting ? ' (resting)' : ' (not resting — risk of worsening)'}.`}
         />

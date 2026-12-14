@@ -18,6 +18,7 @@ export function ParasiticInfections() {
         return (
           <ParasiteCard
             key={parasite.definitionId}
+            parasiteId={parasite.definitionId}
             name={def.name}
             severity={stage.severity}
             effects={[

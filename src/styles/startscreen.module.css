@@ -139,6 +139,21 @@
   background: var(--color-bar-bg);
 }
 
+/* With a portrait (only when the art manifest has one) */
+.speciesButton.withPortrait {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.speciesPortrait {
+  width: 64px;
+  height: 64px;
+  flex-shrink: 0;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
 .speciesButton:disabled {
   cursor: default;
   opacity: 0.45;

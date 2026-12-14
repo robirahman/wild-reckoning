@@ -16,6 +16,7 @@ import { useSpeciesUnlocks } from '../hooks/useSpeciesUnlocks';
 import { isCaptive } from '../engine/captivity';
 import { SCENARIOS } from '../data/scenarios';
 import { ThemeToggle } from './ThemeToggle';
+import { SPECIES_PORTRAITS, artUrl } from '../data/artManifest';
 import styles from '../styles/startscreen.module.css';
 
 export function StartScreen() {
@@ -131,25 +132,29 @@ export function StartScreen() {
         <div className={styles.columnGroup}>
           {unlockedBundles.map((bundle) => {
             const isSelected = selectedSpeciesId === bundle.config.id;
+            const portrait = SPECIES_PORTRAITS[bundle.config.id];
             return (
               <button
                 key={bundle.config.id}
                 onClick={() => handleSpeciesChange(bundle)}
                 aria-pressed={isSelected}
-                className={`${styles.speciesButton} ${isSelected ? styles.selected : ''}`}
+                className={`${styles.speciesButton} ${isSelected ? styles.selected : ''}${portrait ? ` ${styles.withPortrait}` : ''}`}
               >
-                <div className={`${styles.speciesName} ${isSelected ? styles.selected : ''}`}>
-                  {bundle.config.name}
-                  <span className={styles.scientificName}>
-                    ({bundle.config.scientificName})
-                  </span>
-                </div>
-                <div className={styles.speciesDescription}>
-                  {bundle.config.description}
-                </div>
-                <div className={styles.speciesRegion}>
-                  {bundle.config.defaultRegionDisplayName}
-                  {bundle.config.reproduction.type === 'semelparous' && ' — Semelparous lifecycle'}
+                {portrait && <img src={artUrl(portrait)} alt="" className={styles.speciesPortrait} />}
+                <div>
+                  <div className={`${styles.speciesName} ${isSelected ? styles.selected : ''}`}>
+                    {bundle.config.name}
+                    <span className={styles.scientificName}>
+                      ({bundle.config.scientificName})
+                    </span>
+                  </div>
+                  <div className={styles.speciesDescription}>
+                    {bundle.config.description}
+                  </div>
+                  <div className={styles.speciesRegion}>
+                    {bundle.config.defaultRegionDisplayName}
+                    {bundle.config.reproduction.type === 'semelparous' && ' — Semelparous lifecycle'}
+                  </div>
                 </div>
               </button>
             );

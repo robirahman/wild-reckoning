@@ -1,6 +1,7 @@
 import { useGameStore } from '../../store/gameStore';
 import { formatWeight } from '../../utils/formatWeight';
 import { describeTurnSpan, formatAge } from '../../utils/timeSpan';
+import { SPECIES_PORTRAITS, artUrl } from '../../data/artManifest';
 import styles from '../../styles/stats.module.css';
 
 export function AnimalIdentity() {
@@ -34,8 +35,11 @@ export function AnimalIdentity() {
     (p) => animal.age >= p.minAge && (p.maxAge === undefined || animal.age < p.maxAge)
   );
 
+  const portrait = SPECIES_PORTRAITS[config.id];
+
   return (
     <div className={styles.identity}>
+      {portrait && <img src={artUrl(portrait)} alt="" className={styles.portrait} />}
       <div className={styles.identityMain}>
         <span className={styles.speciesName}>{config.name}</span>
         <span className={styles.region}>({tv.regionName})</span>
