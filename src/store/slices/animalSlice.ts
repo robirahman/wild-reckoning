@@ -97,6 +97,8 @@ export const createAnimalSlice: GameSlice<AnimalSlice> = (set, get) => {
 
         set({
           phase: 'evolving',
+          // This generation is over; keep how it ended with the animal too
+          animal: { ...state.animal, alive: false, causeOfDeath: cause },
           evolution: {
             ...state.evolution,
             availableChoices,
