@@ -543,7 +543,7 @@ function resolveEvent(event: GameEvent, ctx: GenerationContext): ResolvedEvent {
   }
 
   // Pick an illustration if the event doesn't already have one
-  const image = event.image ?? pickIllustration(event, ctx.rng);
+  const image = event.image ?? pickIllustration(event, ctx.config.id);
 
   return {
     definition: { ...event, choices, ...(image ? { image } : {}) },

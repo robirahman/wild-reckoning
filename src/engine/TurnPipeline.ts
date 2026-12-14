@@ -109,6 +109,10 @@ export function beginTurn(store: GameStore): boolean {
   });
 
   const config = state.speciesBundle.config;
+  const withIllustration = (event: ResolvedEvent): ResolvedEvent => {
+    const image = event.definition.image ?? pickIllustration(event.definition, config.id);
+    return image ? { ...event, definition: { ...event.definition, image } } : event;
+  };
   const budget = planTurnBudget(config, state.time, state.rng, state.turnHistory.length === 0);
   const recentEvents = recentEventCounts(state.turnHistory, state.time.turn, noveltyWindow(config.turnUnit));
 
@@ -117,10 +121,7 @@ export function beginTurn(store: GameStore): boolean {
     state,
     { ...budget, scheduled: countScheduled(storylineResult.injectedEvents) },
     recentEvents,
-  ).map((event) => {
-    const image = event.definition.image ?? pickIllustration(event.definition, state.rng);
-    return image ? { ...event, definition: { ...event.definition, image } } : event;
-  });
+  ).map(withIllustration);
 
   let instinctNudges: GameState['instinctNudges'] = [];
   if (isSimulationMode(state.speciesBundle.config)) {
@@ -137,7 +138,7 @@ export function beginTurn(store: GameStore): boolean {
     ? [timeSkipEvent(state.lastTimeSkip, state.speciesBundle.config, state.time.turn)]
     : [];
 
-  state.setEvents([...timeSkip, ...generated, ...storylineResult.injectedEvents]);
+  state.setEvents([...timeSkip, ...generated, ...storylineResult.injectedEvents.map(withIllustration)]);
   store.setState({
     turnPhase: 'choosing',
     instinctNudges,
