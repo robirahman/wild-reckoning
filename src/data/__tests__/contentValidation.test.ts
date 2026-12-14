@@ -170,7 +170,7 @@ describe('template resolver', () => {
 
 describe('perspective', () => {
   // The game speaks from inside the animal, which knows nothing about the
-  // game or its controls (see NARRATIVE_REWRITE.md)
+  // game or its controls (see docs/NARRATIVE_REWRITE.md)
   const TALKS_TO_PLAYER = /\b(behaviou?ral settings?|settings|buttons?|click on|fast-forward|stat bars?|game over|the player)\b|\b(raise|lower|increase|decrease)\s+(your\s+)?(foraging|caution|exploration|belligerence|sociability|mating)\b/i;
 
   it('never talks to the player about the game', () => {
@@ -256,7 +256,7 @@ describe('in-character text', () => {
   // An internal label shown as prose: "(low viability)", or a sentence that starts in lowercase
   const RAW_LABEL = /\([a-z][^)]*\)|[.!?] [a-z]/;
 
-  // Things only humans know (NARRATIVE_REWRITE.md, "Human-only concepts"): instruments, institutions, statistics
+  // Things only humans know (docs/NARRATIVE_REWRITE.md, "Human-only concepts"): instruments, institutions, statistics
   const HUMAN_ONLY = /\b(GPS|research\w*|scientists?|science|satellites?|data|databases?|biologists?|telemetry|transmitters?|conservation\w*|statistics?|percent(age)?s?|per cent)\b|\d\s*%|\b\d+x\b/i;
   // Units of measure, with a number ("fifty yards", "two pounds") or unambiguous on their own ("miles")
   const NUMBER = String.raw`(?:\d[\d,.]*|an?|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|fifteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand|few|several|half an?|quarter)`;

@@ -61,7 +61,7 @@ export function renderAnimalPerspective(
 
 /**
  * Render a NarrativeContext into clinical text for the game-over debriefing.
- * From simulation_refactor.md: "a 'debriefing' at the end that re-runs through
+ * From docs/notes/simulation-refactor.md: "a 'debriefing' at the end that re-runs through
  * the events of the animal's life in the way we would conceptualize them"
  */
 export function renderDebriefing(ctx: NarrativeContext): string {

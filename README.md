@@ -35,4 +35,4 @@ npm run dev
 
 ## Mechanics
 
-See [MECHANICS.md](MECHANICS.md) for full game mechanics documentation and biological justification.
+See [docs/MECHANICS.md](docs/MECHANICS.md) for full game mechanics documentation and biological justification.
