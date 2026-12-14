@@ -4,8 +4,8 @@ import { StatId } from '../../types/stats';
 import type { EventChoice, GameEvent } from '../../types/events';
 
 /**
- * The most frequent situations of polar bears offer a decision. Each
- * decision trades food, safety and strain against each other.
+ * The most frequent situations of polar bears and green sea turtles offer a
+ * decision. Each decision trades food, safety and strain against each other.
  */
 const DECISIONS: Record<string, string[]> = {
   'polar-bear': [
@@ -15,6 +15,13 @@ const DECISIONS: Record<string, string[]> = {
     'pb-failed-hunt-thin-ice',
     'pb-swimming-between-floes',
     'pb-basking-seal-stalk',
+  ],
+  'green-sea-turtle': [
+    'turtle-seagrass-meadow-feast',
+    'turtle-algae-reef-grazing',
+    'turtle-coral-reef-grazing',
+    'turtle-deep-dive-feeding',
+    'turtle-drifting-raft',
   ],
 };
 
@@ -45,7 +52,7 @@ const cases: [string, GameEvent][] = Object.entries(DECISIONS).flatMap(([species
   });
 });
 
-describe('polar bear decisions', () => {
+describe('polar bear and green sea turtle decisions', () => {
   it.each(cases)('%s is an active event with a decision', (_, event) => {
     // The event list only offers choices on active events
     expect(event.type).toBe('active');
