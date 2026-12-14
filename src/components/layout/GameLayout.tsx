@@ -13,9 +13,8 @@ import { AchievementPopup } from '../achievements/AchievementPopup';
 import { useGameEngine } from '../../hooks/useGameEngine';
 import { useAudio } from '../../hooks/useAudio';
 import { useGameStore } from '../../store/gameStore';
-import { ThemeToggle } from '../ThemeToggle';
-import { AudioControls } from '../AudioControls';
 import styles from '../../styles/layout.module.css';
+import headerStyles from '../../styles/header.module.css';
 
 import { MapPanel } from '../MapPanel';
 import { GameControls } from '../header/GameControls';
@@ -47,27 +46,9 @@ export function GameLayout() {
   return (
     <div className={styles.gameLayout}>
       <header className={styles.header}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+        <div className={headerStyles.headerBar}>
           <TurnHeader onToggleHistory={() => setShowHistory((h) => !h)} />
-          <div style={{ display: 'flex', gap: 6, alignItems: 'center', flexWrap: 'wrap', justifyContent: 'flex-end' }}>
-            <GameControls />
-            <button
-              onClick={() => setShowJournal((j) => !j)}
-              style={{
-                background: 'none',
-                border: '1px solid var(--color-border)',
-                borderRadius: 4,
-                padding: '2px 8px',
-                cursor: 'pointer',
-                fontFamily: 'var(--font-ui)',
-                fontSize: '0.75rem',
-              }}
-            >
-              Journal
-            </button>
-            <AudioControls />
-            <ThemeToggle />
-          </div>
+          <GameControls onToggleJournal={() => setShowJournal((j) => !j)} />
         </div>
       </header>
 
