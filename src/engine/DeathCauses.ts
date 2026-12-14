@@ -28,23 +28,27 @@ export type DeathCategory =
   | 'other';
 
 const RULES: [DeathCategory, RegExp][] = [
-  ['after-spawning', /spawning|the cycle is complete|eggs hatch|brood/i],
+  ['after-spawning', /spawning|the cycle is complete|eggs hatch|brood|after laying eggs/i],
   ['slaughter', /slaughter|stunned|processing plant|culled/i],
   ['old-age', /old age|senescence|worn by seasons/i],
-  ['hunting', /hunter|rifle|arrow|bullet|gunshot|\bshot\b|poach|harpoon|\bbow\b|trap|snare/i],
+  // Death texts are written from the animal's senses: a rifle is "a crack" from a "lit shape"
+  ['hunting', /hunter|rifle|arrow|bullet|gunshot|\bshot\b|poach|harpoon|\bbow\b|trap|snare|lit shape|impact behind the shoulder|a blow to the ribs|a crack from above|thudding roar|caliber/i],
+  ['exhaustion', /fish ladder|worn wings failed/i],
+  // A fire that crosses a road is still a fire
+  ['exposure', /the fire jumped|smoke and heat/i],
   ['fishing', /\bnet\b|bycatch|longline|hook|trawl|gillnet|fishing/i],
-  ['vehicle', /vehicle|\btruck\b|\bcar\b|the machine|headlights|propeller|vessel|boat|collision|road|something hard and spinning/i],
-  ['pollution', /\boil\b|plastic|chemical|pesticide|poison|toxic|contaminat/i],
-  ['starvation', /starv|emaciat|reserves ran out|nothing left to burn/i],
+  ['vehicle', /vehicle|\btruck\b|\bcar\b|the machine|headlights|propeller|vessel|boat|collision|road|something hard and spinning|bright light, filling|lights from a direction/i],
+  ['pollution', /\boil\b|plastic|chemical|pesticide|poison|toxic|contaminat|drifting raft/i],
+  ['starvation', /starv|emaciat|reserves ran out|nothing left to burn|drought|the river was dry/i],
   // Predators that drown their prey, before plain drowning
-  ['predation', /skua|\bgull\b/i],
-  ['drowning', /drown|the water closed|ice gave way|ice .{0,40}broke under you|pulled you under/i],
-  ['exposure', /hypotherm|froze|frozen|cold stun|heat stroke|dehydrat|desiccat|exposure|storm|hurricane|blizzard|\bfire\b(?! ants?)|flames|smoke/i],
+  ['predation', /skua|\bgull\b|a pull from below/i],
+  ['drowning', /drown|the water closed|ice gave way|ice .{0,40}broke under you|pulled you under|head goes under/i],
+  ['exposure', /hypotherm|froze to death|frozen|frost|cold stun|heat stroke|dehydrat|desiccat|exposure|storm|hurricane|blizzard|\bfire\b(?! ants?)|flames|smoke|bright flickering|warm water|overheated|thermal stress|dried out|waterlogged|open water, no bottom/i],
   ['disease', /complications|disease|infection|parasite|virus|bacteri|fungal|chytrid|fever|sepsis/i],
   // Killed by its own kind: rivals, an alpha, a stranger from another pack
-  ['conflict', /rival|territor|dispute|alpha|the stranger|intruder|another (male|female|bull|buck|wolf|bear)|dominant|infanticid|a bigger bear|big male|grapple|bear whose trail/i],
-  ['predation', /wolf|wolves|coyote|cougar|bobcat|lynx|bear|lion|hyena|crocodile|shark|orca|seal|eagle|hawk|owl|falcon|peregrine|kingbird|heron|snake|spider|\bants?\b|bird|fish|eel|grouper|dolphin|moray|skua|gull|fox|predator|jaws|talons|dragonfly|darner|mantis|robber fly|wasp|crab|cornered/i],
-  ['injury', /charged|hoof|antler|gored|kick|trampl|wound|fracture|bleed|injur|fell|fall\b|spine|neck/i],
+  ['conflict', /rival|territor|dispute|alpha|the stranger|intruder|another (male|female|bull|buck|wolf|bear)|dominant|infanticid|a bigger bear|big male|grapple|bear whose trail|his jaws|his tines|bit into your neck|antlers lock|killed by the male/i],
+  ['predation', /wolf|wolves|coyote|cougar|bobcat|lynx|bear|lion|hyena|crocodile|shark|orca|seal|eagle|hawk|owl|falcon|peregrine|kingbird|merlin|heron|snake|spider|orb-weaver|\bants?\b|bird|\bfish\b|eel|grouper|dolphin|moray|fox|mouse|raptor|predator|jaws|talons|dragonfly|darner|mantis|robber fly|wasp|crab|cornered|teeth on your|they came from behind|more of them came|they close the gap|they reach you|a paw slammed|caught (while|mid)|plucked from|snatched from/i],
+  ['injury', /charged|hoof|antler|gored|kick|trampl|wound|fracture|bleed|injur|fell|fall\b|spine|neck|moose|dashed against/i],
   ['exhaustion', /exhaust|systemic|gave out|wore you down/i],
 ];
 

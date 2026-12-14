@@ -111,6 +111,12 @@ describe('death cause categories', () => {
     ['The thrumming came down on you as you rose to breathe. Something hard and spinning split your shell.', 'vehicle'],
     ['You rushed the seal over rotten ice. It broke at the hole, and the current pulled you under the floe.', 'drowning'],
     ['A big male rose off the gravel and came for you at the carcass. He was heavier, and he did not stop.', 'conflict'],
+    ['A loud crack from the lit shape. Then nothing.', 'hunting'],
+    ['Bright light, filling your eyes. Impact. The ground spins.', 'vehicle'],
+    ['Killed by wolves. You froze, and they found you.', 'predation'],
+    ['The fire jumped the road. Smoke and heat overwhelmed you.', 'exposure'],
+    ['A thudding roar came in low over the open ground and stayed on you however you ran. A crack from above.', 'hunting'],
+    ['Exhausted in the fish ladder. The current pushed you back and held you against the grate.', 'exhaustion'],
   ])('%s → %s', (cause, category) => {
     expect(categorizeDeathCause(cause)).toBe(category);
   });
