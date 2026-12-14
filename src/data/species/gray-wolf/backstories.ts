@@ -25,7 +25,7 @@ export const GRAY_WOLF_BACKSTORIES: Backstory[] = [
   {
     type: 'rescued-pup',
     label: 'Rescued Pup',
-    description: 'Raised by wildlife rehabilitators after your pack was destroyed by a livestock depredation order. Released into unfamiliar territory with no pack, no territory, and no instinct sharpened by a mother\'s teaching.',
+    description: 'The cracks came from the air, and the pack went down one after another, near the cattle smell. Humans raised you after that, in a pen, on meat from their hands. Now they have let you out on ground you do not know: no pack, no territory, and no mother\'s teaching in your body.',
     monthsSinceEvent: 2,
     statAdjustments: [
       { stat: 'NOV', amount: 15 },

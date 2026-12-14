@@ -5,7 +5,7 @@ export const AFRICAN_ELEPHANT_BACKSTORIES: Backstory[] = [
     type: 'orphaned-by-poachers',
     label: 'Orphaned by Poachers',
     description:
-      'Your mother was killed by poachers when you were barely four years old. A wildlife sanctuary rescued you, hand-rearing you with formula and the company of other orphans. You have been released back into the wild, but the savanna is nothing like the sanctuary.',
+      'You were still small, still drinking from her, when the cracks came and your mother went down and did not get up. Humans took you after that. Milk came from their hands, and other calves with no mothers slept pressed against you. Now they have let you go. The open ground is wide and loud, and no one here knows you.',
     monthsSinceEvent: 24,
     statAdjustments: [
       { stat: 'TRA', amount: 10 },
@@ -29,7 +29,7 @@ export const AFRICAN_ELEPHANT_BACKSTORIES: Backstory[] = [
     type: 'translocated',
     label: 'Translocated',
     description:
-      'You were captured and relocated from a conflict zone where elephants and farmers clashed daily. The translocation was traumatic \u2014 the helicopter, the sedation, waking in a strange place \u2014 but you are alive. This new range is unfamiliar, and you must learn its rhythms from scratch.',
+      'Where you lived before, humans shouted and banged metal and threw fire at the edges of their crops, night after night. Then a roaring thing over your head, a sting, a heavy sleep. You woke on ground you had never smelled. You are alive, but nothing here is known: not the water, not the paths, not the herds.',
     monthsSinceEvent: 6,
     statAdjustments: [
       { stat: 'ADV', amount: 10 },

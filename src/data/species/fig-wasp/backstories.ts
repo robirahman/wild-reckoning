@@ -4,7 +4,7 @@ export const FIG_WASP_BACKSTORIES: Backstory[] = [
   {
     type: 'healthy-fig',
     label: 'Healthy Natal Fig',
-    description: 'Your mother entered a large, healthy Ficus aurea syconium at the peak of the fruiting season. The fig was well-pollinated, nutrient-rich, and free of parasitoids. Your gall developed perfectly, a pocket of fig tissue calibrated to sustain you through metamorphosis. You are one of the lucky ones.',
+    description: 'Your mother pushed into a big, sound fig at the height of the fruiting. It was well fed and free of the drilling wasps. Your gall grew right: a snug pocket of fig flesh that fed you all the way through your change. You came out of it whole and strong.',
     monthsSinceEvent: 0,
     statAdjustments: [
       { stat: 'HEA', amount: 8 },

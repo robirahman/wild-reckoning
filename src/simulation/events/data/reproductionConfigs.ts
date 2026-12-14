@@ -118,7 +118,8 @@ export const FAWN_BIRTH_CONFIG: ReproductionTriggerConfig = {
         eventType: 'fawn-birth',
         entities: [conspecificEntity(
           bcs >= 3 ? 'two damp, trembling fawns with spotted coats' : 'a single small fawn struggling to stand',
-          bcs >= 3 ? 'viable twin fawns' : bcs >= 2 ? 'single viable fawn' : 'single fragile fawn (low viability)',
+          bcs >= 3 ? 'twin fawns, both viable' : bcs >= 2 ? 'a single viable fawn' : 'a single fragile fawn, poor viability',
+          'touch',
         )],
         actions: [action(
           `${viableNarrative} ${coverNarrative}`,

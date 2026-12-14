@@ -12,6 +12,8 @@ export interface AmbientTextEntry {
   regionIds?: string[];
   /** Restrict to specific weather types */
   weatherTypes?: string[];
+  /** Restrict to one sex, for lines about a body only that sex has (antlers, an udder) */
+  sexes?: ('male' | 'female')[];
   /** Settings this line fits (default: wild only, since most lines describe the outdoors) */
   settings?: Setting[];
   /** Selection weight (default 1) */
@@ -69,7 +71,7 @@ export const AMBIENT_TEXTS: AmbientTextEntry[] = [
   { id: 'clear-1', text: 'Open sky overhead. No cloud cover. You are visible from above.', weatherTypes: ['clear'] },
 
   // ── Deer-specific ──
-  { id: 'deer-spring-1', text: 'The velvet on your growing antlers itches, warm with blood underneath.', speciesIds: ['white-tailed-deer'], seasons: ['spring'] },
+  { id: 'deer-spring-1', text: 'The velvet on your growing antlers itches, warm with blood underneath.', speciesIds: ['white-tailed-deer'], seasons: ['spring'], sexes: ['male'] },
   { id: 'deer-autumn-1', text: 'Buck musk on the wind. Tarsal gland and urine. Antler-clack in the distance.', speciesIds: ['white-tailed-deer'], seasons: ['autumn'] },
   { id: 'deer-winter-1', text: 'Your winter coat holds heat against your body. Snow sits on your back without melting.', speciesIds: ['white-tailed-deer'], seasons: ['winter'] },
 

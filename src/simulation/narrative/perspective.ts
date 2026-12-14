@@ -7,23 +7,12 @@ import type { AnatomyIndex } from '../anatomy/types';
 // ══════════════════════════════════════════════════
 
 /**
- * Determine how to describe an entity based on the animal's wisdom level.
- *
- * Below the WIS threshold: use perceivedAs (sensory impression).
- * At or above: use actualIdentity (species name / object name).
- *
- * From simulation_refactor.md: "the narration itself shouldn't make this
- * information any clearer than it natively is to the animal"
- */
-export function describeEntity(entity: NarrativeEntity, wisdomLevel: number): string {
-  if (wisdomLevel >= entity.wisdomThreshold) {
-    return entity.actualIdentity;
-  }
-  return entity.perceivedAs;
-}
-
-/**
  * For the debriefing mode: always return the clinical identity.
+ *
+ * Play text never names an entity: the renderer opens with what the
+ * animal's senses pick up (see DETECTIONS in renderer.ts). From
+ * simulation_refactor.md: "the narration itself shouldn't make this
+ * information any clearer than it natively is to the animal"
  */
 export function describeEntityClinical(entity: NarrativeEntity): string {
   return entity.actualIdentity;
@@ -95,7 +84,7 @@ export function vehicleEntity(): NarrativeEntity {
 export function rivalBuckEntity(name?: string): NarrativeEntity {
   return {
     perceivedAs: 'another buck, antlers lowered, walking toward you with stiff-legged fury',
-    actualIdentity: name ? `a rival buck (${name})` : 'a rival buck',
+    actualIdentity: name ? `${name}, a rival buck` : 'a rival buck',
     wisdomThreshold: 0, // conspecifics are always recognized
     primarySense: 'smell',
     archetype: 'conspecific',

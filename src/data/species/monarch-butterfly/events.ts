@@ -11,6 +11,10 @@ export const MONARCH_BUTTERFLY_EVENTS: GameEvent[] = [
     type: 'active',
     category: 'foraging',
     narrativeText: "A thick stand of milkweed. The chemical signature registers through your tarsi the moment you land. The cardiac glycosides seep into your tissues with each feeding.",
+    narrativeVariants: [
+      'A thick stand of milkweed. The moment you land, the taste of it comes up through your feet: bitter, right. The bitterness seeps into you as you feed.',
+      'Milkweed, dense and tall. Your feet taste it as soon as they touch a leaf. Each time you feed, more of its bitter poison settles into your body.',
+    ],
     statEffects: [
       { stat: StatId.HOM, amount: -8, label: '-HOM' },
       { stat: StatId.ADV, amount: -4, label: '-ADV' },
@@ -34,6 +38,10 @@ export const MONARCH_BUTTERFLY_EVENTS: GameEvent[] = [
     type: 'active',
     category: 'foraging',
     narrativeText: "Coneflowers, black-eyed Susans, blazing star. You uncoil your proboscis and probe flower after flower. The sun heats your wings as you feed.",
+    narrativeVariants: [
+      'A meadow thick with flowers, bright in colors that pull at you. You uncoil your proboscis and probe one, then the next, then the next. The sun warms your wings as you drink.',
+      'Flowers everywhere, open to the sun. You land, unroll your proboscis and probe deep for nectar, then lift to the next. Heat soaks into your wings.',
+    ],
     statEffects: [
       { stat: StatId.HOM, amount: -6, label: '-HOM' },
       { stat: StatId.ADV, amount: -3, label: '-ADV' },
@@ -158,6 +166,10 @@ export const MONARCH_BUTTERFLY_EVENTS: GameEvent[] = [
     type: 'active',
     category: 'predator',
     narrativeText: "A bird swoops toward you. It has learned to gut monarchs, eating the muscle while avoiding the most toxic tissue. Your coloration means nothing to this one.",
+    narrativeVariants: [
+      'A bird drops toward you, fast. Your bright wings do not turn it away. It comes on like something that has eaten your kind before and knows how.',
+      'Wingbeats behind you, closing. A bird, swooping. It does not flinch from your colors the way others do. It is coming for your body.',
+    ],
     statEffects: [
       { stat: StatId.TRA, amount: 10, label: '+TRA' },
     ],
@@ -214,6 +226,10 @@ export const MONARCH_BUTTERFLY_EVENTS: GameEvent[] = [
     type: 'active',
     category: 'predator',
     narrativeText: "Silk strands glint across your flight path. An orb-weaver's web, nearly invisible. You see it almost too late.",
+    narrativeVariants: [
+      'Something glints across your path: fine strands, strung wide, almost invisible. A web. You see it almost too late.',
+      'Threads catch the light just ahead of you, spun in a wide wheel. A spider\'s web, nearly invisible. It is right there.',
+    ],
     statEffects: [
       { stat: StatId.TRA, amount: 6, label: '+TRA' },
     ],
@@ -618,7 +634,7 @@ export const MONARCH_BUTTERFLY_EVENTS: GameEvent[] = [
     id: 'monarch-tailwind-bonus',
     type: 'passive',
     category: 'migration',
-    narrativeText: "A cold front from the northwest pushes tailwinds south. You rise on a thermal, spread your wings, and glide. For miles you barely flap. The air current carries you.",
+    narrativeText: "A cold front from the northwest pushes tailwinds south. You rise on a thermal, spread your wings, and glide. For a long way you barely flap. The air current carries you.",
     statEffects: [
       { stat: StatId.HOM, amount: -5, label: '-HOM' },
       { stat: StatId.ADV, amount: -3, label: '-ADV' },

@@ -311,7 +311,7 @@ export const allEvents: GameEvent[] = [
     type: 'active',
     category: 'predator',
     simulated: true,
-    narrativeText: "A twig snaps behind you. You spin. A cougar crouches in the underbrush less than thirty feet away, its amber eyes fixed on you, body low and still. Every muscle in your body locks at once.",
+    narrativeText: "A twig snaps behind you. You spin. A cougar crouches in the underbrush a few bounds away, its amber eyes fixed on you, body low and still. Every muscle in your body locks at once.",
     statEffects: [
       { stat: StatId.TRA, amount: 18, label: '+TRA' },
       { stat: StatId.ADV, amount: 15, label: '+ADV' },
@@ -594,7 +594,7 @@ export const allEvents: GameEvent[] = [
     id: 'passive-startle-response',
     type: 'passive',
     category: 'psychological',
-    narrativeText: "A branch snaps somewhere behind you and your whole body seizes. Your heart hammers so hard you can feel it in your skull. You sprint fifty yards before you stop, legs trembling, and look back. Nothing. Just the wind. But you can't stop shaking for the next hour.",
+    narrativeText: "A branch snaps somewhere behind you and your whole body seizes. Your heart hammers so hard you can feel it in your skull. You sprint a long way before you stop, legs trembling, and look back. Nothing. Just the wind. But the shaking does not stop for a long time.",
     statEffects: [
       { stat: StatId.TRA, amount: 5, label: '+TRA' },
       { stat: StatId.ADV, amount: 3, label: '+ADV' },
@@ -633,6 +633,11 @@ export const allEvents: GameEvent[] = [
     type: 'passive',
     category: 'social',
     narrativeText: "You come across a small group of does grazing together. They regard you cautiously at first, ears swiveling, noses twitching, but after a few minutes of mutual sniffing and circling, they accept your presence. You graze alongside them for the rest of the day. Your breathing slows. The alertness loosens in your muscles.",
+    narrativeVariants: [
+      'A few does are grazing together. Their heads come up as you near, ears turning, noses working. There is sniffing, some slow circling. Then they lower their heads and let you feed among them. You graze beside them until the light goes. Your breathing slows. Your muscles loosen.',
+      'Doe smell, several of them, close. They graze in a loose group and watch you come, ears swiveling, nostrils twitching. You sniff, they sniff, a careful circle, and they go back to feeding with you among them. All day you graze at their side. Your breath comes slow and the watchfulness drains out of your legs.',
+      'You find a small group of does feeding in the open. Ears swing toward you; noses test the air. A round of sniffing and circling, and then they let you stay. You feed with them through the rest of the day. Your breathing slows. The tension goes out of your muscles.',
+    ],
     statEffects: [
       { stat: StatId.ADV, amount: -5, label: '-ADV' },
       { stat: StatId.TRA, amount: -3, label: '-TRA' },
@@ -729,7 +734,7 @@ export const allEvents: GameEvent[] = [
       {
         id: 'accept-mating',
         label: 'Accept the buck',
-        description: 'Mate and conceive offspring, pregnancy lasts ~7 months',
+        description: 'Let him mount. If it takes, your belly will swell through the cold months.',
         narrativeResult: 'You stand still and let him approach. The mating is brief and rough. Afterward, he wanders off. Something has changed in your belly, a heaviness that was not there before.',
         statEffects: [
           { stat: StatId.WIS, amount: 3, label: '+WIS' },
@@ -1318,6 +1323,11 @@ export const allEvents: GameEvent[] = [
     type: 'active',
     category: 'social',
     narrativeText: "Another deer is already at the browse patch, the one with tender young growth and the sheltering overhang. It sees you and lowers its head, ears flattened, one forehoof stamping. The muscles in its neck bunch tight.",
+    narrativeVariants: [
+      'The patch under the overhang, where the young growth is tender, already smells of another deer. It is there, head low, ears pinned flat. One forehoof stamps the ground. The muscles of its neck are bunched hard.',
+      'Another deer got to the sheltered browse first, the tender new growth under the overhang. It swings its head toward you and drops it low. Ears flat. A forehoof strikes the ground, then again. Its neck is tight with muscle.',
+      'Tender young growth under a sheltering overhang, and another deer standing in it. It stops chewing when you come close. Head down, ears back, one forehoof stamping. Its neck bunches.',
+    ],
     statEffects: [
       { stat: StatId.ADV, amount: 5, label: '+ADV' },
     ],

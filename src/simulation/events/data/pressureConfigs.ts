@@ -50,6 +50,27 @@ function getDigestion(animal: { bodyState?: { capabilities: Record<string, numbe
 
 // ── Configs ──
 
+/**
+ * Starvation pressure recurs turn after turn while the animal is thin, so
+ * each body condition has several wordings of the same facts, picked with
+ * the turn's rng.
+ */
+const STARVATION_NARRATIVES = {
+  /** Body condition 1: muscle wasting */
+  wasting: [
+    'The muscles along your spine are wasted, skin loose over bone. Your haunches are hollow. Each step costs more than the last. The hunger is constant, a clench in your gut that never stops.',
+    'Your spine stands up under your skin, the muscle along it gone. Your haunches have sunk in. Every step costs more than the one before. The hunger never lets go of your gut.',
+    'Skin hangs loose over bone at your back and hips. The meat of your haunches has wasted away. Walking takes more each time. Your gut clenches on nothing, and keeps clenching.',
+    'Bone shows under loose skin along your back. Your haunches are hollow. Each step is harder than the last. The hunger is a clench in your gut that does not stop.',
+  ],
+  /** Body condition 2: ribs showing, better forage beyond the trees */
+  thin: [
+    'Your ribs show through the thinning coat. A tremor has settled into your legs. The understory browse is picked over, barely worth chewing. Beyond the tree line, you smell richer forage on the wind.',
+    'Your ribs press out against a thinning coat. Your legs shake when you stand still. Everything low enough to reach here has been stripped. From beyond the tree line, the wind carries the smell of better browse.',
+    'A tremor in your legs that will not settle. Ribs under a thin coat. The browse here is picked over, hardly worth the chewing. Out past the trees, the air smells green and rich.',
+  ],
+};
+
 export const STARVATION_PRESSURE_CONFIG: PressureConfig = {
   id: 'sim-starvation-pressure',
   category: 'environmental',
@@ -82,12 +103,7 @@ export const STARVATION_PRESSURE_CONFIG: PressureConfig = {
     const physio = ctx.animal.physiologyState!;
     const bcs = physio.bodyConditionScore;
 
-    let narrative: string;
-    if (bcs <= 1) {
-      narrative = 'The muscles along your spine are wasted, skin loose over bone. Your haunches are hollow. Each step costs more than the last. The hunger is constant, a clench in your gut that never stops.';
-    } else {
-      narrative = 'Your ribs show through the thinning coat. A tremor has settled into your legs. The understory browse is picked over, barely worth chewing. Beyond the tree line, you smell richer forage on the wind.';
-    }
+    const narrative = ctx.rng.pick(bcs <= 1 ? STARVATION_NARRATIVES.wasting : STARVATION_NARRATIVES.thin);
 
     return {
       narrative,

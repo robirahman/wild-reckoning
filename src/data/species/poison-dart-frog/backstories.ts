@@ -25,7 +25,7 @@ export const POISON_DART_FROG_BACKSTORIES: Backstory[] = [
   {
     type: 'captive-bred',
     label: 'Captive-Bred',
-    description: 'You were raised in a glass vivarium under artificial lights, fed fruit flies dusted with calcium powder. You never tasted the alkaloid-rich ants that wild frogs depend on for their chemical defenses. When you were released into the forest as part of a conservation program, your skin held no poison. You are curious and unafraid of novelty, but the rainforest is nothing like a terrarium, and predators can taste that you are harmless.',
+    description: 'You grew up behind clear walls under a light that never moved, eating tiny flies coated in chalky dust. You never tasted the sour little ants that wild frogs eat. Then hands set you down in the forest. Your skin carries no bitterness, and the things that eat frogs can taste it. New things do not frighten you, but the forest is nothing like the box.',
     monthsSinceEvent: 0,
     statAdjustments: [
       { stat: 'NOV', amount: 10 },

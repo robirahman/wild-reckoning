@@ -11,6 +11,11 @@ export const HONEYBEE_WORKER_EVENTS: GameEvent[] = [
     type: 'active',
     category: 'foraging',
     narrativeText: 'Empty brood cells line the comb. Your antennae probe each one, detecting traces of old cocoon and debris. They must be clean before the queen will lay in them.',
+    narrativeVariants: [
+      'Empty cells, row after row. Your antennae sweep each one and find old cocoon scraps, grit and dead skin. The queen will pass over any cell that is not clean.',
+      'The empty cells smell of old cocoons. You push your head into one, then the next, antennae working, feeling for debris. Every one has to be clean before the queen will lay in it.',
+      'Row upon row of empty cells. You climb into each, tasting with your antennae: scraps of old cocoon, dust, droppings. Clean them, or the queen will not lay there.',
+    ],
     statEffects: [],
     choices: [
       {
@@ -51,7 +56,12 @@ export const HONEYBEE_WORKER_EVENTS: GameEvent[] = [
     id: 'bee-brood-feeding',
     type: 'active',
     category: 'foraging',
-    narrativeText: 'White, C-shaped larvae fill the brood cells around you. Your hypopharyngeal glands are producing royal jelly. Each larva needs to be visited over a thousand times.',
+    narrativeText: 'White, C-shaped larvae fill the brood cells around you. Your hypopharyngeal glands are producing royal jelly. Each larva needs feeding again and again.',
+    narrativeVariants: [
+      'Curled white larvae in every cell around you. The glands in your head are full and aching with jelly. Each larva must be fed, and fed again, and again.',
+      'The brood cells are full of soft white grubs, each curled like a hook. Jelly wells up from the glands in your head. You go from cell to cell. Every grub needs you over and over.',
+      'White larvae, curled tight, one in every cell. Your head glands swell with jelly. Feed one, then the next, then back to the first.',
+    ],
     statEffects: [],
     choices: [
       {
@@ -96,6 +106,10 @@ export const HONEYBEE_WORKER_EVENTS: GameEvent[] = [
     type: 'passive',
     category: 'social',
     narrativeText: 'You are pressed into the queen\'s retinue. Her mandibular pheromone saturates the air around her, thick and heavy. Your ovaries shrink. You feed her, groom her, and pass her chemical signal outward through the hive.',
+    narrativeVariants: [
+      'You are among the ring of workers around the queen. Her smell is thick and heavy here, and it settles into you. Your own belly stays quiet. You feed her, groom her, and carry her smell out through the hive.',
+      'The queen\'s smell fills the air around her, so thick you taste it. You turn to her with the others, feeding her, licking her clean, then carrying the taste of her out across the comb.',
+    ],
     statEffects: [
       { stat: StatId.HOM, amount: -5, duration: 3, label: '-HOM' },
       { stat: StatId.WIS, amount: 5, label: '+WIS' },
@@ -496,9 +510,9 @@ export const HONEYBEE_WORKER_EVENTS: GameEvent[] = [
     choices: [
       {
         id: 'fly-far',
-        label: 'Fly beyond the 3-mile range',
+        label: 'Fly past the usual flowers',
         description: 'Push into unknown territory. The colony is depending on you.',
-        narrativeResult: 'Five miles out, you find an untouched meadow in full bloom. Rich nectar. You fix the route by sun angle and landmarks, and race home to dance.',
+        narrativeResult: 'Far past where the others forage, you find an untouched meadow in full bloom. Rich nectar. You fix the route by sun angle and landmarks, and race home to dance.',
         statEffects: [
           { stat: StatId.WIS, amount: 6, label: '+WIS' },
           { stat: StatId.NOV, amount: 5, label: '+NOV' },
@@ -542,7 +556,7 @@ export const HONEYBEE_WORKER_EVENTS: GameEvent[] = [
     id: 'bee-swarm-decision',
     type: 'active',
     category: 'social',
-    narrativeText: 'The colony is splitting. The old queen has left with half the workers, forming a cluster of 20,000 bees on a tree branch. Scouts are searching for a new cavity. You have found a hollow in an old oak.',
+    narrativeText: 'The colony is splitting. The old queen has left with half the workers, forming a humming cluster on a tree branch, thousands of bodies deep. Scouts are searching for a new cavity. You have found a hollow in an old oak.',
     statEffects: [],
     choices: [
       {
@@ -662,6 +676,10 @@ export const HONEYBEE_WORKER_EVENTS: GameEvent[] = [
     type: 'active',
     category: 'health',
     narrativeText: 'Your antennae detect something on a sister. A flat, reddish-brown disc clinging to her thorax. A mite, feeding on her fat body.',
+    narrativeVariants: [
+      'Your antennae find something wrong on a sister: a flat, hard disc stuck to her body, feeding on her.',
+      'A sister brushes past and your antennae catch it: a small, flat thing clinging to her body, its mouth in her.',
+    ],
     statEffects: [],
     choices: [
       {

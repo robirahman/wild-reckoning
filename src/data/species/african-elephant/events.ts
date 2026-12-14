@@ -12,6 +12,10 @@ export const AFRICAN_ELEPHANT_EVENTS: GameEvent[] = [
     category: 'foraging',
     narrativeText:
       'Your trunk curls around an acacia branch and strips it. Thorns rake the sensitive tip, leaving shallow scratches. The leaves taste bitter and resinous as you chew.',
+    narrativeVariants: [
+      'You wrap your trunk around a thorny branch and pull it through, stripping the leaves. The thorns score the soft tip of your trunk. The leaves are bitter and sticky as you chew.',
+      'An acacia, low enough to reach. Your trunk curls, grips, strips. Thorns rake the tip and leave thin scratches. The taste is bitter and resinous. You chew and reach again.',
+    ],
     statEffects: [
       { stat: StatId.HOM, amount: -5, label: '-HOM' },
       { stat: StatId.ADV, amount: -3, label: '-ADV' },
@@ -28,6 +32,10 @@ export const AFRICAN_ELEPHANT_EVENTS: GameEvent[] = [
     category: 'foraging',
     narrativeText:
       "You wrap your trunk around a section of baobab bark and peel it away in a long strip. The inner bark is moist and pulpy. The tree trunk is scarred smooth where other trunks have gripped before yours.",
+    narrativeVariants: [
+      'Your trunk grips the bark of the great swollen tree and pulls. It peels away in a long strip. The inside is wet and pulpy. The trunk here is worn smooth by other trunks that gripped it before yours.',
+      'You hook your trunk into a seam of baobab bark and tear it loose in one long strip. Moist, pulpy, good to chew. The wood beneath is scarred smooth from all the trunks before yours.',
+    ],
     statEffects: [
       { stat: StatId.HOM, amount: -8, label: '-HOM' },
     ],
@@ -87,6 +95,10 @@ export const AFRICAN_ELEPHANT_EVENTS: GameEvent[] = [
     category: 'foraging',
     narrativeText:
       "The riverbed is cracked and dry, but your trunk detects moisture below the sand. You kneel and dig with your forefeet and trunk, scooping earth until muddy water seeps into the hole.",
+    narrativeVariants: [
+      'Dry, cracked riverbed. But the tip of your trunk finds damp under the sand. You kneel and dig with your forefeet and trunk, throwing earth aside, until muddy water seeps into the hole.',
+      'Your trunk tip moves over the dry riverbed and stops: water smell, under the sand. You go down on your knees and dig, forefeet and trunk working, until the hole darkens and fills with muddy water.',
+    ],
     statEffects: [
       { stat: StatId.HOM, amount: -5, label: '-HOM' },
     ],
@@ -323,6 +335,10 @@ export const AFRICAN_ELEPHANT_EVENTS: GameEvent[] = [
     category: 'seasonal',
     narrativeText:
       "Fat warm drops hit the dust. Then the sky opens. Rain sheets down, turning cracked earth to mud. You lift your trunk, mouth open, tasting the wet air. The herd stands in the downpour.",
+    narrativeVariants: [
+      'The first drops are fat and warm and hit the dust hard. Then the rain comes all at once, sheets of it, and the cracked ground turns to mud. You lift your trunk and open your mouth to the wet air. The herd stands in it.',
+      'A heavy smell of wet earth, then drops, then a roar of rain. The dust turns to mud in moments. You raise your trunk and taste the air with your mouth open. All around you the herd stands still in the downpour.',
+    ],
     statEffects: [
       { stat: StatId.CLI, amount: -10, label: '-CLI' },
       { stat: StatId.TRA, amount: -5, label: '-TRA' },
@@ -415,7 +431,7 @@ export const AFRICAN_ELEPHANT_EVENTS: GameEvent[] = [
       {
         id: 'accept-bull',
         label: 'Accept the bull',
-        description: 'Mate and conceive \u2014 pregnancy lasts nearly 22 months',
+        description: 'Let him mount. If it takes, you will carry the calf through two seasons of rain and more.',
         statEffects: [
           { stat: StatId.WIS, amount: 3, label: '+WIS' },
         ],
@@ -511,7 +527,7 @@ export const AFRICAN_ELEPHANT_EVENTS: GameEvent[] = [
         eventId: 'elephant-musth-tusk-break-sub',
         chance: 0.10,
         narrativeText:
-          'Your tusks lock. You twist against each other, thousands of pounds of torque on the ivory. A percussive crack travels through your skull. Your tusk has fractured. The broken end drops into the churned earth. The exposed nerve screams.',
+          'Your tusks lock. You twist against each other, the whole weight of both of you twisting at the tusks. A percussive crack travels through your skull. Your tusk has fractured. The broken end drops into the churned earth. The exposed nerve screams.',
         footnote: '(Tusk breakage, tusks do not regrow)',
         statEffects: [
           { stat: StatId.HEA, amount: -5, label: '-HEA' },
@@ -932,6 +948,10 @@ export const AFRICAN_ELEPHANT_EVENTS: GameEvent[] = [
     category: 'environmental',
     narrativeText:
       "A depression of fine, powdery earth. You scoop trunkfuls over your back and flanks, working the dust into every fold and crease. The coating settles over your skin. Biting flies lose their grip. The heat eases.",
+    narrativeVariants: [
+      'A hollow of fine, soft dust. You suck it up and blow it over your back and flanks, trunkful after trunkful, into every fold. It settles on your skin. The biting flies slide off. The heat lets up.',
+      'Powdery earth in a shallow dip. You throw it over yourself with your trunk: back, flanks, the creases behind your ears. A dusty coat settles on your skin. The flies cannot hold on. The heat eases.',
+    ],
     statEffects: [
       { stat: StatId.CLI, amount: -4, label: '-CLI' },
       { stat: StatId.IMM, amount: -3, label: '-IMM' },

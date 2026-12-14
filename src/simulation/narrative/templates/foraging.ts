@@ -117,7 +117,7 @@ export const CONTEXTUAL_BROWSE_OPENINGS: ContextualFragment[] = [
   { text: 'Your nose leads you to a patch of browse so abundant your body floods with something like relief. You eat with steady, grinding efficiency, filling the rumen to capacity.' },
   { text: 'The forage here is unremarkable but sufficient. You eat without urgency, filling the rumen with the day\'s allotment of cellulose and moving on.' },
   { timeOfDay: 'dawn', text: 'You feed in the blue half-light of early morning, when the world is still and the browse is damp with dew. Dawn is the safest hour for a deer with an empty stomach.' },
-  { timeOfDay: 'dusk', text: 'As the light drains from the sky, you emerge to feed. The evening browse is warm from the day\'s sun, and the cooling air carries the scents of every plant within a hundred yards.' },
+  { timeOfDay: 'dusk', text: 'As the light drains from the sky, you emerge to feed. The evening browse is warm from the day\'s sun, and the cooling air carries the scent of every plant around you.' },
 ];
 
 // ── Seasonal Browse Narratives (paragraph-length, for main trigger text) ──
@@ -212,7 +212,7 @@ export const CONTEXTUAL_TOXIC_DISCOVERIES: ContextualFragment[] = [
 export const RISKY_FORAGING_NARRATIVES: ContextualFragment[] = [
   // ── Orchard scenarios ──
   { season: 'autumn', terrain: 'plain', text: 'A sweet, fermenting smell drifts to you on the evening breeze. Through the tree line you can see rows of fruit trees heavy with produce, some already fallen and splitting open in the grass. A structure sits at the edge, its windows lit, and a territorial animal chained near the entrance.' },
-  { season: 'autumn', terrain: 'plain', text: 'The orchard stands in neat rows, its fruit unpicked and rotting on the branch. The sweetness reaches you from two hundred yards. The farmhouse is dark. The dog is silent. You step forward, then stop. Step forward again.' },
+  { season: 'autumn', terrain: 'plain', text: 'The orchard stands in neat rows, its fruit unpicked and rotting on the branch. The sweetness reaches you from far off. The farmhouse is dark. The dog is silent. You step forward, then stop. Step forward again.' },
   { season: 'summer', terrain: 'plain', text: 'The apple trees are heavy with early fruit, still green but already filling the air with their sharp scent. The fence around the orchard is broken in one place, a gap just wide enough. You stand at its edge, ears forward.' },
 
   // ── Cornfield scenarios ──

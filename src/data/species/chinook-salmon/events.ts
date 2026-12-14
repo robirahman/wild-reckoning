@@ -11,6 +11,10 @@ export const CHINOOK_SALMON_EVENTS: GameEvent[] = [
     type: 'active',
     category: 'foraging',
     narrativeText: "A dense swarm of krill rises from below. The water thickens with their bodies. You open your mouth and swim through, filtering thousands with each pass.",
+    narrativeVariants: [
+      'Krill rise from below in a swarm so thick the water clouds with them. You swim through it again and again, mouth open, taking them in.',
+      'The water fills with tiny bodies, rising from below, dense as silt. You open your mouth and drive through the swarm, pass after pass. They crunch faintly as you swallow.',
+    ],
     statEffects: [
       { stat: StatId.HOM, amount: -8, label: '-HOM' },
       { stat: StatId.ADV, amount: -3, label: '-ADV' },
@@ -29,6 +33,11 @@ export const CHINOOK_SALMON_EVENTS: GameEvent[] = [
     type: 'active',
     category: 'foraging',
     narrativeText: "Silver flashes ahead. A school of herring. You accelerate into the ball of fish, snapping at stragglers. The school reforms behind you.",
+    narrativeVariants: [
+      'Flashes of silver ahead, many, turning together. Herring. You drive into the ball of them and snap at the slow ones. Behind you the school closes up again.',
+      'The water ahead glitters and shifts: a school of small fish, packed tight. You burst into it, jaws snapping at the stragglers. The ball splits around you and forms again.',
+      'A ball of herring, flickering silver. You hit it fast. Stragglers scatter and you snap them up. The school knits itself back together behind your tail.',
+    ],
     statEffects: [
       { stat: StatId.HOM, amount: -5, label: '-HOM' },
     ],
@@ -46,6 +55,10 @@ export const CHINOOK_SALMON_EVENTS: GameEvent[] = [
     type: 'active',
     category: 'foraging',
     narrativeText: "The water grows cold and dark as you descend. Pressure builds against your body. The krill are concentrated in dense layers down here, but the cold saps your muscles.",
+    narrativeVariants: [
+      'Down, into colder, darker water. Pressure squeezes your body. The krill are packed in thick layers here, but the cold drains the strength from your muscles.',
+      'The light fades as you go deeper, and the cold climbs into your flesh. Pressure presses in on every side. Dense bands of krill hang in the dark. Your muscles slow.',
+    ],
     statEffects: [
       { stat: StatId.CLI, amount: 5, label: '+CLI' },
       { stat: StatId.HOM, amount: -3, label: '-HOM' },
@@ -220,6 +233,10 @@ export const CHINOOK_SALMON_EVENTS: GameEvent[] = [
     type: 'active',
     category: 'predator',
     narrativeText: "A pressure wave from above, then violent impact. A beak clamps on your tail, tearing scales loose. You wrench free and dive. The bird surfaces empty.",
+    narrativeVariants: [
+      'The water above you bursts. A beak clamps on your tail and scales tear away. You twist free and drive downward. Above, the bird comes up with nothing.',
+      'A shock through the water from above, then a hard grip on your tail. Scales rip loose. You thrash once, wrench free and dive. The bird rises empty.',
+    ],
     statEffects: [
       { stat: StatId.ADV, amount: 5, label: '+ADV' },
       { stat: StatId.TRA, amount: 5, label: '+TRA' },
@@ -352,7 +369,7 @@ export const CHINOOK_SALMON_EVENTS: GameEvent[] = [
     id: 'salmon-waterfall-leap',
     type: 'active',
     category: 'migration',
-    narrativeText: "A ledge of basalt. Six feet of falling water. Other salmon hurl themselves at it, most falling back. A narrow side channel trickles around the falls with barely enough water to swim in.",
+    narrativeText: "A ledge of basalt. A wall of falling water, twice your length. Other salmon hurl themselves at it, most falling back. A narrow side channel trickles around the falls with barely enough water to swim in.",
     statEffects: [],
     choices: [
       {
@@ -514,7 +531,7 @@ export const CHINOOK_SALMON_EVENTS: GameEvent[] = [
     id: 'salmon-spawning-event',
     type: 'active',
     category: 'reproduction',
-    narrativeText: "Your body is battered, skin mottled, jaw hooked. You release eggs into the redd. The water clouds with milt. You sweep gravel over them with the last of your strength.",
+    narrativeText: "Your body is battered, skin mottled and peeling. Over the gravel hollow you press flank to flank with another and shudder, and your body empties into the current. The water clouds. Loose gravel tumbles back over the hollow.",
     statEffects: [],
     consequences: [
       { type: 'spawn' },
@@ -1068,7 +1085,7 @@ export const CHINOOK_SALMON_EVENTS: GameEvent[] = [
     id: 'salmon-thermal-refuge',
     type: 'passive',
     category: 'environmental',
-    narrativeText: "Your lateral line detects a seam of cold water threading into the river from a hidden spring. The temperature drops several degrees in a body-length. Your gills open wide. Other salmon are gathered here, holding in the current.",
+    narrativeText: "Your lateral line detects a seam of cold water threading into the river from a hidden spring. The water turns sharply colder within a body-length. Your gills open wide. Other salmon are gathered here, holding in the current.",
     statEffects: [
       { stat: StatId.CLI, amount: -6, label: '-CLI' },
       { stat: StatId.HOM, amount: -5, label: '-HOM' },
@@ -1484,7 +1501,7 @@ export const CHINOOK_SALMON_EVENTS: GameEvent[] = [
     id: 'salmon-gravel-bar-stranding',
     type: 'active',
     category: 'migration',
-    narrativeText: "The bottom rises without warning. Your belly scrapes gravel. The water thins to an inch, running fast but flat. Your dorsal fin breaks the surface. Your gills labor. A heron stalks the far edge of the bar.",
+    narrativeText: "The bottom rises without warning. Your belly scrapes gravel. The water thins to a skin over the stones, running fast but flat. Your dorsal fin breaks the surface. Your gills labor. A heron stalks the far edge of the bar.",
     statEffects: [
       { stat: StatId.TRA, amount: 5, label: '+TRA' },
     ],
@@ -1535,7 +1552,7 @@ export const CHINOOK_SALMON_EVENTS: GameEvent[] = [
     id: 'salmon-temperature-shock',
     type: 'passive',
     category: 'health',
-    narrativeText: "A tributary feeds in, several degrees colder than the main channel. The thermal boundary hits your body. Your muscles seize. Your gills stutter, recalibrating to the shifted oxygen levels. Your lateral line tingles with phantom signals.",
+    narrativeText: "A side stream feeds in, much colder than the main channel. The thermal boundary hits your body. Your muscles seize. Your gills stutter, recalibrating to the shifted oxygen levels. Your lateral line tingles with phantom signals.",
     statEffects: [
       { stat: StatId.CLI, amount: 8, label: '+CLI' },
       { stat: StatId.HEA, amount: -5, label: '-HEA' },
@@ -1572,6 +1589,10 @@ export const CHINOOK_SALMON_EVENTS: GameEvent[] = [
     type: 'active',
     category: 'foraging',
     narrativeText: "Below you, a dense layer of krill and lanternfish is rising with the dusk. The concentration of food down there is far greater than the surface. But the cold deepens with every body-length, and your swim bladder aches with the pressure.",
+    narrativeVariants: [
+      'As the light fades, a thick layer of krill and small glowing fish rises from the deep. There is far more food down there than up here. But every body-length down is colder, and the pressure aches in your swim bladder.',
+      'Food is rising from below with the dusk: krill and small glowing fish, packed far thicker than anything near the surface. Below you the water is colder with every body-length, and your belly aches with the pressure.',
+    ],
     statEffects: [],
     choices: [
       {
@@ -1665,7 +1686,7 @@ export const CHINOOK_SALMON_EVENTS: GameEvent[] = [
         id: 'salmon-bear-rush',
         label: 'Leap immediately',
         description: 'Go now while the disturbance shifts to another fish.',
-        narrativeResult: "You surge forward and launch from the water. Jaws snap shut inches from your tail. You clear the cascade.",
+        narrativeResult: "You surge forward and launch from the water. Jaws snap shut just behind your tail. You clear the cascade.",
         statEffects: [{ stat: StatId.ADV, amount: 3, label: '+ADV' }],
         consequences: [],
         revocable: false,
@@ -1752,7 +1773,7 @@ export const CHINOOK_SALMON_EVENTS: GameEvent[] = [
         id: 'bolt-for-sea',
         label: 'Bolt for the open water',
         description: 'Get through the danger as fast as possible.',
-        narrativeResult: 'You put on a burst of speed through the shallows. An impact strikes the water inches behind you. You reach the deeper shelf.',
+        narrativeResult: 'You put on a burst of speed through the shallows. Something hits the water just behind you. You reach the deeper shelf.',
         statEffects: [
           { stat: StatId.STR, amount: -5, label: '-STR' },
         ],

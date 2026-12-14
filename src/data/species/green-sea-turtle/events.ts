@@ -12,6 +12,11 @@ const turtleEvents: GameEvent[] = [
     category: 'foraging',
     narrativeText:
       'The current slows over a broad seagrass flat. You lower your head and crop the blades with the serrated edge of your beak. Small fish scatter from between the stems. A remora shifts on your shell.',
+    narrativeVariants: [
+      'A wide flat of seagrass, the current slack over it. You dip your head and crop the blades with the jagged edge of your beak. Small fish dart out from the stems. The remora on your shell shifts its grip.',
+      'Slow water over a broad meadow of grass. You bite and tear, bite and tear, the edge of your beak shearing the blades. Little fish scatter. Something on your shell shifts: the remora, settling.',
+      'The current eases over the grass flat. Head down, you crop the blades close with your serrated beak. Tiny fish flick away between the stems. A remora slides along your shell.',
+    ],
     statEffects: [
       { stat: StatId.HOM, amount: -6, label: '-HOM' },
       { stat: StatId.ADV, amount: -4, label: '-ADV' },
@@ -33,6 +38,11 @@ const turtleEvents: GameEvent[] = [
     category: 'foraging',
     narrativeText:
       'Green and brown algae coat the dead coral heads. You settle against the reef and scrape with your beak, twisting your head to strip each surface. A hawksbill works the same reef nearby, gnawing at a sponge.',
+    narrativeVariants: [
+      'The dead coral heads are furred with green and brown algae. You brace against the reef and scrape, twisting your head to clear each surface. Nearby another turtle, sharp-beaked, gnaws at a sponge.',
+      'Algae coat the dead coral, green and brown. You wedge yourself against the reef and scrape it clean with your beak, turning your head to get at every face. A hawksbill tears at a sponge a little way off.',
+      'Old coral, dead and coated with algae. You settle in and work it with your beak, scraping, twisting, scraping. Another turtle works the same reef nearby, gnawing at a sponge.',
+    ],
     statEffects: [
       { stat: StatId.HOM, amount: -4, label: '-HOM' },
     ],
@@ -101,6 +111,10 @@ const turtleEvents: GameEvent[] = [
     category: 'foraging',
     narrativeText:
       'The shallow beds are cropped to stubble. You angle downward past the reef edge into dimmer water. Pressure builds against your lungs. Cold seeps into your muscles. Algae encrusts a rocky shelf below.',
+    narrativeVariants: [
+      'The shallow beds are grazed down to stubble. You tilt down past the reef edge into dimmer water. Pressure squeezes your lungs. The cold seeps into your muscles. Below, algae crusts a rocky shelf.',
+      'Nothing left in the shallows but stubble. Past the reef edge the water darkens, and you angle down into it, lungs pressed tight, cold working into your flippers. A shelf of rock below is thick with algae.',
+    ],
     statEffects: [
       { stat: StatId.HOM, amount: -3, label: '-HOM' },
       { stat: StatId.CLI, amount: 3, label: '+CLI' },
@@ -122,6 +136,10 @@ const turtleEvents: GameEvent[] = [
     category: 'foraging',
     narrativeText:
       'The blades here are sparse and coated with brownish slime. Bare sand stretches where meadow should be. The water is cloudy with sediment. You graze what you find, but the taste is poor and grit fills your gut.',
+    narrativeVariants: [
+      'Thin blades, slimed brown. Bare sand where the meadow was. The water is cloudy with silt. You graze what is there, but it tastes bad and your gut fills with grit.',
+      'Here the grass is sparse and coated in brown slime, and bare sand spreads between the patches. Silt hangs in the water. You crop what you can. It tastes wrong, and grit grinds in your gut.',
+    ],
     statEffects: [
       { stat: StatId.HOM, amount: 3, label: '+HOM' },
       { stat: StatId.ADV, amount: 4, label: '+ADV' },
@@ -144,6 +162,11 @@ const turtleEvents: GameEvent[] = [
     category: 'foraging',
     narrativeText:
       'Turf algae patches between coral heads. You scrape close to the living polyps without touching them. A wrasse darts in and picks at the barnacles on your shell while you feed.',
+    narrativeVariants: [
+      'Short turf algae grows between the coral heads. You scrape close to the living coral but not into it. While you feed, a small fish darts in and picks at the barnacles on your shell.',
+      'Patches of turf between the coral heads. You graze them down, beak close to the living coral without touching it. A wrasse nips at the barnacles on your back as you eat.',
+      'You find turf algae in the gaps between coral heads and scrape it off, careful of the living coral beside it. Something small pecks at your shell: a wrasse, picking at barnacles.',
+    ],
     statEffects: [
       { stat: StatId.HOM, amount: -5, label: '-HOM' },
       { stat: StatId.NOV, amount: -3, label: '-NOV' },
@@ -269,6 +292,8 @@ const turtleEvents: GameEvent[] = [
     conditions: [
       { type: 'species', speciesIds: ['green-sea-turtle'] },
       { type: 'region', regionIds: ['nesting-beach-caribbean'] },
+      // Only females come ashore, to lay
+      { type: 'sex', sex: 'female' },
     ],
     weight: 8,
     cooldown: 6,
@@ -858,7 +883,7 @@ const turtleEvents: GameEvent[] = [
       {
         id: 'turtle-accept-mate',
         label: 'Accept a mate',
-        description: 'Initiate the egg-laying cycle. Gestation is ~4 weeks.',
+        description: 'Let him hold on. Soon after, the pull toward the beach to lay.',
         narrativeResult: 'A large bull clamps onto your shell. The coupling is rough and prolonged. You carry fertilized eggs now.',
         statEffects: [
           { stat: StatId.HOM, amount: 5, label: '+HOM' },
@@ -930,6 +955,8 @@ const turtleEvents: GameEvent[] = [
     conditions: [
       { type: 'species', speciesIds: ['green-sea-turtle'] },
       { type: 'region', regionIds: ['nesting-beach-caribbean'] },
+      // Only females come ashore, to lay
+      { type: 'sex', sex: 'female' },
       { type: 'season', seasons: ['summer'] },
     ],
     weight: 10,
@@ -1028,7 +1055,7 @@ const turtleEvents: GameEvent[] = [
         id: 'turtle-cold-deep-water',
         label: 'Swim for deeper, warmer water',
         description: 'Deeper water holds heat longer. Push through the lethargy.',
-        narrativeResult: 'You force your stiffening flippers downward. The water warms slightly with depth. You hang motionless at ten meters, barely functional but no longer freezing.',
+        narrativeResult: 'You force your stiffening flippers downward. The water warms slightly with depth. You hang motionless in the deeper water, barely functional but no longer freezing.',
         statEffects: [{ stat: StatId.HOM, amount: 5, label: '+HOM' }],
         consequences: [{ type: 'modify_weight', amount: -3 }],
         revocable: false,

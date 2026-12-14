@@ -4,7 +4,7 @@ export const COMMON_OCTOPUS_BACKSTORIES: Backstory[] = [
   {
     type: 'reef-hatched',
     label: 'Reef-Hatched',
-    description: 'You hatched from one of 200,000 eggs in a rocky den off the Mediterranean coast. Your mother guarded the clutch for four months without eating, gently aerating the eggs with her siphon until they hatched. She died the day you emerged. You spent your first weeks drifting as a paralarva in the plankton before settling on a rocky reef. You are healthy, curious, and entirely on your own.',
+    description: 'You hatched from one of countless eggs hung in strings from the roof of a rocky den. Your mother guarded them the whole time without eating, blowing water over them until they hatched. She died as you came out. You drifted among the tiny floating things before you settled onto a rocky reef. You are healthy, curious, and on your own.',
     monthsSinceEvent: 0,
     statAdjustments: [
       { stat: 'HEA', amount: 8 },
@@ -25,7 +25,7 @@ export const COMMON_OCTOPUS_BACKSTORIES: Backstory[] = [
   {
     type: 'lab-escaped',
     label: 'Lab Escapee',
-    description: 'You were captured young and kept in a research aquarium for behavioral studies. You learned to open jars, navigate mazes, and recognize individual human faces. One night you pushed the lid off your tank, crawled across the lab floor, and squeezed through a drain pipe to the sea. You are more experienced with novelty than any wild octopus, but the open ocean is nothing like a tank.',
+    description: 'Humans took you when you were small and kept you in a box of water with clear walls. They gave you closed things with food inside and twisting passages to find your way through, and you learned their faces, one from another. One night you pushed the lid off, crossed the dry floor, and squeezed down a pipe that tasted of the sea. You know strange things better than any octopus on the reef, but the sea has no walls.',
     monthsSinceEvent: 0,
     statAdjustments: [
       { stat: 'NOV', amount: 12 },

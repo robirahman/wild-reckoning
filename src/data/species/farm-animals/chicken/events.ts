@@ -26,6 +26,11 @@ export const CHICKEN_EVENTS: GameEvent[] = [
     type: 'passive',
     category: 'foraging',
     narrativeText: 'Pellets rattle into the trough. The light never changes. You eat, because eating is the only thing to do here.',
+    narrativeVariants: [
+      'The rattle of pellets into the trough. The same light as always. You eat. There is nothing else to do.',
+      'Pellets pour in with a clatter and every head turns. The light does not change. You push in and eat, and eat.',
+      'Food drops into the trough again. You peck at it. The light hangs overhead, the same as before, the same as after.',
+    ],
     statEffects: [
       { stat: StatId.HOM, amount: -1, label: '-HOM' },
     ],
@@ -82,6 +87,10 @@ export const CHICKEN_EVENTS: GameEvent[] = [
     type: 'passive',
     category: 'environmental',
     narrativeText: 'The air stings your eyes. Each breath burns in your throat. The smell from the litter below is sharp and constant.',
+    narrativeVariants: [
+      'Your eyes sting. Every breath scorches your throat. The sharp smell rising from the litter never lets up.',
+      'The air burns. Your eyes water and blink. The stink from the litter below catches in your throat with every breath.',
+    ],
     statEffects: [
       { stat: StatId.HEA, amount: -5, label: '-HEA' },
       { stat: StatId.IMM, amount: -2, label: '-IMM' }
@@ -148,6 +157,10 @@ export const CHICKEN_EVENTS: GameEvent[] = [
     type: 'passive',
     category: 'psychological',
     narrativeText: 'The light dims slightly. Your feet grip and release the wire, grip and release. There is nothing higher to stand on. You crouch on the wire. Your eyes do not close.',
+    narrativeVariants: [
+      'The light goes a little dimmer. Your toes clench the wire and let go, clench and let go. There is nowhere higher to go. You settle onto the wire. Your eyes stay open.',
+      'The light dims, almost like dusk. Your feet want a branch and find only wire. You grip it, release it, grip it. Nothing above to fly up to. You crouch where you are, awake.',
+    ],
     statEffects: [
       { stat: StatId.STR, amount: 8, label: '+STR' },
       { stat: StatId.HEA, amount: -2, label: '-HEA' }
@@ -164,6 +177,10 @@ export const CHICKEN_EVENTS: GameEvent[] = [
     type: 'passive',
     category: 'psychological',
     narrativeText: 'Your skin crawls. You crouch and work your wings against the wire floor, going through the motions. No dust rises. The itch does not stop.',
+    narrativeVariants: [
+      'Your skin itches under your feathers. You drop low and churn your wings against the wire floor as if there were dust there. There is none. The itch stays.',
+      'The crawling under your feathers will not stop. You lie down and scrape and flutter against the wire, shaking, rolling. Nothing loose comes up to cover you. The itch goes on.',
+    ],
     statEffects: [
       { stat: StatId.TRA, amount: 5, label: '+TRA' },
       { stat: StatId.STR, amount: 5, label: '+STR' }
@@ -184,7 +201,7 @@ export const CHICKEN_EVENTS: GameEvent[] = [
     narrativeText: 'Hands grab your legs in the dark. You are upside down, then inside a crate. Hours of noise and motion. Then bright light, cold metal on your feet, and water that jolts through your whole body.',
     statEffects: [],
     consequences: [
-      { type: 'death', cause: 'Slaughtered at processing plant after reaching market weight of approximately 6 lbs in 42 days.' },
+      { type: 'death', cause: 'Slaughtered. Hung by the feet on a moving line, the jolt of the water, then the blade.' },
     ],
     conditions: [
       { type: 'backstory', backstoryTypes: ['broiler'] },

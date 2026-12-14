@@ -112,7 +112,8 @@ export const FAWN_BIRTH_PROFILE: ReproductionProfile = {
         eventType: 'fawn-birth',
         entities: [conspecificEntity(
           bcs >= 3 ? 'two damp, trembling fawns with spotted coats' : 'a single small fawn struggling to stand',
-          bcs >= 3 ? 'viable twin fawns' : bcs >= 2 ? 'single viable fawn' : 'single fragile fawn (low viability)',
+          bcs >= 3 ? 'twin fawns, both viable' : bcs >= 2 ? 'a single viable fawn' : 'a single fragile fawn, poor viability',
+          'touch',
         )],
         actions: [action(
           `${viableNarrative} ${coverNarrative}`,
@@ -361,7 +362,7 @@ export const RUT_DISPLAY_PROFILE: ReproductionProfile = {
         entities: [conspecificEntity('doe', 'adult female deer')],
         actions: [action(
           displayQuality === 'impressive'
-            ? 'Your scent reaches her. You approach with the courtship gait, neck swollen, antlers catching the light. She watches, motionless, assessing.'
+            ? 'A doe at the far edge of the meadow, head raised, testing the wind. Your scent reaches her. You approach with the courtship gait, neck swollen, antlers catching the light. She watches, motionless.'
             : 'You catch the scent of a doe. The display must be convincing despite your condition. She watches, then turns away. You follow, persistent.',
           `Rut courtship display. Display quality: ${displayQuality}. Weight: ${weight}kg, BCS: ${bcs}/5. ${displayQuality === 'impressive' ? 'Strong physical condition supporting courtship signals.' : 'Suboptimal condition may reduce mating success.'}`,
           'medium',

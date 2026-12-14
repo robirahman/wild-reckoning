@@ -12,6 +12,10 @@ export const POLAR_BEAR_EVENTS: GameEvent[] = [
     category: 'foraging',
     narrativeText:
       'You flatten onto the ice beside a breathing hole, nose tucked under a forepaw. Wind scours your fur. Hours pass. Then a faint ripple below the ice. You smash through with both forepaws and haul the seal out in a spray of freezing water.',
+    narrativeVariants: [
+      'You lie flat on the ice beside the breathing hole, nose under a forepaw. The wind scours your fur. A long time passes. Then a faint stir in the water below. You smash down with both forepaws and haul the seal out in a burst of freezing water.',
+      'Seal smell at a breathing hole. You flatten beside it and wait, nose tucked under your forepaw, wind tearing at your fur. Nothing, for a long time. Then the water moves below the ice. Both forepaws come down hard. You drag the seal out, streaming.',
+    ],
     statEffects: [
       { stat: StatId.HOM, amount: -8, label: '-HOM' },
       { stat: StatId.ADV, amount: -5, label: '-ADV' },
@@ -62,7 +66,7 @@ export const POLAR_BEAR_EVENTS: GameEvent[] = [
     type: 'active',
     category: 'foraging',
     narrativeText:
-      'Bearded seals hauled out on a low ice shelf. You approach from downwind, belly to the ice. At thirty meters you sprint. The seals roll toward the water but you reach the nearest one before it slides off the edge.',
+      'Bearded seals hauled out on a low ice shelf. You approach from downwind, belly to the ice. A short rush away, you sprint. The seals roll toward the water but you reach the nearest one before it slides off the edge.',
     statEffects: [
       { stat: StatId.HOM, amount: -6, label: '-HOM' },
       { stat: StatId.ADV, amount: -3, label: '-ADV' },
@@ -127,7 +131,11 @@ export const POLAR_BEAR_EVENTS: GameEvent[] = [
     type: 'active',
     category: 'foraging',
     narrativeText:
-      'No ice. You wade into the shallows and pull kelp from the rocks with your teeth. Bitter, stringy, almost no calories. Your stomach cramps around the unfamiliar food.',
+      'No ice. You wade into the shallows and pull kelp from the rocks with your teeth. Bitter, stringy, almost nothing to it. Your stomach cramps around the unfamiliar food.',
+    narrativeVariants: [
+      'The ice is gone. You wade into the shallows and tear kelp off the rocks with your teeth. It is bitter and stringy and does nothing for your hunger. Your stomach cramps around it.',
+      'No ice anywhere. In the shallows you pull at kelp until it comes loose from the rocks. Stringy, bitter, nearly empty. Your stomach knots around the strange food.',
+    ],
     statEffects: [
       { stat: StatId.HOM, amount: 4, label: '+HOM' },
       { stat: StatId.ADV, amount: 5, label: '+ADV' },
@@ -149,7 +157,11 @@ export const POLAR_BEAR_EVENTS: GameEvent[] = [
     type: 'active',
     category: 'foraging',
     narrativeText:
-      'Seal scent near a crack in the ice. You stalk, but the ice here is thin. Each step creaks. Twenty meters out, the surface gives way beneath your hindquarters. You plunge in to your chest. The seal is gone. You haul out, soaked, shivering.',
+      'Seal scent near a crack in the ice. You stalk, but the ice here is thin. Each step creaks. Partway out, the surface gives way beneath your hindquarters. You plunge in to your chest. The seal is gone. You haul out, soaked, shivering.',
+    narrativeVariants: [
+      'A seal\'s smell at a crack in the ice. You creep toward it on ice that creaks under every step. Partway out it gives under your hindquarters, and you drop in to your chest. The seal is gone. You drag yourself out, soaked and shaking.',
+      'You stalk the seal smell along a crack, but the ice is thin here and it groans with each step. Then it breaks under your back legs. Cold water to your chest. By the time you haul out, the seal is gone and you are shivering.',
+    ],
     statEffects: [
       { stat: StatId.HOM, amount: 6, label: '+HOM' },
       { stat: StatId.CLI, amount: 5, label: '+CLI' },
@@ -221,6 +233,10 @@ export const POLAR_BEAR_EVENTS: GameEvent[] = [
     category: 'environmental',
     narrativeText:
       'The next floe is distant, a white shape on grey water. You slide in and swim. Forepaws pulling, steady. The water is below freezing. Your blubber insulates but the swim is long. Hours pass. Muscles burn. Finally, claws scrape ice.',
+    narrativeVariants: [
+      'The next floe is a pale shape far across grey water. You slide in and swim, forepaws pulling, steady. The cold bites through to your fat and no further. It goes on and on. Your muscles burn. At last your claws scrape ice.',
+      'Open water between you and the next ice, a long way. You slip in and pull with your forepaws, one stroke after another. The fat under your skin holds the cold off. Your shoulders burn. Then ice under your claws, and you haul out.',
+    ],
     statEffects: [
       { stat: StatId.HOM, amount: 8, label: '+HOM' },
       { stat: StatId.CLI, amount: 4, label: '+CLI' },
@@ -507,7 +523,7 @@ export const POLAR_BEAR_EVENTS: GameEvent[] = [
     type: 'active',
     category: 'social',
     narrativeText:
-      'The female\'s scent trail winds through the pressure ridges, warm against the sterile cold. Another male steps from behind a hummock. Heavy, scarred muzzle, breath pluming. He sees you and stops. Lowers his head. Opens his mouth. The female watches from fifty meters away.',
+      'The female\'s scent trail winds through the pressure ridges, warm against the sterile cold. Another male steps from behind a hummock. Heavy, scarred muzzle, breath pluming. He sees you and stops. Lowers his head. Opens his mouth. The female watches from a distance.',
     statEffects: [
       { stat: StatId.TRA, amount: 8, label: '+TRA' },
       { stat: StatId.ADV, amount: 6, label: '+ADV' },
@@ -747,6 +763,10 @@ export const POLAR_BEAR_EVENTS: GameEvent[] = [
     category: 'social',
     narrativeText:
       'You rub your body against a prominent ice ridge, leaving scent from the glands on your feet and face. You urinate on the ice. Steam rises in the cold air. Other bears will smell this and adjust their path.',
+    narrativeVariants: [
+      'You rub your face and body along a tall ice ridge and scuff it with your feet, leaving your scent. You urinate on the ice. Steam rises into the cold. Your smell hangs on the ridge.',
+      'A high ridge of ice. You press your face against it and rub along its length, then scrape at the base with your feet. Your urine steams on the ice. The smell of you stays behind.',
+    ],
     statEffects: [
       { stat: StatId.ADV, amount: -2, label: '-ADV' },
       { stat: StatId.NOV, amount: -2, label: '-NOV' },
@@ -874,7 +894,7 @@ export const POLAR_BEAR_EVENTS: GameEvent[] = [
       {
         id: 'pb-accept-mate',
         label: 'Accept the boar',
-        description: 'Mate and prepare for autumn denning. Pregnancy lasts ~8 months.',
+        description: 'Mate. If it takes, the pull to dig into the snow will come when the days grow short.',
         narrativeResult: 'You allow him to approach. The mating is brief. For the next week you walk together across the ice. Then he wanders off. The embryos will not implant until you den in autumn.',
         statEffects: [
           { stat: StatId.WIS, amount: 3, label: '+WIS' },

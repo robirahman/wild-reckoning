@@ -130,7 +130,7 @@ export const HUMAN_ENCOUNTER_EVENTS: GameEvent[] = [
     id: 'human-conservation-ranger',
     type: 'active',
     category: 'environmental',
-    narrativeText: 'A human approaches slowly, speaking softly, carrying strange equipment, a long tube with a feathered dart. You sense no immediate threat, but the scent of human is always unsettling.',
+    narrativeText: 'A human comes toward you slowly, making low, soft sounds. It holds a long, thin tube up to its face. It does not rush, and it does not stop. Its smell is sharp and wrong.',
     statEffects: [
       { stat: StatId.ADV, amount: 5, label: '+ADV' },
     ],
@@ -139,7 +139,7 @@ export const HUMAN_ENCOUNTER_EVENTS: GameEvent[] = [
         id: 'flee-ranger',
         label: 'Flee immediately',
         description: 'Run. Humans are never safe.',
-        narrativeResult: 'You bolt for cover, vanishing into the underbrush. The dart thuds into the ground where you stood. Whatever the human intended, it will not happen today.',
+        narrativeResult: 'You bolt for cover and crash into the underbrush. Something thuds into the ground where you stood. The human does not follow.',
         statEffects: [
           { stat: StatId.TRA, amount: 5, label: '+TRA' },
         ],
@@ -153,7 +153,7 @@ export const HUMAN_ENCOUNTER_EVENTS: GameEvent[] = [
         id: 'hold-still',
         label: 'Freeze and observe',
         description: 'Stay still. Maybe it will pass.',
-        narrativeResult: 'A sting in your flank, then drowsiness. You wake with a strange band around your leg and a sore spot where the dart struck. The humans are gone. The dull ache from an old infection seems to have faded.',
+        narrativeResult: 'A sting in your flank, then heaviness, then nothing. You wake with something stiff and tight around your neck and a sore spot where the sting went in. The humans are gone. An old ache in your body has eased.',
         statEffects: [
           { stat: StatId.HEA, amount: 5, duration: 6, label: '+HEA (medical treatment)' },
           { stat: StatId.NOV, amount: 5, label: '+NOV' },
@@ -182,7 +182,7 @@ export const HUMAN_ENCOUNTER_EVENTS: GameEvent[] = [
     id: 'human-researcher-return-tagged',
     type: 'active',
     category: 'environmental',
-    narrativeText: 'The soft-voiced human again, with the same sharp smell on its hands. The tight thing around your leg itches.',
+    narrativeText: 'The soft-voiced human again, with the same sharp smell on its hands. The tight thing around your neck itches.',
     statEffects: [
       { stat: StatId.ADV, amount: 3, label: '+ADV' },
     ],
@@ -191,7 +191,7 @@ export const HUMAN_ENCOUNTER_EVENTS: GameEvent[] = [
         id: 'allow-checkup',
         label: 'Let it come close',
         description: 'Last time, you woke and the ache was less.',
-        narrativeResult: 'The sting, the heavy sleep. You wake with the tight thing still on your leg and the humans gone. Your joints ache less than they did.',
+        narrativeResult: 'The sting, the heavy sleep. You wake with the tight thing still around your neck and the humans gone. Your joints ache less than they did.',
         statEffects: [
           { stat: StatId.HEA, amount: 4, duration: 6, label: '+HEA' },
           { stat: StatId.WIS, amount: 2, label: '+WIS' },
@@ -246,7 +246,7 @@ export const HUMAN_ENCOUNTER_EVENTS: GameEvent[] = [
         id: 'hold-still',
         label: 'Hold your ground',
         description: 'It did not chase you before.',
-        narrativeResult: 'A sting in your flank, then heaviness. You wake with something tight around your leg and a sore spot where the sting went in. The humans are gone.',
+        narrativeResult: 'A sting in your flank, then heaviness. You wake with something stiff and tight around your neck and a sore spot where the sting went in. The humans are gone.',
         statEffects: [
           { stat: StatId.HEA, amount: 5, duration: 6, label: '+HEA (medical treatment)' },
           { stat: StatId.NOV, amount: 5, label: '+NOV' },
