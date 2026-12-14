@@ -73,12 +73,12 @@ lifetime fitness is somewhat under the replacement value of 2.
 
 | Parameter | Target | Game (150 lives, cautious play) |
 |-----------|--------|------|
-| Prime-adult survival | Females 0.93/yr (Regehr et al. 2007); males lower | Mean age at death 11.2 y, median 10 |
-| Reach breeding age (4) from 3 | Most | 94% |
+| Prime-adult survival | Females 0.93/yr (Regehr et al. 2007); males lower | Mean age at death 12.1 y, median 11.1 (300 lives) |
+| Reach breeding age (4) from 3 | Most | 95% |
 | Litters | 1–3 cubs (mean ~1.6), about every 3 years; cubs weaned at ~2.5 y | ~1.5 cubs per litter; a female re-mates the spring after losing her cubs |
 | Cub survival to adulthood (5 y) | Roughly 35–45%: about half survive to weaning | ~30% of a mother's cubs, ~45% of a father's (no infanticide or mother's death in his) |
-| Offspring reaching adulthood, among breeders | About 1.5–2 per sex (declining population) | Female 1.75, male 1.03 before the last male tweak (contest base 0.30 → 0.40) |
-| Causes of death | Starvation in the ice-free season leads; fights between bears, drowning, human kills, old age | Starvation 50%, fights 20%, drowning 13%, old age 9%, disease 5% |
+| Offspring reaching adulthood, among breeders | About 1.5–2 per sex (declining population) | Female 1.59, male 1.92 |
+| Causes of death | Starvation in the ice-free season leads; fights between bears, drowning, human kills, old age | Starvation 47%, old age 15%, fights 15%, drowning 13% |
 | Turn unit | month | |
 
 How it is modelled: weight follows the sea-ice year (spring seal hunting +10 lb a
@@ -86,19 +86,20 @@ month; fasting on land in summer and autumn; one long fast a year with a 6% chan
 of starving), and starvation thresholds scale with each sex's healthy weight
 (about 400 lb for a female, 800 lb for a male). Cubs die while still with their mother
 (`dependentSurvival`); a father's cubs also carry their mother's risks
-(`siredDependentSurvival`). Males mate by fighting a rival (`grapple`) or by facing him
-down (`circle and test`, settled by the dominance contest).
+(`siredDependentSurvival`). Males mate by fighting a rival (`grapple`), by facing him
+down (`circle and test`, settled by the dominance contest), or now and then when a female they
+have tracked lets them stay (`pb-courtship-on-ice`).
 
 ### Green Sea Turtle (*Chelonia mydas*)
 Caribbean (Tortuguero rookery and its foraging grounds), from age 15 (juvenile).
 
 | Parameter | Target | Game (150 lives, cautious play) |
 |-----------|--------|------|
-| Juvenile survival | 0.89/yr where protected, 0.76 where hunted or fished (Bjorndal, Bolten & Chaloupka 2003, Bahamas) | 53% reach breeding age (20) from 15 |
+| Juvenile survival | 0.89/yr where protected, 0.76 where hunted or fished (Bjorndal, Bolten & Chaloupka 2003, Bahamas) | 53–60% reach breeding age (20) from 15 |
 | Adult survival | 0.85/yr at Tortuguero, low because of the Nicaraguan turtle fishery (Troëng & Chaloupka 2007) | Mean age at death 25.5 y, median 20.8 |
 | Remigration | Most females return to nest after 2 or 3 years (Troëng & Chaloupka 2007) | 24 months' rest after nesting, so 2 or 3 years |
 | Clutches | Several clutches of ~100 eggs a season; well under 1% of eggs reach adulthood | Each season is three hatchling records standing for its eggs; most of the loss falls in the first year |
-| Offspring reaching adulthood, among breeders | About 2 per sex | Female 1.88, male 1.32 before the last male tweak (courtship success 0.45 → 0.50) |
+| Offspring reaching adulthood, among breeders | About 2 per sex | Female 1.52, male 1.74 (100 lives; 1.9 / 1.3–2.7 across earlier seed sets) |
 | Causes of death | Fisheries and boat strikes for adults; sharks, especially for juveniles; fibropapillomatosis | Sharks 44% (mostly juveniles), fishing 25%, boat strikes 17%, disease 7% |
 | Turn unit | month | Maturity at 20 in the game |
 

@@ -28,7 +28,7 @@ export type DeathCategory =
   | 'other';
 
 const RULES: [DeathCategory, RegExp][] = [
-  ['after-spawning', /spawning|the cycle is complete|eggs hatch|brood|after laying eggs/i],
+  ['after-spawning', /spawning|the cycle is complete|eggs hatch|brood|after laying eggs|inside the natal fig|post-mating senescence/i],
   ['slaughter', /slaughter|stunned|processing plant|culled/i],
   ['old-age', /old age|senescence|worn by seasons/i],
   // Death texts are written from the animal's senses: a rifle is "a crack" from a "lit shape"

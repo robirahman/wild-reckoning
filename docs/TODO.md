@@ -21,6 +21,9 @@
 - **Simulation events carry only template tags** (`foraging`, `predator`, ...), not the situation's (`winter`, `wolf`), which limits tag-based art, journal lines and behaviour settings.
 - **Unused content.** Many parasites and injuries are defined but never added by any event (listed in docs/ARTWORK_PLAN.md, data note 10). The gray wolf's bundle includes the deer's parasites and antler injuries. Region `parasitePrevalence` is never read and names an undefined `lung-fluke`.
 
+- **Fast-forward mode** was not re-audited in this pass. The March 2026 audit found lives in fast-forward lasting several times longer than at normal speed (one event a turn with twelve times the consequences, against twelve turns of physiology).
+- **Semelparous offspring are a fixed expected value** (`round(eggs × rate)`), so spawners' results only spread through nest-quality flags; a random draw would give real lottery-style variance.
+
 ## Engineering
 
 - **Code-split species data.** The main bundle is about 420 KB gzipped, a third of it species data. Loading a species' events and config on demand needs an async species registry.

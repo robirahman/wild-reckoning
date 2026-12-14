@@ -1139,6 +1139,17 @@ export const POLAR_BEAR_EVENTS: GameEvent[] = [
       { stat: StatId.HOM, amount: -3, label: '-HOM' },
       { stat: StatId.NOV, amount: -4, label: '-NOV' },
     ],
+    subEvents: [
+      {
+        eventId: 'pb-courtship-pairing',
+        chance: 0.1,
+        // A male finds few receptive females, and only some let him stay
+        conditions: [{ type: 'age_range', min: 60 }],
+        narrativeText: 'She lets you stay. For a week you walk together across the ice, rest together, and mate.',
+        statEffects: [],
+        consequences: [{ type: 'set_flag', flag: 'mated-this-season' }],
+      },
+    ],
     conditions: [
       { type: 'species', speciesIds: ['polar-bear'] },
       { type: 'season', seasons: ['spring'] },
