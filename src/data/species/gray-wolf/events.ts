@@ -1,6 +1,11 @@
 import type { GameEvent } from '../../../types/events';
 import { StatId } from '../../../types/stats';
 
+// Deadly choices. Each probability is about a healthy adult's odds. The engine
+// adds injuries (+0.015 each) and parasites (+0.01 each), subtracts a little
+// for Health (-0.0001 a point, so a weak wolf runs more risk), and scales the
+// result by Adversity (up to x1.3). A cautious choice listed at 0 still
+// carries a fraction of a percent.
 const wolfEvents: GameEvent[] = [
   // ══════════════════════════════════════════════
   //  HUNTING EVENTS
@@ -93,9 +98,9 @@ const wolfEvents: GameEvent[] = [
         revocable: false,
         style: 'danger',
         deathChance: {
-          probability: 0.10,
+          probability: 0.018,
           cause: 'Front hoof to the skull. Killed instantly.',
-          statModifiers: [{ stat: StatId.HEA, factor: -0.004 }],
+          statModifiers: [{ stat: StatId.HEA, factor: -0.0001 }],
         },
       },
       {
@@ -110,9 +115,9 @@ const wolfEvents: GameEvent[] = [
         revocable: false,
         style: 'default',
         deathChance: {
-          probability: 0.03,
+          probability: 0,
           cause: 'The moose charged without warning. Too close to dodge.',
-          statModifiers: [{ stat: StatId.HEA, factor: -0.003 }],
+          statModifiers: [{ stat: StatId.HEA, factor: -0.0001 }],
         },
       },
       {
@@ -131,8 +136,8 @@ const wolfEvents: GameEvent[] = [
     conditions: [
       { type: 'species', speciesIds: ['gray-wolf'] },
     ],
-    weight: 8,
-    cooldown: 8,
+    weight: 4,
+    cooldown: 12,
     tags: ['foraging', 'hunting', 'danger'],
   },
 
@@ -335,9 +340,9 @@ const wolfEvents: GameEvent[] = [
         revocable: false,
         style: 'danger',
         deathChance: {
-          probability: 0.04,
+          probability: 0.002,
           cause: 'The alpha\'s jaws closed on your throat.',
-          statModifiers: [{ stat: StatId.HEA, factor: -0.003 }],
+          statModifiers: [{ stat: StatId.HEA, factor: -0.0001 }],
         },
       },
       {
@@ -355,6 +360,9 @@ const wolfEvents: GameEvent[] = [
     ],
     conditions: [
       { type: 'species', speciesIds: ['gray-wolf'] },
+      // Winning sires a litter: only at breeding age, and once per breeding year
+      { type: 'age_range', min: 22 },
+      { type: 'no_flag', flag: 'mated-this-season' },
     ],
     weight: 9,
     cooldown: 10,
@@ -368,7 +376,7 @@ const wolfEvents: GameEvent[] = [
     narrativeText:
       'The beta approaches you stiff-legged, hackles raised from skull to tail, ears pinned forward. He stops three body-lengths away and stands rigid. Every tooth visible. The pack has gone silent.',
     statEffects: [
-      { stat: StatId.ADV, amount: 10, label: '+ADV' },
+      { stat: StatId.ADV, amount: 6, label: '+ADV' },
       { stat: StatId.NOV, amount: 5, label: '+NOV' },
     ],
     choices: [
@@ -388,9 +396,9 @@ const wolfEvents: GameEvent[] = [
         revocable: false,
         style: 'danger',
         deathChance: {
-          probability: 0.02,
+          probability: 0.002,
           cause: 'His jaws found your throat and crushed the trachea.',
-          statModifiers: [{ stat: StatId.HEA, factor: -0.002 }],
+          statModifiers: [{ stat: StatId.HEA, factor: -0.0001 }],
         },
       },
       {
@@ -429,8 +437,8 @@ const wolfEvents: GameEvent[] = [
       { type: 'sex', sex: 'male' },
       { type: 'age_range', min: 24 },
     ],
-    weight: 8,
-    cooldown: 6,
+    weight: 5,
+    cooldown: 10,
     tags: ['social', 'pack', 'hierarchy', 'danger', 'rival'],
     footnote: 'Wolf pack dominance hierarchies are maintained through ritualized challenges: stiff-legged approaches, direct stares, standing over, and pinning. Most challenges are resolved without serious injury, but escalation to biting (especially throat holds) occurs in roughly one in five encounters and can occasionally prove fatal.',
   },
@@ -526,9 +534,9 @@ const wolfEvents: GameEvent[] = [
         revocable: false,
         style: 'danger',
         deathChance: {
-          probability: 0.02,
+          probability: 0.01,
           cause: 'The stranger was more dangerous than it appeared.',
-          statModifiers: [{ stat: StatId.HEA, factor: -0.002 }],
+          statModifiers: [{ stat: StatId.HEA, factor: -0.0001 }],
         },
       },
       {
@@ -557,6 +565,21 @@ const wolfEvents: GameEvent[] = [
         style: 'default',
       },
     ],
+    subEvents: [
+      {
+        eventId: 'wolf-stranger-mange-sub',
+        chance: 0.02,
+        conditions: [
+          { type: 'no_parasite', parasiteId: 'sarcoptic-mange' },
+        ],
+        narrativeText:
+          'Its bed under the spruce reeks of sour skin and scabs. You nose through it. Days later your ears begin to itch, then your flanks, and the itch does not stop.',
+        statEffects: [],
+        consequences: [
+          { type: 'add_parasite', parasiteId: 'sarcoptic-mange', startStage: 0 },
+        ],
+      },
+    ],
     conditions: [
       { type: 'species', speciesIds: ['gray-wolf'] },
     ],
@@ -580,6 +603,21 @@ const wolfEvents: GameEvent[] = [
       { stat: StatId.ADV, amount: -5, label: '-ADV' },
       { stat: StatId.NOV, amount: -4, label: '-NOV' },
       { stat: StatId.WIS, amount: 2, label: '+WIS' },
+    ],
+    subEvents: [
+      {
+        eventId: 'wolf-pack-mange-sub',
+        chance: 0.006,
+        conditions: [
+          { type: 'no_parasite', parasiteId: 'sarcoptic-mange' },
+        ],
+        narrativeText:
+          'One of them has bare patches at the hips and smells of sour, crusted skin. You sleep pressed together. Soon you are scratching too.',
+        statEffects: [],
+        consequences: [
+          { type: 'add_parasite', parasiteId: 'sarcoptic-mange', startStage: 0 },
+        ],
+      },
     ],
     conditions: [
       { type: 'species', speciesIds: ['gray-wolf'] },
@@ -616,9 +654,9 @@ const wolfEvents: GameEvent[] = [
         revocable: false,
         style: 'danger',
         deathChance: {
-          probability: 0.04,
+          probability: 0,
           cause: 'A single swipe of the bear\'s paw broke your spine.',
-          statModifiers: [{ stat: StatId.HEA, factor: -0.003 }],
+          statModifiers: [{ stat: StatId.HEA, factor: -0.0001 }],
         },
       },
       {
@@ -639,8 +677,8 @@ const wolfEvents: GameEvent[] = [
       { type: 'species', speciesIds: ['gray-wolf'] },
       { type: 'season', seasons: ['spring', 'summer', 'autumn'] },
     ],
-    weight: 8,
-    cooldown: 8,
+    weight: 3,
+    cooldown: 12,
     tags: ['predator', 'danger', 'food'],
   },
 
@@ -678,9 +716,9 @@ const wolfEvents: GameEvent[] = [
         revocable: false,
         style: 'danger',
         deathChance: {
-          probability: 0.08,
+          probability: 0.022,
           cause: 'The trap snapped shut on your leg. The trapper returned at dawn.',
-          statModifiers: [{ stat: StatId.HEA, factor: -0.003 }],
+          statModifiers: [{ stat: StatId.HEA, factor: -0.0001 }],
         },
       },
     ],
@@ -736,9 +774,9 @@ const wolfEvents: GameEvent[] = [
         revocable: false,
         style: 'danger',
         deathChance: {
-          probability: 0.12,
+          probability: 0.036,
           cause: 'A thudding roar came in low over the open ground and stayed on you however you ran. A crack from above, and your legs went.',
-          statModifiers: [{ stat: StatId.HEA, factor: -0.002 }],
+          statModifiers: [{ stat: StatId.HEA, factor: -0.0001 }],
         },
       },
       {
@@ -787,9 +825,9 @@ const wolfEvents: GameEvent[] = [
         revocable: false,
         style: 'danger',
         deathChance: {
-          probability: 0.08,
+          probability: 0.04,
           cause: 'The rival pack overwhelmed you. Multiple wolves pinned you and the alpha tore your throat.',
-          statModifiers: [{ stat: StatId.HEA, factor: -0.004 }],
+          statModifiers: [{ stat: StatId.HEA, factor: -0.0001 }],
         },
       },
       {
@@ -805,6 +843,13 @@ const wolfEvents: GameEvent[] = [
         ],
         revocable: false,
         style: 'default',
+        // Most wolves killed by other wolves die in clashes like this one,
+        // fighting or not: a pack that wants you dead can run you down
+        deathChance: {
+          probability: 0.009,
+          cause: 'The rival pack ran you down before you reached the trees.',
+          statModifiers: [{ stat: StatId.HEA, factor: -0.0001 }],
+        },
       },
     ],
     conditions: [
@@ -937,9 +982,9 @@ const wolfEvents: GameEvent[] = [
         revocable: false,
         style: 'default',
         deathChance: {
-          probability: 0.03,
+          probability: 0,
           cause: 'The fire crowned and cut off the escape route to the river.',
-          statModifiers: [{ stat: StatId.HEA, factor: -0.002 }],
+          statModifiers: [{ stat: StatId.HEA, factor: -0.0001 }],
         },
       },
       {
@@ -956,9 +1001,9 @@ const wolfEvents: GameEvent[] = [
         revocable: false,
         style: 'danger',
         deathChance: {
-          probability: 0.05,
+          probability: 0.008,
           cause: 'The fire jumped the road. Smoke and heat overwhelmed you.',
-          statModifiers: [{ stat: StatId.HEA, factor: -0.002 }],
+          statModifiers: [{ stat: StatId.HEA, factor: -0.0001 }],
         },
       },
     ],
@@ -966,8 +1011,9 @@ const wolfEvents: GameEvent[] = [
       { type: 'species', speciesIds: ['gray-wolf'] },
       { type: 'season', seasons: ['summer', 'autumn'] },
     ],
-    weight: 4,
-    cooldown: 20,
+    // Crown fires reach a pack's range rarely; at most once a year
+    weight: 2,
+    cooldown: 52,
     tags: ['environmental', 'danger', 'fire'],
   },
 
@@ -1016,9 +1062,9 @@ const wolfEvents: GameEvent[] = [
         revocable: false,
         style: 'danger',
         deathChance: {
-          probability: 0.05,
+          probability: 0,
           cause: 'The ice gave way far from shore.',
-          statModifiers: [{ stat: StatId.HEA, factor: -0.003 }],
+          statModifiers: [{ stat: StatId.HEA, factor: -0.0001 }],
         },
       },
       {
@@ -1066,9 +1112,9 @@ const wolfEvents: GameEvent[] = [
         revocable: false,
         style: 'danger',
         deathChance: {
-          probability: 0.07,
+          probability: 0.011,
           cause: 'A truck crested the hill. You never saw the headlights.',
-          statModifiers: [{ stat: StatId.HEA, factor: -0.003 }],
+          statModifiers: [{ stat: StatId.HEA, factor: -0.0001 }],
         },
       },
       {
@@ -1222,6 +1268,8 @@ const wolfEvents: GameEvent[] = [
       { type: 'no_flag', flag: 'pregnant' },
       { type: 'no_flag', flag: 'mated-this-season' },
       { type: 'no_flag', flag: 'pups-dependent' },
+      // The breeding female suppresses the females who submitted to her this season
+      { type: 'no_flag', flag: 'nest-quality-poor' },
     ],
     weight: 15,
     cooldown: 12,
@@ -1437,9 +1485,9 @@ const wolfEvents: GameEvent[] = [
         revocable: false,
         style: 'danger',
         deathChance: {
-          probability: 0.06,
+          probability: 0.026,
           cause: 'Killed by a moose during a pack hunt',
-          statModifiers: [{ stat: StatId.HEA, factor: -0.0005 }],
+          statModifiers: [{ stat: StatId.HEA, factor: -0.0001 }],
         },
       },
       {
@@ -1549,9 +1597,13 @@ const wolfEvents: GameEvent[] = [
     conditions: [
       { type: 'species', speciesIds: ['gray-wolf'] },
       { type: 'has_flag', flag: 'pups-dependent' },
+      // While the pups are still in the den, and only a weakened mother is
+      // challenged for them: takeovers are rare, and most litters never face one
+      { type: 'season', seasons: ['spring'] },
+      { type: 'stat_below', stat: StatId.HEA, threshold: 50 },
     ],
-    weight: 4,
-    cooldown: 12,
+    weight: 2,
+    cooldown: 104,
     tags: ['social', 'confrontation'],
     footnote: 'Infanticide by rival wolves has been documented in wild populations. When pack leadership changes, the new dominant pair may kill the previous alpha\'s offspring, a behavior shared with many social mammals including lions and langur monkeys.',
   },
@@ -1633,7 +1685,7 @@ const wolfEvents: GameEvent[] = [
         revocable: false,
         style: 'danger',
         deathChance: {
-          probability: 0.06,
+          probability: 0.053,
           cause: 'Struck by a vehicle while crossing a highway',
           statModifiers: [{ stat: StatId.WIS, factor: -0.0004 }],
         },

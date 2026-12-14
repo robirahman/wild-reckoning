@@ -30,17 +30,24 @@ export const GRAY_WOLF_CONFIG: SpeciesConfig = {
   },
 
   weight: {
-    starvationDeath: 30,
+    // Northern Minnesota adults: males ~80 lb, females ~66 lb. A wolf starves
+    // at roughly 55% of that; the record wild wolves are just over 100 lb.
+    starvationDeath: 36,
+    starvationFraction: 0.55,
     starvationDebuff: 50,
-    vulnerabilityThreshold: 60,
+    vulnerabilityThreshold: 55,
     minFloor: 20,
     debuffMaxPenalty: 15,
-    maximumBiologicalWeight: 175,
+    maximumBiologicalWeight: 95,
+    healthyAdult: { male: 80, female: 66 },
+    adultAgeMonths: 24,
   },
 
   age: {
-    oldAgeOnsetMonths: 72,
-    oldAgeBaseChance: 0.025,
+    // Wild wolves rarely pass 10 and almost never 13-14. Per-week chance:
+    // ~10%/yr at 8, ~35%/yr at 11, ~65%/yr at 13.
+    oldAgeOnsetMonths: 96,
+    oldAgeBaseChance: 0.002,
     oldAgeEscalation: 1.6,
     maxOldAgeChance: 0.95,
   },
@@ -50,12 +57,14 @@ export const GRAY_WOLF_CONFIG: SpeciesConfig = {
   // Busy and quiet months: breeding in late winter, pups at the den in spring
   activityByMonth: { February: 'busy', April: 'busy', May: 'busy', June: 'busy' },
 
+  // Added to every deadly choice's chance. Small, so each choice's own odds
+  // decide the risk; the floor lets cautious choices carry a fraction of a percent.
   predationVulnerability: {
-    injuryProbIncrease: 0.04,
-    parasiteProbIncrease: 0.02,
+    injuryProbIncrease: 0.015,
+    parasiteProbIncrease: 0.01,
     underweightFactor: 0.003,
-    underweightThreshold: 60,
-    deathChanceMin: 0.01,
+    underweightThreshold: 55,
+    deathChanceMin: 0.002,
     deathChanceMax: 0.60,
   },
 
@@ -77,19 +86,23 @@ export const GRAY_WOLF_CONFIG: SpeciesConfig = {
     heaPenalty: -8,
   },
 
+  // Kills (events) are most of a wolf's food; this is what the rest of the
+  // week adds or costs. Tuned so adults hold 70-80 lb through the year.
   seasonalWeight: {
-    spring: 0.8,     // Good gain, prey abundant after winter die-off
-    summer: 0.4,     // Moderate gain, pup rearing demands energy
-    autumn: 0.6,     // Good gain, prey fattened for winter
-    winter: -0.8,    // Loss, prey scarce and difficult to catch
+    spring: -1.4,    // Easiest: winter-weakened deer and newborn fawns
+    summer: -1.9,    // Pup rearing: hunting for the whole pack
+    autumn: -1.3,    // Prey fattened for winter
+    winter: -2.8,    // Cold and deep snow, though deer yards help
     foragingBonus: 0.4,  // +0.4 to +2.0 based on hunting setting
   },
 
   agePhases: [
     { id: 'pup', label: 'Pup', minAge: 0, maxAge: 12 },
-    { id: 'yearling', label: 'Yearling', minAge: 12, maxAge: 24, statModifiers: [{ stat: StatId.ADV, amount: 8 }, { stat: StatId.WIS, amount: -5 }] },
-    { id: 'prime', label: 'Prime Adult', minAge: 24, maxAge: 72 },
-    { id: 'elder', label: 'Elder', minAge: 72, statModifiers: [{ stat: StatId.HEA, amount: -10 }, { stat: StatId.WIS, amount: 10 }] },
+    // Yearlings are inexperienced and often travel alone, blundering into danger
+    // more often than adults: their mortality runs ~25-35%/yr
+    { id: 'yearling', label: 'Yearling', minAge: 12, maxAge: 24, statModifiers: [{ stat: StatId.ADV, amount: 40 }, { stat: StatId.WIS, amount: -5 }, { stat: StatId.HEA, amount: -8 }] },
+    { id: 'prime', label: 'Prime Adult', minAge: 24, maxAge: 96 },
+    { id: 'elder', label: 'Elder', minAge: 96, statModifiers: [{ stat: StatId.HEA, amount: -10 }, { stat: StatId.WIS, amount: 10 }] },
   ],
 
   reproduction: {
@@ -98,13 +111,18 @@ export const GRAY_WOLF_CONFIG: SpeciesConfig = {
     matingOnsetAge: 24,
     matingSeasons: ['winter'],
     matingSeasonResetMonth: 'January',
+    // Most litters come from the mating encounter (wolf-mating-encounter), which a
+    // female who submitted to the breeding female misses; this is a small extra chance
+    autoMatingProbability: 0.012,
     maleCompetition: {
       enabled: true,
-      baseWinProb: 0.50,
+      // Winning the alpha contest makes a male a breeder: about two adult males
+      // in five breed in a given year, as in packs with one breeding pair each
+      baseWinProb: 0.29,
       maxWinProb: 0.75,
       minWinProb: 0.10,
       heaFactor: 0.003,
-      weightReferencePoint: 85,
+      weightReferencePoint: 80,
       weightFactor: 0.001,
       lowStressThreshold: 30,
       lowStressFactor: 0.002,
@@ -133,7 +151,12 @@ export const GRAY_WOLF_CONFIG: SpeciesConfig = {
     offspringLabelTriple: 'a litter of pups',
     dependenceTurns: 24,
     maturationTurns: 48,
-    offspringBaseSurvival: 0.992,
+    // About half of pups live to their first winter's end (northern Minnesota,
+    // 50-70% in good years): ~80% through the den and rendezvous months
+    // (distemper, parvovirus, starvation), ~70% of those through the winter.
+    // The mother's Wisdom adds ~0.007 a week after weaning (most are in the 80s-90s).
+    dependentSurvival: 0.996,
+    offspringBaseSurvival: 0.99,
     offspringSurvivalWinterPenalty: 0.010,
     offspringSurvivalSummerBonus: 0.004,
     offspringSurvivalYoungPenalty: 0.006,
