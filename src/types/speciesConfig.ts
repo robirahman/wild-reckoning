@@ -60,6 +60,26 @@ export interface IteroparousReproConfig {
   offspringLabelTriple: string;
   dependenceTurns: number;
   maturationTurns: number;
+  /**
+   * Per-turn survival of young still with their mother (starvation, exposure,
+   * predation), before the young-age penalty. When unset, dependent young
+   * only die with their mother or by infanticide.
+   */
+  dependentSurvival?: number;
+  /**
+   * The same for a father's young, which also face losses a mother's own
+   * young only meet through her events: her death, infanticide. Defaults to
+   * dependentSurvival.
+   */
+  siredDependentSurvival?: number;
+  /**
+   * Turns after giving birth before a female can breed again, for species
+   * that must rebuild their reserves first (sea turtles nest every two to four
+   * years). The 'reproductive-rest' flag marks the wait.
+   */
+  restTurnsAfterBirth?: number;
+  /** What the mother sees at birth, when 'small, wet and weak, close against you' doesn't fit (eggs left in the sand) */
+  birthNarrative?: string;
   offspringBaseSurvival: number;
   offspringSurvivalWinterPenalty: number;
   offspringSurvivalSummerBonus: number;
@@ -68,6 +88,8 @@ export interface IteroparousReproConfig {
   offspringSurvivalMin: number;
   offspringSurvivalMax: number;
   offspringDeathCauses: string[];
+  /** Causes for young that die while still with their mother; defaults to offspringDeathCauses */
+  dependentDeathCauses?: string[];
   pregnantFlag: GameFlag;
   dependentFlag: GameFlag;
   independenceFlag: GameFlag;
@@ -86,6 +108,12 @@ export interface SemelparousReproConfig {
   spawningGroundsFlag: GameFlag;
   spawningCompleteFlag: GameFlag;
   maleCompetition: MaleCompetitionConfig;
+  /**
+   * Turns an animal lives on after spawning before its body gives out: a
+   * female octopus guards her eggs for weeks. Unset, it dies on the turn it
+   * spawns, as a spent salmon does within days.
+   */
+  postSpawnTurns?: { male: number; female: number };
 }
 
 export type ReproductionConfig = IteroparousReproConfig | SemelparousReproConfig;
@@ -155,6 +183,10 @@ export interface SpeciesConfig {
 
   weight: {
     starvationDeath: number;
+    /** Starvation threshold as a fraction of the healthy weight for the
+     *  animal's sex and age (see healthyReferenceWeight). The higher of this and
+     *  starvationDeath applies, so a big buck can't starve down to a fawn's weight. */
+    starvationFraction?: number;
     starvationDebuff: number;
     vulnerabilityThreshold: number;
     minFloor: number;
@@ -239,6 +271,12 @@ export interface SpeciesConfig {
 
   /** Time unit per turn. 'week' = 4 turns/month (default). 'month' = 1 turn/month. */
   turnUnit?: 'week' | 'month' | 'day';
+
+  /** Months when more, or less, happens in this animal's life than usual
+   *  (a rut, a migration, a denning winter). Busy months draw 3–4 events a
+   *  turn and lean toward two choices; quiet months draw 2–3 with one choice.
+   *  Unlisted months are normal (2–4). See engine/EventBudget.ts. */
+  activityByMonth?: Partial<Record<Month, 'quiet' | 'busy'>>;
 
   /** Per-turn passive HEA recovery (0–5). Represents natural healing capacity.
    *  Long-lived species need this to counteract cumulative event-based HEA drain.

@@ -1,5 +1,6 @@
+import type { EmotionalTone } from '../../narrative/types';
 import type { SimulationContext, SimulationChoice } from '../types';
-import type { StatEffect, EventCategory } from '../../../types/events';
+import type { StatEffect, EventCategory, Consequence } from '../../../types/events';
 import type { NarrativeEntity } from '../../narrative/types';
 import { StatId } from '../../../types/stats';
 import { resolveExposure } from '../../interactions/exposure';
@@ -26,12 +27,12 @@ export interface PressureConfig {
   resolve: (ctx: SimulationContext) => {
     narrative: string;
     statEffects: StatEffect[];
-    consequences: any[];
+    consequences: Consequence[];
     entity?: NarrativeEntity;
     actionDetail: string;
     clinicalDetail: string;
     intensity: 'low' | 'medium' | 'high' | 'extreme';
-    emotionalTone: string;
+    emotionalTone: EmotionalTone;
   };
 
   /** Build player choices */
@@ -49,6 +50,27 @@ function getDigestion(animal: { bodyState?: { capabilities: Record<string, numbe
 }
 
 // ── Configs ──
+
+/**
+ * Starvation pressure recurs turn after turn while the animal is thin, so
+ * each body condition has several wordings of the same facts, picked with
+ * the turn's rng.
+ */
+const STARVATION_NARRATIVES = {
+  /** Body condition 1: muscle wasting */
+  wasting: [
+    'The muscles along your spine are wasted, skin loose over bone. Your haunches are hollow. Each step costs more than the last. The hunger is constant, a clench in your gut that never stops.',
+    'Your spine stands up under your skin, the muscle along it gone. Your haunches have sunk in. Every step costs more than the one before. The hunger never lets go of your gut.',
+    'Skin hangs loose over bone at your back and hips. The meat of your haunches has wasted away. Walking takes more each time. Your gut clenches on nothing, and keeps clenching.',
+    'Bone shows under loose skin along your back. Your haunches are hollow. Each step is harder than the last. The hunger is a clench in your gut that does not stop.',
+  ],
+  /** Body condition 2: ribs showing, better forage beyond the trees */
+  thin: [
+    'Your ribs show through the thinning coat. A tremor has settled into your legs. The understory browse is picked over, barely worth chewing. Beyond the tree line, you smell richer forage on the wind.',
+    'Your ribs press out against a thinning coat. Your legs shake when you stand still. Everything low enough to reach here has been stripped. From beyond the tree line, the wind carries the smell of better browse.',
+    'A tremor in your legs that will not settle. Ribs under a thin coat. The browse here is picked over, hardly worth the chewing. Out past the trees, the air smells green and rich.',
+  ],
+};
 
 export const STARVATION_PRESSURE_CONFIG: PressureConfig = {
   id: 'sim-starvation-pressure',
@@ -82,12 +104,7 @@ export const STARVATION_PRESSURE_CONFIG: PressureConfig = {
     const physio = ctx.animal.physiologyState!;
     const bcs = physio.bodyConditionScore;
 
-    let narrative: string;
-    if (bcs <= 1) {
-      narrative = 'The muscles along your spine are wasted, skin loose over bone. Your haunches are hollow. Each step costs more than the last. The hunger is constant, a clench in your gut that never stops.';
-    } else {
-      narrative = 'Your ribs show through the thinning coat. A tremor has settled into your legs. The understory browse is picked over, barely worth chewing. Beyond the tree line, you smell richer forage on the wind.';
-    }
+    const narrative = ctx.rng.pick(bcs <= 1 ? STARVATION_NARRATIVES.wasting : STARVATION_NARRATIVES.thin);
 
     return {
       narrative,
@@ -122,12 +139,12 @@ export const STARVATION_PRESSURE_CONFIG: PressureConfig = {
             humanProximity: terrain === 'plain' ? 0.04 : 0,
           });
 
-          const consequences: any[] = [];
+          const consequences: Consequence[] = [];
           if (forage.caloriesGained !== 0) {
             consequences.push({ type: 'add_calories' as const, amount: forage.caloriesGained, source: 'desperate-foraging' });
           }
           if (forage.detectedByPredator) {
-            consequences.push({ type: 'set_flag' as const, flag: 'predator-alerted' as any });
+            consequences.push({ type: 'set_flag' as const, flag: 'predator-alerted' as const });
           }
 
           return {
@@ -703,7 +720,7 @@ export const RUT_COMBAT_CONFIG: PressureConfig = {
                 { stat: StatId.HOM, amount: 6, duration: 2, label: '+HOM' },
               ],
               consequences: [
-                { type: 'set_flag', flag: 'rut-challenge-won' as any },
+                { type: 'set_flag', flag: 'rut-challenge-won' as const },
                 ...(fight.caloriesCost > 0 ? [{ type: 'add_calories' as const, amount: -fight.caloriesCost, source: 'rut combat' }] : []),
                 ...(fight.deathCause ? [{ type: 'death' as const, cause: fight.deathCause }] : []),
               ],

@@ -48,7 +48,7 @@ function buildHarmEvent(template: HarmTemplate, ctx: SimulationContext): HarmEve
 export function createEnvironmentalTrigger(config: EnvironmentalHazardConfig): SimulationTrigger {
   return {
     id: config.id,
-    category: config.category as any,
+    category: config.category,
     tags: config.tags,
     calibrationCauseId: config.calibrationCauseId,
 
@@ -157,7 +157,7 @@ export function createEnvironmentalTrigger(config: EnvironmentalHazardConfig): S
         consequences,
         narrativeText: narr.text,
         narrativeContext: buildNarrativeContext({
-          eventCategory: config.category as any,
+          eventCategory: config.category,
           eventType: config.id.replace('sim-', ''),
           entities,
           actions: [action(
@@ -166,7 +166,7 @@ export function createEnvironmentalTrigger(config: EnvironmentalHazardConfig): S
             narr.intensity as 'low' | 'medium' | 'high' | 'extreme',
           )],
           environment: env,
-          emotionalTone: narr.emotionalTone as any,
+          emotionalTone: narr.emotionalTone,
           sourceHarmEvents: harmEvents.length > 0 ? harmEvents : undefined,
         }),
       };

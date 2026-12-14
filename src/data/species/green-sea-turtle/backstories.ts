@@ -16,7 +16,7 @@ export const GREEN_SEA_TURTLE_BACKSTORIES: Backstory[] = [
     type: 'rescued-from-net',
     label: 'Rescued from Net',
     description:
-      'Six months ago, you became entangled in a ghost net, a discarded fishing net drifting through open water. The monofilament cut into your left front flipper and wrapped around your neck, slowly tightening as you struggled. A marine rescue team found you floating at the surface, too exhausted to dive. They cut you free, treated your wounds, and released you with a notch in your shell for identification. The scars on your flipper are still visible, and the memory of being unable to move haunts your dives.',
+      'A drifting tangle of net caught you once. Its thin lines cut into your left front flipper and tightened around your neck the harder you fought, until you hung at the surface, too spent to dive. Hands cut you loose and kept you out of the sea a long time, then let you go with a notch cut into the edge of your shell. The scars on your flipper still show, and you flinch from anything that drifts like line.',
     monthsSinceEvent: 6,
     statAdjustments: [
       { stat: 'TRA', amount: 10 },
@@ -28,7 +28,7 @@ export const GREEN_SEA_TURTLE_BACKSTORIES: Backstory[] = [
     type: 'satellite-tracked',
     label: 'Satellite Tracked',
     description:
-      'Marine biologists captured you on a nesting beach and fitted a satellite transmitter to your carapace. You are twenty-five years old and have been tracked for three nesting seasons. The device is a minor annoyance, a hard lump on your shell that slightly increases drag when you swim, but you have learned to compensate. The researchers have mapped your migration routes, your feeding grounds, and your fidelity to this particular stretch of coastline. You are, without knowing it, one of the most studied turtles in the Caribbean.',
+      'Hands hauled you out of the water once and fixed something hard to your shell. It is still there, a lump that catches the water and drags when you swim, and you have learned to swim around it. Since then, slow quiet boats have come close more than once, and gone away again.',
     monthsSinceEvent: 0,
     statAdjustments: [
       { stat: 'WIS', amount: 8 },

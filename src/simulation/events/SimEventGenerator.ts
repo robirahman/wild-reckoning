@@ -6,6 +6,7 @@ import { renderAnimalPerspective, toDebriefingEntry } from '../narrative/rendere
 import { detectSituations } from './situations/detector';
 import type { Situation, InteractionTemplate, MatchResult } from './situations/types';
 import { matchTemplates } from './situations/matcher';
+import { noveltyFactor } from '../../engine/EventBudget';
 
 // ── Template Registry (generative event system) ──
 
@@ -146,7 +147,8 @@ export function generateSimulationEvents(ctx: SimulationContext): ResolvedEvent[
   for (const match of templateMatches) {
     const bMult = behaviorMultiplierForTags(match.template.tags, ctx);
     const sMult = stateMultiplierForTags(match.template.tags, ctx);
-    weights.push(Math.max(0, match.weight * bMult * sMult));
+    const novelty = noveltyFactor({ id: `sim-${match.template.id}`, category: match.template.category }, ctx.recentEvents);
+    weights.push(Math.max(0, match.weight * bMult * sMult * novelty));
   }
 
   const results: ResolvedEvent[] = [];
@@ -234,8 +236,11 @@ function convertTemplateToResolvedEvent(
   ];
 
   // Convert SimulationChoices to EventChoices
+  // What the animal eats: named by the outcome itself, or by a choice that feeds it
+  let foodSource = outcome.foodSource;
   const eventChoices: EventChoice[] = choices.map((choice) => {
     const modifiedOutcome = choice.modifyOutcome({ ...outcome }, ctx);
+    foodSource ??= modifiedOutcome.foodSource;
     const choiceConsequences = [
       ...modifiedOutcome.consequences,
       ...modifiedOutcome.harmEvents.map((harm) => ({ type: 'apply_harm' as const, harm })),
@@ -258,6 +263,7 @@ function convertTemplateToResolvedEvent(
     type: 'active',
     category: template.category,
     narrativeText,
+    foodSource,
     image: outcome.image,
     statEffects: eventChoices.length > 0 ? [] : outcome.statEffects,
     consequences: eventChoices.length > 0 ? [] : consequences,

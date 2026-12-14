@@ -47,7 +47,7 @@ export function createPressureTrigger(config: PressureConfig): SimulationTrigger
             result.intensity,
           )],
           environment: env,
-          emotionalTone: result.emotionalTone as any,
+          emotionalTone: result.emotionalTone,
         }),
       };
     },

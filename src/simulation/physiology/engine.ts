@@ -6,6 +6,7 @@ import {
   getAmbientTemperature,
   computeAverageSkinDamage,
   computeBodyCondition,
+  starvationThreshold,
 } from './helpers';
 
 /**
@@ -32,7 +33,9 @@ export function tickPhysiologyEngine(input: PhysiologyTickInput): PhysiologyTick
   // ═══════════════════════════════════════════
 
   // Base forage quality from region flora + season + node
-  const forageQuality = computeForageQuality(regionDef, time, currentNodeType, currentNodeResources);
+  // A winter yard's browse is stripped by many mouths as the winter goes on
+  const yardDepletion = time.season === 'winter' && animal.flags.has('wintering-in-yard') ? 0.8 : 1;
+  const forageQuality = computeForageQuality(regionDef, time, currentNodeType, currentNodeResources) * yardDepletion;
 
   // Digestive capability from anatomy (0-100). Gut injury → less caloric extraction.
   const digestiveCapability = animal.bodyState?.capabilities['digestion'] ?? 100;
@@ -314,7 +317,7 @@ export function tickPhysiologyEngine(input: PhysiologyTickInput): PhysiologyTick
 
   // Near-starvation sensory warnings (before death threshold)
   const projWeight = animal.weight + weightChange;
-  const starvThresh = config.weight.starvationDeath;
+  const starvThresh = starvationThreshold(config, animal.sex, animal.age);
   const warnThresh = starvThresh * 1.3; // ~45 lbs for deer (starvationDeath=35)
   if (projWeight <= warnThresh && projWeight > starvThresh && !deathCause) {
     narratives.push('Your legs tremble when you stand. The ground tilts. You lower your head to browse but your jaw moves slowly, as if the muscles have forgotten their work.');
@@ -333,7 +336,7 @@ export function tickPhysiologyEngine(input: PhysiologyTickInput): PhysiologyTick
   // ═══════════════════════════════════════════
 
   const projectedWeight = animal.weight + weightChange;
-  if (projectedWeight <= config.weight.starvationDeath) {
+  if (projectedWeight <= starvThresh) {
     deathCause = 'Starvation';
     narratives.push('You fold your legs under you. The ground is cold. Your breathing slows. The hunger is gone now, replaced by a stillness that spreads from your core outward.');
   }

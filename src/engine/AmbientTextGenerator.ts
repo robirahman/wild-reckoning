@@ -3,7 +3,6 @@ import type { Season } from '../types/world';
 import type { Setting } from '../types/speciesConfig';
 import { AMBIENT_TEXTS, type AmbientTextEntry } from '../data/ambientText';
 import type { TurnResult } from '../types/turnResult';
-import { pronounsFor } from '../utils/pronouns';
 
 interface AmbientTextContext {
   season: Season;
@@ -25,6 +24,7 @@ export function generateAmbientText(ctx: AmbientTextContext): string | null {
     if (entry.speciesIds && !entry.speciesIds.includes(ctx.speciesId)) continue;
     if (entry.regionIds && !entry.regionIds.includes(ctx.regionId)) continue;
     if (entry.weatherTypes && (!ctx.weatherType || !entry.weatherTypes.includes(ctx.weatherType))) continue;
+    if (entry.sexes && (!ctx.animalSex || !entry.sexes.includes(ctx.animalSex))) continue;
 
     // Species/region/weather-specific entries get a bonus weight for relevance
     let w = entry.weight ?? 1;
@@ -49,24 +49,36 @@ export function generateAmbientText(ctx: AmbientTextContext): string | null {
 }
 
 /**
+ * Lines the journal adds after the turn's ambient line. Like every in-play
+ * line they speak to the animal as "you", in the present, from inside its
+ * body, and fit every species. Injury names are left out: many ("Gunshot
+ * Wound", "Boat Strike") are human words the animal doesn't have.
+ */
+export const JOURNAL_LINES = {
+  /** When no ambient line fits the turn */
+  quiet: 'Feed, rest, move on. Nothing new.',
+  injured: 'A new wound. It pulls every time you move.',
+  thinner: 'You are thinner than you were. The hunger does not stop.',
+  heavier: 'Food has been easy. Your body is heavier, fuller.',
+  parasite: 'Something is feeding on you. You feel it, and it does not stop.',
+} as const;
+
+/**
  * Synthesizes a cohesive journal entry from turn results and ambient context.
  */
 export function synthesizeJournalEntry(result: TurnResult, ctx: AmbientTextContext): string {
-  const ambient = generateAmbientText(ctx) ?? "The days passed in a blur of survival.";
-  const { subject, object } = pronounsFor(ctx.animalSex ?? 'female');
-
-  let journal = ambient;
+  let journal = generateAmbientText(ctx) ?? JOURNAL_LINES.quiet;
 
   if (result.newInjuries.length > 0) {
-    journal += ` It was a harsh stretch, leaving ${object} with a ${result.newInjuries[0].toLowerCase()}.`;
+    journal += ` ${JOURNAL_LINES.injured}`;
   } else if (result.weightChange < -0.5) {
-    journal += ` Hunger is a constant companion; ${subject} grew noticeably thinner.`;
+    journal += ` ${JOURNAL_LINES.thinner}`;
   } else if (result.weightChange > 0.5) {
-    journal += ` A rare spell of plenty allowed ${object} to put on some much-needed weight.`;
+    journal += ` ${JOURNAL_LINES.heavier}`;
   }
 
   if (result.newParasites.length > 0) {
-    journal += ` Something is wrong within — a sickness takes root.`;
+    journal += ` ${JOURNAL_LINES.parasite}`;
   }
 
   return journal;

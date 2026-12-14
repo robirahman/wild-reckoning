@@ -4,7 +4,7 @@ export const WHITE_TAILED_DEER_BACKSTORIES: Backstory[] = [
   {
     type: 'rehabilitation',
     label: 'Rehabilitated & Released',
-    description: 'You were found injured as a fawn and spent eleven months recovering at a wildlife rehabilitation center. Today you are released back into the wild.',
+    description: 'You were hurt as a fawn. Humans took you, and for a long time you lived in a pen, fed from their hands and smelling of them. Today the gate is open and the forest is in front of you.',
     // The release happens on the first turn, so the count starts at zero
     monthsSinceEvent: 0,
     statAdjustments: [

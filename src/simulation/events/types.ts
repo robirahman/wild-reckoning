@@ -40,6 +40,8 @@ export interface SimulationContext {
   worldMemory?: WorldMemory;
   /** NPC behavior states (for checking predator intent, etc.) */
   npcBehaviorStates?: Record<string, NPCBehaviorState>;
+  /** How often each event fired recently, keyed by base id (sim templates as sim-<template id>). */
+  recentEvents?: Record<string, number>;
 }
 
 // ── Simulation Choices ──
@@ -80,6 +82,11 @@ export interface SimulationOutcome {
   narrativeContext?: NarrativeContext;
   /** Additional tags to merge with the template's base tags */
   extraTags?: string[];
+  /**
+   * What the animal eats in this outcome, in its own terms ("Acorns"). Copied
+   * to the GameEvent's foodSource so it counts toward the top food source.
+   */
+  foodSource?: string;
 }
 
 // ── Simulation Trigger ──

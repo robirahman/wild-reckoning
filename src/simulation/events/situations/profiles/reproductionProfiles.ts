@@ -1,3 +1,4 @@
+import type { EmotionalTone } from '../../../narrative/types';
 import type { SimulationContext, SimulationChoice, SimulationOutcome } from '../../types';
 import type { Situation } from '../types';
 import { StatId } from '../../../../types/stats';
@@ -45,7 +46,7 @@ export interface ReproductionProfile {
   /** Narratives pool */
   narratives: ContextualFragment[];
   clinicalDetail: string;
-  emotionalTone: string;
+  emotionalTone: EmotionalTone;
 
   /** Resolve the event */
   resolve: (ctx: SimulationContext, situations: Situation[]) => SimulationOutcome;
@@ -102,9 +103,9 @@ export const FAWN_BIRTH_PROFILE: ReproductionProfile = {
         { stat: StatId.WIS, amount: 5, label: '+WIS' },
       ],
       consequences: [
-        { type: 'set_flag', flag: 'has-fawns' as any },
+        { type: 'set_flag', flag: 'has-fawns' as const },
         { type: 'modify_weight', amount: -4 },
-        ...(bcs <= 1 ? [{ type: 'set_flag' as any, flag: 'fawn-fragile' as any }] : []),
+        ...(bcs <= 1 ? [{ type: 'set_flag' as const, flag: 'fawn-fragile' as const }] : []),
       ],
       narrativeText: `The contractions begin at dawn, deep and rhythmic, pulling you into a crouch in the densest cover you can find. ${viableNarrative} ${coverNarrative} You eat the placenta — every calorie matters now, and the scent would draw predators. Then you move away from the birth site, putting distance between yourself and the hidden fawn. You will return to nurse, but for now, absence is the fawn's best defense.`,
       narrativeContext: buildNarrativeContext({
@@ -112,7 +113,8 @@ export const FAWN_BIRTH_PROFILE: ReproductionProfile = {
         eventType: 'fawn-birth',
         entities: [conspecificEntity(
           bcs >= 3 ? 'two damp, trembling fawns with spotted coats' : 'a single small fawn struggling to stand',
-          bcs >= 3 ? 'viable twin fawns' : bcs >= 2 ? 'single viable fawn' : 'single fragile fawn (low viability)',
+          bcs >= 3 ? 'twin fawns, both viable' : bcs >= 2 ? 'a single viable fawn' : 'a single fragile fawn, poor viability',
+          'touch',
         )],
         actions: [action(
           `${viableNarrative} ${coverNarrative}`,
@@ -239,7 +241,7 @@ export const FAWN_DEFENSE_PROFILE: ReproductionProfile = {
               ],
               consequences: [
                 ...(fight.caloriesCost > 0 ? [{ type: 'add_calories' as const, amount: -fight.caloriesCost, source: 'fawn defense' }] : []),
-                ...(fawnLost ? [{ type: 'remove_flag' as const, flag: 'has-fawns' as any }] : []),
+                ...(fawnLost ? [{ type: 'remove_flag' as const, flag: 'has-fawns' as const }] : []),
               ],
               footnote: fawnLost ? '(Fawn lost to predator)' : '(Predator retreated, fawn survives)',
             };
@@ -300,7 +302,7 @@ export const FAWN_DEFENSE_PROFILE: ReproductionProfile = {
                   { stat: StatId.HOM, amount: 10, duration: 4, label: '+HOM' },
                 ],
                 consequences: [
-                  ...(fawnLost ? [{ type: 'remove_flag' as const, flag: 'has-fawns' as any }] : []),
+                  ...(fawnLost ? [{ type: 'remove_flag' as const, flag: 'has-fawns' as const }] : []),
                 ],
                 footnote: fawnLost ? '(Fawn lost to predator)' : '(Fawn stayed hidden)',
               };
@@ -323,7 +325,8 @@ export const RUT_DISPLAY_PROFILE: ReproductionProfile = {
   requiredFlags: ['rut-active'],
   minAge: 18,
 
-  baseWeight: 0.06,
+  // Bucks spend the rut searching for does; most rut weeks bring one
+  baseWeight: 1.0,
   clinicalDetail: 'Rut courtship display',
   emotionalTone: 'tension',
 
@@ -360,7 +363,7 @@ export const RUT_DISPLAY_PROFILE: ReproductionProfile = {
         entities: [conspecificEntity('doe', 'adult female deer')],
         actions: [action(
           displayQuality === 'impressive'
-            ? 'Your scent reaches her. You approach with the courtship gait, neck swollen, antlers catching the light. She watches, motionless, assessing.'
+            ? 'A doe at the far edge of the meadow, head raised, testing the wind. Your scent reaches her. You approach with the courtship gait, neck swollen, antlers catching the light. She watches, motionless.'
             : 'You catch the scent of a doe. The display must be convincing despite your condition. She watches, then turns away. You follow, persistent.',
           `Rut courtship display. Display quality: ${displayQuality}. Weight: ${weight}kg, BCS: ${bcs}/5. ${displayQuality === 'impressive' ? 'Strong physical condition supporting courtship signals.' : 'Suboptimal condition may reduce mating success.'}`,
           'medium',
@@ -383,7 +386,13 @@ export const RUT_DISPLAY_PROFILE: ReproductionProfile = {
         narrativeResult: 'You follow her for hours through the forest, matching her pace, never pressing too close. The courtship chase is a test of endurance as much as fitness — she is measuring your stamina, your persistence, your ability to keep up without flagging. When she finally stops and allows you to approach, the relief is as physical as the triumph.',
         modifyOutcome(base: SimulationOutcome, innerCtx: SimulationContext) {
           const caloriesCost = 300 + (bcs < 3 ? 100 : 0);
-          const mated = innerCtx.rng.chance(bcs >= 3 ? 0.6 : 0.3);
+          // Prime, heavy bucks do most of the breeding; yearlings and thin
+          // bucks are usually displaced by bigger rivals before the doe settles
+          const age = innerCtx.animal.age;
+          let chance = age >= 30 && age <= 78 ? 0.9 : age < 30 ? 0.45 : 0.7;
+          if (bcs < 3) chance *= 0.5;
+          if (bcs >= 4) chance *= 1.15;
+          const mated = innerCtx.rng.chance(chance);
 
           return {
             ...base,
@@ -399,8 +408,8 @@ export const RUT_DISPLAY_PROFILE: ReproductionProfile = {
             consequences: [
               { type: 'add_calories' as const, amount: -caloriesCost, source: 'mating chase' },
               ...(mated ? [
-                { type: 'set_flag' as any, flag: 'mated-this-season' as any },
-                { type: 'sire_offspring' as any, offspringCount: 0 },
+                { type: 'set_flag' as const, flag: 'mated-this-season' as const },
+                { type: 'sire_offspring' as const, offspringCount: 0 },
               ] : []),
             ],
             footnote: mated ? '(Mating successful)' : '(Doe rejected pursuit)',
@@ -527,7 +536,7 @@ export const RUT_COMBAT_PROFILE: ReproductionProfile = {
                 { stat: StatId.HOM, amount: 6, duration: 2, label: '+HOM' },
               ],
               consequences: [
-                { type: 'set_flag', flag: 'attempted-buck-challenge' as any },
+                { type: 'set_flag', flag: 'attempted-buck-challenge' as const },
                 ...(fight.caloriesCost > 0 ? [{ type: 'add_calories' as const, amount: -fight.caloriesCost, source: 'rut combat' }] : []),
                 ...(fight.deathCause ? [{ type: 'death' as const, cause: fight.deathCause }] : []),
               ],

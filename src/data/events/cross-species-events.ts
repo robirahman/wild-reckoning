@@ -124,7 +124,7 @@ export const CROSS_SPECIES_EVENTS: GameEvent[] = [
     id: 'cross-frog-sees-snake-eat',
     type: 'passive',
     category: 'environmental',
-    narrativeText: 'From behind a leaf, you watch a cat-eyed snake swallow a small frog, a dull-brown tree frog. The snake\'s jaws unhinge around the body and the frog disappears inch by inch. Your bright skin tingles. The snake has passed you twice already without striking.',
+    narrativeText: 'From behind a leaf, you watch a cat-eyed snake swallow a small frog, a dull-brown tree frog. The snake\'s jaws unhinge around the body and the frog disappears a little at a time. Your bright skin tingles. The snake has passed you twice already without striking.',
     statEffects: [
       { stat: StatId.TRA, amount: 5, duration: 2, label: '+TRA (predation witnessed)' },
       { stat: StatId.WIS, amount: 3, duration: 2, label: '+WIS (survival lesson)' },

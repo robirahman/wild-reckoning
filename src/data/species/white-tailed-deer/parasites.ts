@@ -73,6 +73,8 @@ const deerParasites: Record<string, ParasiteDefinition> = {
 
   'deer-tick': {
     id: 'deer-tick',
+    // Ticks wear deer down but don't kill them outright
+    deathChanceAtCritical: 0,
     name: 'Deer Tick',
     scientificName: 'Ixodes scapularis',
     description:
@@ -98,7 +100,7 @@ const deerParasites: Record<string, ParasiteDefinition> = {
         description:
           'Dozens of engorged ticks feeding simultaneously. Chronic blood loss and early signs of tick-borne illness: lethargy, joint stiffness, mild fever.',
         statEffects: [
-          { stat: StatId.HEA, amount: -6 },
+          { stat: StatId.HEA, amount: -2 },
           { stat: StatId.IMM, amount: 8 },
           { stat: StatId.HOM, amount: 6 },
           { stat: StatId.ADV, amount: 3 },
@@ -111,9 +113,9 @@ const deerParasites: Record<string, ParasiteDefinition> = {
       {
         severity: 'severe',
         description:
-          'Massive tick burden with systemic tick-borne disease. Swollen joints, persistent fever, neurological symptoms from Borrelia infection.',
+          'Massive tick burden. Hundreds feeding at once on the ears, neck and belly: steady blood loss, raw skin from scratching, no rest from the itch. (Deer feed ticks but do not get Lyme disease.)',
         statEffects: [
-          { stat: StatId.HEA, amount: -7 },
+          { stat: StatId.HEA, amount: -3 },
           { stat: StatId.IMM, amount: 16 },
           { stat: StatId.HOM, amount: 12 },
           { stat: StatId.ADV, amount: 8 },
@@ -130,6 +132,8 @@ const deerParasites: Record<string, ParasiteDefinition> = {
 
   'winter-tick': {
     id: 'winter-tick',
+    // Ticks wear deer down but don't kill them outright
+    deathChanceAtCritical: 0,
     name: 'Winter Tick',
     scientificName: 'Dermacentor albipictus',
     description:
@@ -155,7 +159,7 @@ const deerParasites: Record<string, ParasiteDefinition> = {
         description:
           'Heavy tick load causing significant blood loss and hair loss from grooming.',
         statEffects: [
-          { stat: StatId.HEA, amount: -6 },
+          { stat: StatId.HEA, amount: -4 },
           { stat: StatId.IMM, amount: 10 },
           { stat: StatId.HOM, amount: 8 },
           { stat: StatId.ADV, amount: 4 },
@@ -170,7 +174,7 @@ const deerParasites: Record<string, ParasiteDefinition> = {
         description:
           'Massive infestation, severe anemia, large patches of bare skin.',
         statEffects: [
-          { stat: StatId.HEA, amount: -7 },
+          { stat: StatId.HEA, amount: -5 },
           { stat: StatId.IMM, amount: 18 },
           { stat: StatId.HOM, amount: 15 },
           { stat: StatId.ADV, amount: 10 },

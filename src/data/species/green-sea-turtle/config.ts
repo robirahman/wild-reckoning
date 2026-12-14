@@ -48,17 +48,23 @@ export const GREEN_SEA_TURTLE_CONFIG: SpeciesConfig = {
   diseaseDeathChanceAtCritical: 0.0008, // Turtles have robust immune systems; parasites rarely lethal
 
   predationVulnerability: {
-    injuryProbIncrease: 0.02,
-    parasiteProbIncrease: 0.01,
+    // Additive to every death roll: kept small, since a turtle carries leeches
+    // and flukes for life and event odds are now literal
+    injuryProbIncrease: 0.005,
+    parasiteProbIncrease: 0,
     underweightFactor: 0.001,
     underweightThreshold: 180,
     deathChanceMin: 0.002,
-    deathChanceMax: 0.005,  // Adult turtles are heavily armored; lethal encounters rare per-month
+    // High enough that event odds apply as written (nets, propellers, sharks);
+    // under 0.05 the engine would roll every unrolled death a second time
+    deathChanceMax: 0.25,
   },
 
   turnUnit: 'month',
   naturalHealingRate: 50,  // Must outpace cumulative event HEA drain over 800+ monthly turns
   attentionBudget: 16,
+  // Busy and quiet months: the summer nesting season
+  activityByMonth: { June: 'busy', July: 'busy', August: 'busy' },
 
   // Well-fed turtles invest fat reserves into immune recovery.
   // Trades 2 lbs/month for +10 HEA when above adult weight (250 lbs).
@@ -108,11 +114,14 @@ export const GREEN_SEA_TURTLE_CONFIG: SpeciesConfig = {
     matingSeasons: ['spring', 'summer'],
     matingSeasonResetMonth: 'March',
     autoMatingProbability: 0.015,
+    // Males return to breed every year or two, more often than females, and a
+    // male that chases females through the breeding shallows mates with at
+    // least one in most seasons (turtle-male-courtship)
     maleCompetition: {
-      enabled: false,
-      baseWinProb: 0.5,
-      maxWinProb: 0.5,
-      minWinProb: 0.5,
+      enabled: true,
+      baseWinProb: 0.7,
+      maxWinProb: 0.7,
+      minWinProb: 0.7,
       heaFactor: 0,
       weightReferencePoint: 300,
       weightFactor: 0,
@@ -143,12 +152,21 @@ export const GREEN_SEA_TURTLE_CONFIG: SpeciesConfig = {
     offspringLabelTriple: 'a massive clutch of eggs',
     dependenceTurns: 0,
     maturationTurns: 240,
+    // Females need two to four years to rebuild their reserves; at Tortuguero
+    // most return after two or three (Troëng & Chaloupka 2007)
+    restTurnsAfterBirth: 24,
+    birthNarrative:
+      'You haul out above the tide line, dig a deep chamber with your hind flippers, and lay your eggs into it. You fill it in, crawl back down to the water, and swim away. You will never see the hatchlings.',
     offspringBaseSurvival: 0.996,
     offspringSurvivalWinterPenalty: 0.005,
     offspringSurvivalSummerBonus: 0.002,
-    offspringSurvivalYoungPenalty: 0.010,
-    offspringSurvivalYoungThreshold: 6,
-    offspringSurvivalMin: 0.90,
+    // Each nesting season is three hatchling records standing for its few
+    // hundred eggs. Most hatchlings die in their first year at sea, so the
+    // first-year rate carries the loss: about 40% of a record survives it,
+    // and about one in seven reaches adulthood at 20
+    offspringSurvivalYoungPenalty: 0.07,
+    offspringSurvivalYoungThreshold: 12,
+    offspringSurvivalMin: 0.85,
     offspringSurvivalMax: 0.998,
     offspringDeathCauses: [
       'Eaten by ghost crabs',

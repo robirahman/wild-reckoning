@@ -13,6 +13,8 @@ import type { NarrativeEnvironment } from '../types';
 export interface ContextualFragment {
   /** Fragment text */
   text: string;
+  /** The scenario(s) this text describes, for pools shared by several scenarios */
+  scenario?: string | string[];
 
   // ── Optional contextual filters ──
   // Omitted filters match any value.

@@ -8,9 +8,14 @@ export const CHINOOK_SALMON_EVENTS: GameEvent[] = [
 
   {
     id: 'salmon-krill-feast',
+    foodSource: 'Krill',
     type: 'active',
     category: 'foraging',
     narrativeText: "A dense swarm of krill rises from below. The water thickens with their bodies. You open your mouth and swim through, filtering thousands with each pass.",
+    narrativeVariants: [
+      'Krill rise from below in a swarm so thick the water clouds with them. You swim through it again and again, mouth open, taking them in.',
+      'The water fills with tiny bodies, rising from below, dense as silt. You open your mouth and drive through the swarm, pass after pass. They crunch faintly as you swallow.',
+    ],
     statEffects: [
       { stat: StatId.HOM, amount: -8, label: '-HOM' },
       { stat: StatId.ADV, amount: -3, label: '-ADV' },
@@ -18,7 +23,9 @@ export const CHINOOK_SALMON_EVENTS: GameEvent[] = [
     consequences: [
       { type: 'modify_weight', amount: 2 },
     ],
-    conditions: [],
+    conditions: [
+      { type: 'no_flag', flag: 'spawning-migration-begun' },
+    ],
     weight: 15,
     cooldown: 3,
     tags: ['foraging', 'food'],
@@ -26,16 +33,24 @@ export const CHINOOK_SALMON_EVENTS: GameEvent[] = [
 
   {
     id: 'salmon-baitfish-school',
+    foodSource: 'Herring',
     type: 'active',
     category: 'foraging',
     narrativeText: "Silver flashes ahead. A school of herring. You accelerate into the ball of fish, snapping at stragglers. The school reforms behind you.",
+    narrativeVariants: [
+      'Flashes of silver ahead, many, turning together. Herring. You drive into the ball of them and snap at the slow ones. Behind you the school closes up again.',
+      'The water ahead glitters and shifts: a school of small fish, packed tight. You burst into it, jaws snapping at the stragglers. The ball splits around you and forms again.',
+      'A ball of herring, flickering silver. You hit it fast. Stragglers scatter and you snap them up. The school knits itself back together behind your tail.',
+    ],
     statEffects: [
       { stat: StatId.HOM, amount: -5, label: '-HOM' },
     ],
     consequences: [
       { type: 'modify_weight', amount: 1 },
     ],
-    conditions: [],
+    conditions: [
+      { type: 'no_flag', flag: 'spawning-migration-begun' },
+    ],
     weight: 12,
     cooldown: 2,
     tags: ['foraging', 'food'],
@@ -46,11 +61,17 @@ export const CHINOOK_SALMON_EVENTS: GameEvent[] = [
     type: 'active',
     category: 'foraging',
     narrativeText: "The water grows cold and dark as you descend. Pressure builds against your body. The krill are concentrated in dense layers down here, but the cold saps your muscles.",
+    narrativeVariants: [
+      'Down, into colder, darker water. Pressure squeezes your body. The krill are packed in thick layers here, but the cold drains the strength from your muscles.',
+      'The light fades as you go deeper, and the cold climbs into your flesh. Pressure presses in on every side. Dense bands of krill hang in the dark. Your muscles slow.',
+    ],
     statEffects: [
       { stat: StatId.CLI, amount: 5, label: '+CLI' },
       { stat: StatId.HOM, amount: -3, label: '-HOM' },
     ],
-    conditions: [],
+    conditions: [
+      { type: 'no_flag', flag: 'spawning-migration-begun' },
+    ],
     weight: 10,
     cooldown: 4,
     tags: ['foraging', 'exploration'],
@@ -65,7 +86,9 @@ export const CHINOOK_SALMON_EVENTS: GameEvent[] = [
       { stat: StatId.HOM, amount: 5, label: '+HOM' },
       { stat: StatId.ADV, amount: 3, label: '+ADV' },
     ],
-    conditions: [],
+    conditions: [
+      { type: 'no_flag', flag: 'spawning-migration-begun' },
+    ],
     weight: 8,
     cooldown: 5,
     tags: ['foraging', 'environmental'],
@@ -97,9 +120,9 @@ export const CHINOOK_SALMON_EVENTS: GameEvent[] = [
         revocable: false,
         style: 'default',
         deathChance: {
-          probability: 0.03,
+          probability: 0.038,
           cause: 'Caught by a harbor seal.',
-          statModifiers: [{ stat: StatId.HEA, factor: -0.002 }],
+          statModifiers: [{ stat: StatId.HEA, factor: -0.0003 }],
         },
       },
       {
@@ -113,13 +136,15 @@ export const CHINOOK_SALMON_EVENTS: GameEvent[] = [
         revocable: false,
         style: 'danger',
         deathChance: {
-          probability: 0.03,
+          probability: 0.08,
           cause: 'The seal followed you into the darkness.',
-          statModifiers: [{ stat: StatId.HEA, factor: -0.002 }],
+          statModifiers: [{ stat: StatId.HEA, factor: -0.0003 }],
         },
       },
     ],
-    conditions: [],
+    conditions: [
+      { type: 'no_flag', flag: 'reached-spawning-grounds' },
+    ],
     weight: 8,
     cooldown: 6,
     tags: ['predator', 'danger'],
@@ -143,9 +168,9 @@ export const CHINOOK_SALMON_EVENTS: GameEvent[] = [
         revocable: false,
         style: 'default',
         deathChance: {
-          probability: 0.02,
+          probability: 0.03,
           cause: 'An orca picked you out of the scattering school.',
-          statModifiers: [{ stat: StatId.HEA, factor: -0.002 }],
+          statModifiers: [{ stat: StatId.HEA, factor: -0.0003 }],
         },
       },
       {
@@ -157,13 +182,15 @@ export const CHINOOK_SALMON_EVENTS: GameEvent[] = [
         revocable: false,
         style: 'danger',
         deathChance: {
-          probability: 0.04,
+          probability: 0.07,
           cause: 'The orca drove through the school and took you.',
-          statModifiers: [{ stat: StatId.HEA, factor: -0.003 }],
+          statModifiers: [{ stat: StatId.HEA, factor: -0.0003 }],
         },
       },
     ],
-    conditions: [],
+    conditions: [
+      { type: 'no_flag', flag: 'spawning-migration-begun' },
+    ],
     weight: 4,
     cooldown: 12,
     tags: ['predator', 'danger'],
@@ -189,9 +216,9 @@ export const CHINOOK_SALMON_EVENTS: GameEvent[] = [
         revocable: false,
         style: 'danger',
         deathChance: {
-          probability: 0.03,
+          probability: 0.10,
           cause: 'Tangled in the net. Hauled aboard.',
-          statModifiers: [{ stat: StatId.HEA, factor: -0.002 }],
+          statModifiers: [{ stat: StatId.HEA, factor: -0.0003 }],
         },
       },
       {
@@ -203,13 +230,17 @@ export const CHINOOK_SALMON_EVENTS: GameEvent[] = [
         revocable: false,
         style: 'default',
         deathChance: {
-          probability: 0.04,
+          probability: 0.05,
           cause: "Could not escape the net. Hauled aboard with the rest.",
-          statModifiers: [{ stat: StatId.HEA, factor: -0.003 }],
+          statModifiers: [{ stat: StatId.HEA, factor: -0.0003 }],
         },
       },
     ],
-    conditions: [],
+    conditions: [
+      // Fisheries keep fish of legal size, from about the third year
+      { type: 'age_range', min: 30 },
+      { type: 'no_flag', flag: 'reached-spawning-grounds' },
+    ],
     weight: 6,
     cooldown: 10,
     tags: ['predator', 'danger', 'human'],
@@ -220,6 +251,10 @@ export const CHINOOK_SALMON_EVENTS: GameEvent[] = [
     type: 'active',
     category: 'predator',
     narrativeText: "A pressure wave from above, then violent impact. A beak clamps on your tail, tearing scales loose. You wrench free and dive. The bird surfaces empty.",
+    narrativeVariants: [
+      'The water above you bursts. A beak clamps on your tail and scales tear away. You twist free and drive downward. Above, the bird comes up with nothing.',
+      'A shock through the water from above, then a hard grip on your tail. Scales rip loose. You thrash once, wrench free and dive. The bird rises empty.',
+    ],
     statEffects: [
       { stat: StatId.ADV, amount: 5, label: '+ADV' },
       { stat: StatId.TRA, amount: 5, label: '+TRA' },
@@ -227,7 +262,9 @@ export const CHINOOK_SALMON_EVENTS: GameEvent[] = [
     consequences: [
       { type: 'modify_weight', amount: -1 },
     ],
-    conditions: [],
+    conditions: [
+      { type: 'no_flag', flag: 'spawning-migration-begun' },
+    ],
     weight: 10,
     cooldown: 3,
     tags: ['predator'],
@@ -253,9 +290,9 @@ export const CHINOOK_SALMON_EVENTS: GameEvent[] = [
         revocable: false,
         style: 'danger',
         deathChance: {
-          probability: 0.02,
+          probability: 0.08,
           cause: "A paw slammed down. Over in an instant.",
-          statModifiers: [{ stat: StatId.HEA, factor: -0.002 }],
+          statModifiers: [{ stat: StatId.HEA, factor: -0.0003 }],
         },
       },
       {
@@ -267,9 +304,9 @@ export const CHINOOK_SALMON_EVENTS: GameEvent[] = [
         revocable: false,
         style: 'default',
         deathChance: {
-          probability: 0.03,
+          probability: 0.04,
           cause: 'Caught while holding in the shallows.',
-          statModifiers: [{ stat: StatId.HEA, factor: -0.002 }],
+          statModifiers: [{ stat: StatId.HEA, factor: -0.0003 }],
         },
       },
     ],
@@ -325,6 +362,7 @@ export const CHINOOK_SALMON_EVENTS: GameEvent[] = [
       { type: 'no_flag', flag: 'spawning-migration-begun' },
     ],
     weight: 30,
+    cooldown: 2,
     tags: ['migration', 'seasonal'],
   },
 
@@ -342,6 +380,7 @@ export const CHINOOK_SALMON_EVENTS: GameEvent[] = [
     ],
     conditions: [
       { type: 'has_flag', flag: 'spawning-migration-begun' },
+      { type: 'no_flag', flag: 'reached-spawning-grounds' },
     ],
     weight: 15,
     cooldown: 3,
@@ -352,7 +391,7 @@ export const CHINOOK_SALMON_EVENTS: GameEvent[] = [
     id: 'salmon-waterfall-leap',
     type: 'active',
     category: 'migration',
-    narrativeText: "A ledge of basalt. Six feet of falling water. Other salmon hurl themselves at it, most falling back. A narrow side channel trickles around the falls with barely enough water to swim in.",
+    narrativeText: "A ledge of basalt. A wall of falling water, twice your length. Other salmon hurl themselves at it, most falling back. A narrow side channel trickles around the falls with barely enough water to swim in.",
     statEffects: [],
     choices: [
       {
@@ -366,9 +405,9 @@ export const CHINOOK_SALMON_EVENTS: GameEvent[] = [
         revocable: false,
         style: 'danger',
         deathChance: {
-          probability: 0.03,
+          probability: 0.05,
           cause: 'Dashed against the rocks at the base of the falls.',
-          statModifiers: [{ stat: StatId.HEA, factor: -0.002 }],
+          statModifiers: [{ stat: StatId.HEA, factor: -0.0003 }],
         },
       },
       {
@@ -387,6 +426,7 @@ export const CHINOOK_SALMON_EVENTS: GameEvent[] = [
     ],
     conditions: [
       { type: 'has_flag', flag: 'spawning-migration-begun' },
+      { type: 'no_flag', flag: 'reached-spawning-grounds' },
     ],
     weight: 12,
     cooldown: 6,
@@ -430,6 +470,7 @@ export const CHINOOK_SALMON_EVENTS: GameEvent[] = [
     ],
     conditions: [
       { type: 'has_flag', flag: 'spawning-migration-begun' },
+      { type: 'no_flag', flag: 'reached-spawning-grounds' },
     ],
     weight: 8,
     cooldown: 12,
@@ -458,7 +499,7 @@ export const CHINOOK_SALMON_EVENTS: GameEvent[] = [
         deathChance: {
           probability: 0.02,
           cause: 'Plucked from the shallows before reaching deep water.',
-          statModifiers: [{ stat: StatId.HEA, factor: -0.002 }],
+          statModifiers: [{ stat: StatId.HEA, factor: -0.0003 }],
         },
       },
       {
@@ -473,7 +514,7 @@ export const CHINOOK_SALMON_EVENTS: GameEvent[] = [
         deathChance: {
           probability: 0.03,
           cause: 'Caught mid-leap between pools.',
-          statModifiers: [{ stat: StatId.HEA, factor: -0.002 }],
+          statModifiers: [{ stat: StatId.HEA, factor: -0.0003 }],
         },
       },
     ],
@@ -506,7 +547,7 @@ export const CHINOOK_SALMON_EVENTS: GameEvent[] = [
       { type: 'no_flag', flag: 'reached-spawning-grounds' },
       { type: 'age_range', min: 36 },
     ],
-    weight: 25,
+    weight: 18,
     tags: ['mating'],
   },
 
@@ -514,7 +555,7 @@ export const CHINOOK_SALMON_EVENTS: GameEvent[] = [
     id: 'salmon-spawning-event',
     type: 'active',
     category: 'reproduction',
-    narrativeText: "Your body is battered, skin mottled, jaw hooked. You release eggs into the redd. The water clouds with milt. You sweep gravel over them with the last of your strength.",
+    narrativeText: "Your body is battered, skin mottled and peeling. Over the gravel hollow you press flank to flank with another and shudder, and your body empties into the current. The water clouds. Loose gravel tumbles back over the hollow.",
     statEffects: [],
     consequences: [
       { type: 'spawn' },
@@ -524,7 +565,8 @@ export const CHINOOK_SALMON_EVENTS: GameEvent[] = [
       { type: 'has_flag', flag: 'reached-spawning-grounds' },
       { type: 'no_flag', flag: 'spawning-complete' },
     ],
-    weight: 30,
+    // Hens dig and males contest the redd for days before the eggs go down
+    weight: 18,
     tags: ['mating'],
   },
 
@@ -594,6 +636,7 @@ export const CHINOOK_SALMON_EVENTS: GameEvent[] = [
     ],
     conditions: [
       { type: 'season', seasons: ['spring', 'summer'] },
+      { type: 'no_flag', flag: 'spawning-migration-begun' },
     ],
     weight: 6,
     cooldown: 10,
@@ -624,6 +667,7 @@ export const CHINOOK_SALMON_EVENTS: GameEvent[] = [
 
   {
     id: 'salmon-squid-hunt',
+    foodSource: 'Squid',
     type: 'active',
     category: 'foraging',
     narrativeText: "Far below, bioluminescent flashes pulse in the dark water. Each flash is something living, something edible. The cold deepens with every body-length of descent.",
@@ -654,7 +698,9 @@ export const CHINOOK_SALMON_EVENTS: GameEvent[] = [
         style: 'default',
       },
     ],
-    conditions: [],
+    conditions: [
+      { type: 'no_flag', flag: 'spawning-migration-begun' },
+    ],
     weight: 10,
     cooldown: 4,
     tags: ['foraging', 'food'],
@@ -662,6 +708,7 @@ export const CHINOOK_SALMON_EVENTS: GameEvent[] = [
 
   {
     id: 'salmon-plankton-bloom',
+    foodSource: 'Herring and anchovies',
     type: 'passive',
     category: 'foraging',
     narrativeText: "The water is thick with plankton. Everything in the water column is feeding. Herring, anchovies, jellyfish. You eat until your body aches.",
@@ -673,6 +720,7 @@ export const CHINOOK_SALMON_EVENTS: GameEvent[] = [
     ],
     conditions: [
       { type: 'season', seasons: ['spring', 'summer'] },
+      { type: 'no_flag', flag: 'spawning-migration-begun' },
     ],
     weight: 10,
     cooldown: 5,
@@ -681,6 +729,7 @@ export const CHINOOK_SALMON_EVENTS: GameEvent[] = [
 
   {
     id: 'salmon-current-ride',
+    foodSource: 'Small drifting prey',
     type: 'passive',
     category: 'foraging',
     narrativeText: "You find the edge of an ocean current. Strong, steady, flowing the direction you need. You ease into it. Your muscles unwind. Small prey tumbles past in the flow and you snap at it without effort.",
@@ -691,7 +740,9 @@ export const CHINOOK_SALMON_EVENTS: GameEvent[] = [
     consequences: [
       { type: 'modify_weight', amount: 1 },
     ],
-    conditions: [],
+    conditions: [
+      { type: 'no_flag', flag: 'spawning-migration-begun' },
+    ],
     weight: 8,
     cooldown: 5,
     tags: ['foraging', 'environmental'],
@@ -722,9 +773,9 @@ export const CHINOOK_SALMON_EVENTS: GameEvent[] = [
         revocable: false,
         style: 'default',
         deathChance: {
-          probability: 0.02,
+          probability: 0.038,
           cause: 'Cornered in the kelp. Nowhere left to turn.',
-          statModifiers: [{ stat: StatId.HEA, factor: -0.002 }],
+          statModifiers: [{ stat: StatId.HEA, factor: -0.0003 }],
         },
       },
       {
@@ -738,13 +789,15 @@ export const CHINOOK_SALMON_EVENTS: GameEvent[] = [
         revocable: false,
         style: 'danger',
         deathChance: {
-          probability: 0.04,
+          probability: 0.08,
           cause: 'In open water, the sea lion was faster. It caught you from below.',
-          statModifiers: [{ stat: StatId.HEA, factor: -0.002 }],
+          statModifiers: [{ stat: StatId.HEA, factor: -0.0003 }],
         },
       },
     ],
-    conditions: [],
+    conditions: [
+      { type: 'no_flag', flag: 'spawning-migration-begun' },
+    ],
     weight: 7,
     cooldown: 6,
     tags: ['predator', 'danger'],
@@ -817,7 +870,9 @@ export const CHINOOK_SALMON_EVENTS: GameEvent[] = [
         style: 'default',
       },
     ],
-    conditions: [],
+    conditions: [
+      { type: 'no_flag', flag: 'spawning-migration-begun' },
+    ],
     weight: 7,
     cooldown: 8,
     tags: ['predator', 'health'],
@@ -845,9 +900,9 @@ export const CHINOOK_SALMON_EVENTS: GameEvent[] = [
         revocable: false,
         style: 'danger',
         deathChance: {
-          probability: 0.04,
+          probability: 0.06,
           cause: 'The warm water overwhelmed your body. Heart stopped.',
-          statModifiers: [{ stat: StatId.HEA, factor: -0.002 }],
+          statModifiers: [{ stat: StatId.HEA, factor: -0.0003 }],
         },
       },
       {
@@ -864,6 +919,7 @@ export const CHINOOK_SALMON_EVENTS: GameEvent[] = [
     ],
     conditions: [
       { type: 'has_flag', flag: 'spawning-migration-begun' },
+      { type: 'no_flag', flag: 'reached-spawning-grounds' },
     ],
     weight: 10,
     cooldown: 5,
@@ -890,9 +946,9 @@ export const CHINOOK_SALMON_EVENTS: GameEvent[] = [
         revocable: false,
         style: 'danger',
         deathChance: {
-          probability: 0.02,
+          probability: 0.04,
           cause: 'Could not reach deep water. Dried out on the gravel.',
-          statModifiers: [{ stat: StatId.HEA, factor: -0.002 }],
+          statModifiers: [{ stat: StatId.HEA, factor: -0.0003 }],
         },
       },
       {
@@ -907,14 +963,15 @@ export const CHINOOK_SALMON_EVENTS: GameEvent[] = [
         revocable: false,
         style: 'default',
         deathChance: {
-          probability: 0.04,
+          probability: 0.02,
           cause: 'Taken from the gravel bar by a raptor while waiting.',
-          statModifiers: [{ stat: StatId.HEA, factor: -0.002 }],
+          statModifiers: [{ stat: StatId.HEA, factor: -0.0003 }],
         },
       },
     ],
     conditions: [
       { type: 'has_flag', flag: 'spawning-migration-begun' },
+      { type: 'no_flag', flag: 'reached-spawning-grounds' },
     ],
     weight: 8,
     cooldown: 5,
@@ -957,6 +1014,7 @@ export const CHINOOK_SALMON_EVENTS: GameEvent[] = [
     ],
     conditions: [
       { type: 'has_flag', flag: 'spawning-migration-begun' },
+      { type: 'no_flag', flag: 'reached-spawning-grounds' },
     ],
     weight: 10,
     cooldown: 5,
@@ -1028,7 +1086,7 @@ export const CHINOOK_SALMON_EVENTS: GameEvent[] = [
     id: 'salmon-spawning-readiness',
     type: 'passive',
     category: 'health',
-    narrativeText: "Your jaw is elongating, curving into a hook. Your skin thickens, darkening from silver to deep crimson. Teeth are growing where there were none. The ocean no longer tastes right. A river\'s chemical trace pulls at you.",
+    narrativeText: "Your jaw is elongating, curving into a hook. Your skin thickens, darkening from silver to deep crimson. Teeth are growing where there were none. The ocean no longer tastes right. A river's chemical trace pulls at you.",
     statEffects: [
       { stat: StatId.NOV, amount: 10, label: '+NOV' },
       { stat: StatId.HEA, amount: -6, label: '-HEA' },
@@ -1068,7 +1126,7 @@ export const CHINOOK_SALMON_EVENTS: GameEvent[] = [
     id: 'salmon-thermal-refuge',
     type: 'passive',
     category: 'environmental',
-    narrativeText: "Your lateral line detects a seam of cold water threading into the river from a hidden spring. The temperature drops several degrees in a body-length. Your gills open wide. Other salmon are gathered here, holding in the current.",
+    narrativeText: "Your lateral line detects a seam of cold water threading into the river from a hidden spring. The water turns sharply colder within a body-length. Your gills open wide. Other salmon are gathered here, holding in the current.",
     statEffects: [
       { stat: StatId.CLI, amount: -6, label: '-CLI' },
       { stat: StatId.HOM, amount: -5, label: '-HOM' },
@@ -1076,6 +1134,7 @@ export const CHINOOK_SALMON_EVENTS: GameEvent[] = [
     ],
     conditions: [
       { type: 'has_flag', flag: 'spawning-migration-begun' },
+      { type: 'no_flag', flag: 'reached-spawning-grounds' },
     ],
     weight: 8,
     cooldown: 6,
@@ -1131,6 +1190,7 @@ export const CHINOOK_SALMON_EVENTS: GameEvent[] = [
     ],
     conditions: [
       { type: 'has_flag', flag: 'spawning-migration-begun' },
+      { type: 'no_flag', flag: 'reached-spawning-grounds' },
       { type: 'weight_below', threshold: 20 },
     ],
     weight: 12,
@@ -1302,13 +1362,15 @@ export const CHINOOK_SALMON_EVENTS: GameEvent[] = [
         consequences: [
           { type: 'modify_weight', amount: -2 },
           { type: 'set_flag', flag: 'fought-for-redd' },
+          // Holding the redd means fertilizing most of the hen's eggs
+          { type: 'set_flag', flag: 'nest-quality-prime' },
         ],
         revocable: false,
         style: 'danger',
         deathChance: {
           probability: 0.04,
           cause: 'The jaw-lock lasted too long. Heart gave out in the shallows.',
-          statModifiers: [{ stat: StatId.HEA, factor: -0.003 }],
+          statModifiers: [{ stat: StatId.HEA, factor: -0.0003 }],
         },
       },
       {
@@ -1322,6 +1384,8 @@ export const CHINOOK_SALMON_EVENTS: GameEvent[] = [
         ],
         consequences: [
           { type: 'modify_weight', amount: -1 },
+          // Posturing at the edge of the redd wins only some of the eggs
+          { type: 'set_flag', flag: 'nest-quality-poor' },
         ],
         revocable: false,
         style: 'default',
@@ -1337,6 +1401,8 @@ export const CHINOOK_SALMON_EVENTS: GameEvent[] = [
         ],
         consequences: [
           { type: 'set_flag', flag: 'fought-for-redd' },
+          // A sneaking jack fertilizes only part of a clutch
+          { type: 'set_flag', flag: 'nest-quality-poor' },
         ],
         revocable: false,
         style: 'default',
@@ -1474,6 +1540,7 @@ export const CHINOOK_SALMON_EVENTS: GameEvent[] = [
     ],
     conditions: [
       { type: 'has_flag', flag: 'spawning-migration-begun' },
+      { type: 'no_flag', flag: 'reached-spawning-grounds' },
     ],
     weight: 9,
     cooldown: 6,
@@ -1484,7 +1551,7 @@ export const CHINOOK_SALMON_EVENTS: GameEvent[] = [
     id: 'salmon-gravel-bar-stranding',
     type: 'active',
     category: 'migration',
-    narrativeText: "The bottom rises without warning. Your belly scrapes gravel. The water thins to an inch, running fast but flat. Your dorsal fin breaks the surface. Your gills labor. A heron stalks the far edge of the bar.",
+    narrativeText: "The bottom rises without warning. Your belly scrapes gravel. The water thins to a skin over the stones, running fast but flat. Your dorsal fin breaks the surface. Your gills labor. A heron stalks the far edge of the bar.",
     statEffects: [
       { stat: StatId.TRA, amount: 5, label: '+TRA' },
     ],
@@ -1502,7 +1569,7 @@ export const CHINOOK_SALMON_EVENTS: GameEvent[] = [
         deathChance: {
           probability: 0.04,
           cause: 'Could not reach the channel. Dried out on the gravel bar.',
-          statModifiers: [{ stat: StatId.HEA, factor: -0.002 }],
+          statModifiers: [{ stat: StatId.HEA, factor: -0.0003 }],
         },
       },
       {
@@ -1519,12 +1586,13 @@ export const CHINOOK_SALMON_EVENTS: GameEvent[] = [
         deathChance: {
           probability: 0.02,
           cause: 'The surge never came. Dried out on the gravel bar.',
-          statModifiers: [{ stat: StatId.HEA, factor: -0.002 }],
+          statModifiers: [{ stat: StatId.HEA, factor: -0.0003 }],
         },
       },
     ],
     conditions: [
       { type: 'has_flag', flag: 'spawning-migration-begun' },
+      { type: 'no_flag', flag: 'reached-spawning-grounds' },
     ],
     weight: 8,
     cooldown: 5,
@@ -1535,7 +1603,7 @@ export const CHINOOK_SALMON_EVENTS: GameEvent[] = [
     id: 'salmon-temperature-shock',
     type: 'passive',
     category: 'health',
-    narrativeText: "A tributary feeds in, several degrees colder than the main channel. The thermal boundary hits your body. Your muscles seize. Your gills stutter, recalibrating to the shifted oxygen levels. Your lateral line tingles with phantom signals.",
+    narrativeText: "A side stream feeds in, much colder than the main channel. The thermal boundary hits your body. Your muscles seize. Your gills stutter, recalibrating to the shifted oxygen levels. Your lateral line tingles with phantom signals.",
     statEffects: [
       { stat: StatId.CLI, amount: 8, label: '+CLI' },
       { stat: StatId.HEA, amount: -5, label: '-HEA' },
@@ -1561,7 +1629,9 @@ export const CHINOOK_SALMON_EVENTS: GameEvent[] = [
       { stat: StatId.HOM, amount: 6, label: '+HOM' },
       { stat: StatId.ADV, amount: 4, label: '+ADV' },
     ],
-    conditions: [],
+    conditions: [
+      { type: 'no_flag', flag: 'spawning-migration-begun' },
+    ],
     weight: 7,
     cooldown: 6,
     tags: ['environmental', 'foraging'],
@@ -1569,9 +1639,14 @@ export const CHINOOK_SALMON_EVENTS: GameEvent[] = [
 
   {
     id: 'salmon-deep-dive-hunt',
+    foodSource: 'Krill and lanternfish',
     type: 'active',
     category: 'foraging',
     narrativeText: "Below you, a dense layer of krill and lanternfish is rising with the dusk. The concentration of food down there is far greater than the surface. But the cold deepens with every body-length, and your swim bladder aches with the pressure.",
+    narrativeVariants: [
+      'As the light fades, a thick layer of krill and small glowing fish rises from the deep. There is far more food down there than up here. But every body-length down is colder, and the pressure aches in your swim bladder.',
+      'Food is rising from below with the dusk: krill and small glowing fish, packed far thicker than anything near the surface. Below you the water is colder with every body-length, and your belly aches with the pressure.',
+    ],
     statEffects: [],
     choices: [
       {
@@ -1599,7 +1674,9 @@ export const CHINOOK_SALMON_EVENTS: GameEvent[] = [
         style: 'default',
       },
     ],
-    conditions: [],
+    conditions: [
+      { type: 'no_flag', flag: 'spawning-migration-begun' },
+    ],
     weight: 9,
     cooldown: 4,
     tags: ['foraging', 'food', 'exploration'],
@@ -1665,15 +1742,15 @@ export const CHINOOK_SALMON_EVENTS: GameEvent[] = [
         id: 'salmon-bear-rush',
         label: 'Leap immediately',
         description: 'Go now while the disturbance shifts to another fish.',
-        narrativeResult: "You surge forward and launch from the water. Jaws snap shut inches from your tail. You clear the cascade.",
+        narrativeResult: "You surge forward and launch from the water. Jaws snap shut just behind your tail. You clear the cascade.",
         statEffects: [{ stat: StatId.ADV, amount: 3, label: '+ADV' }],
         consequences: [],
         revocable: false,
         style: 'danger',
         deathChance: {
-          probability: 0.03,
+          probability: 0.08,
           cause: 'Caught while leaping the cascade',
-          statModifiers: [{ stat: StatId.HEA, factor: -0.0005 }],
+          statModifiers: [{ stat: StatId.HEA, factor: -0.0003 }],
         },
       },
       {
@@ -1691,6 +1768,7 @@ export const CHINOOK_SALMON_EVENTS: GameEvent[] = [
     conditions: [
       { type: 'species', speciesIds: ['chinook-salmon'] },
       { type: 'has_flag', flag: 'spawning-migration-begun' },
+      { type: 'no_flag', flag: 'reached-spawning-grounds' },
     ],
     weight: 8,
     cooldown: 6,
@@ -1752,7 +1830,7 @@ export const CHINOOK_SALMON_EVENTS: GameEvent[] = [
         id: 'bolt-for-sea',
         label: 'Bolt for the open water',
         description: 'Get through the danger as fast as possible.',
-        narrativeResult: 'You put on a burst of speed through the shallows. An impact strikes the water inches behind you. You reach the deeper shelf.',
+        narrativeResult: 'You put on a burst of speed through the shallows. Something hits the water just behind you. You reach the deeper shelf.',
         statEffects: [
           { stat: StatId.STR, amount: -5, label: '-STR' },
         ],
@@ -1801,9 +1879,9 @@ export const CHINOOK_SALMON_EVENTS: GameEvent[] = [
         revocable: false,
         style: 'default',
         deathChance: {
-          probability: 0.03,
+          probability: 0.04,
           cause: 'Exhausted in the fish ladder. The current pushed you back and held you against the grate.',
-          statModifiers: [{ stat: StatId.HEA, factor: -0.003 }],
+          statModifiers: [{ stat: StatId.HEA, factor: -0.0003 }],
         },
       },
       {
@@ -1819,14 +1897,15 @@ export const CHINOOK_SALMON_EVENTS: GameEvent[] = [
         revocable: false,
         style: 'danger',
         deathChance: {
-          probability: 0.08,
+          probability: 0.10,
           cause: 'Struck the concrete face and tumbled back into the tailrace. The turbines pulled you under.',
-          statModifiers: [{ stat: StatId.HEA, factor: -0.004 }],
+          statModifiers: [{ stat: StatId.HEA, factor: -0.0003 }],
         },
       },
     ],
     conditions: [
       { type: 'has_flag', flag: 'spawning-migration-begun' },
+      { type: 'no_flag', flag: 'reached-spawning-grounds' },
     ],
     weight: 14,
     cooldown: 6,
@@ -1859,9 +1938,9 @@ export const CHINOOK_SALMON_EVENTS: GameEvent[] = [
         revocable: false,
         style: 'default',
         deathChance: {
-          probability: 0.03,
+          probability: 0.04,
           cause: 'The warm water overwhelmed your body. Heart stopped in the thermal refuge.',
-          statModifiers: [{ stat: StatId.HEA, factor: -0.004 }],
+          statModifiers: [{ stat: StatId.HEA, factor: -0.0003 }],
         },
       },
       {
@@ -1876,15 +1955,17 @@ export const CHINOOK_SALMON_EVENTS: GameEvent[] = [
         revocable: false,
         style: 'danger',
         deathChance: {
-          probability: 0.06,
+          probability: 0.09,
           cause: 'Cardiac arrest in overheated water. Your body drifted downstream.',
-          statModifiers: [{ stat: StatId.HEA, factor: -0.005 }],
+          statModifiers: [{ stat: StatId.HEA, factor: -0.0003 }],
         },
       },
     ],
     conditions: [
       { type: 'has_flag', flag: 'spawning-migration-begun' },
-      { type: 'season', seasons: ['summer'] },
+      { type: 'no_flag', flag: 'reached-spawning-grounds' },
+      // Rivers run warmest from midsummer into September, when fall chinook migrate
+      { type: 'month', months: ['July', 'August', 'September'] },
     ],
     weight: 10,
     cooldown: 6,

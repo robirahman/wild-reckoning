@@ -11,6 +11,10 @@ const wolfParasites: Record<string, ParasiteDefinition> = {
       'A burrowing mite that tunnels into the skin, causing intense itching, hair loss, and skin thickening. Severe infestations can lead to emaciation and hypothermia as the wolf loses its insulating fur.',
     transmissionMethod: 'Direct contact with infected canids or contaminated dens',
     affectedSpecies: ['gray-wolf'],
+    // Mange is chronic in wolves: it waxes and wanes over months, and kills
+    // mainly when a bad bout coincides with winter. Severe bouts kill about a
+    // third of the wolves that reach them.
+    deathChanceAtCritical: 0.03,
     stages: [
       {
         severity: 'minor',
@@ -21,7 +25,7 @@ const wolfParasites: Record<string, ParasiteDefinition> = {
         ],
         secondaryEffects: ['localized hair loss'],
         turnDuration: { min: 4, max: 10 },
-        progressionChance: 0.18,
+        progressionChance: 0.03,
         remissionChance: 0.15,
       },
       {
@@ -34,8 +38,8 @@ const wolfParasites: Record<string, ParasiteDefinition> = {
         ],
         secondaryEffects: ['widespread hair loss', 'skin infection risk'],
         turnDuration: { min: 4, max: 12 },
-        progressionChance: 0.15,
-        remissionChance: 0.10,
+        progressionChance: 0.05,
+        remissionChance: 0.12,
       },
       {
         severity: 'severe',
@@ -48,7 +52,7 @@ const wolfParasites: Record<string, ParasiteDefinition> = {
         secondaryEffects: ['emaciation', 'hypothermia risk', 'secondary bacterial infections'],
         turnDuration: { min: 3, max: 8 },
         progressionChance: 0,
-        remissionChance: 0.05,
+        remissionChance: 0.10,
       },
     ],
   },

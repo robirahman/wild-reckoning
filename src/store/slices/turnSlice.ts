@@ -1,5 +1,6 @@
 import type { GameSlice, TurnSlice } from './types';
 import { advanceTime } from '../../engine/TimeSystem';
+import { starvationThreshold, starvationDebuffThreshold } from '../../simulation/physiology/helpers';
 import { getRegionDefinition } from '../../data/regions';
 import { generateWeather, tickWeather, computeWeatherPenalty, weatherLabel } from '../../engine/WeatherSystem';
 import { tickSocial } from '../../engine/SocialSystem';
@@ -99,6 +100,13 @@ export const createTurnSlice: GameSlice<TurnSlice> = (set, get) => ({
       // Halve contributions to stats that have natural decay
       if (decayingStats.has(effect.stat) && scaledAmount > 0) {
         scaledAmount = Math.max(1, Math.round(scaledAmount * 0.5));
+      }
+      // Wisdom is learned: the more the animal already knows, the less each
+      // new experience adds. Gains shrink with the room left, so Wisdom
+      // levels off in the 80s instead of pinning at 100 within a year.
+      if (effect.stat === StatId.WIS && scaledAmount > 0) {
+        const known = computeEffectiveValue(stats[StatId.WIS]);
+        scaledAmount = Math.round(scaledAmount * Math.max(0, 1 - known / 100));
       }
       if (scaledAmount === 0) continue;
       const modifier = {
@@ -286,10 +294,12 @@ export const createTurnSlice: GameSlice<TurnSlice> = (set, get) => ({
       }
       case 'death': {
         // For species with very low deathChanceMax (long-lived species),
-        // direct death consequences from events get a survival check.
+        // unrolled death consequences from event data get a survival check.
         // This prevents accumulation of rare-but-certain deaths over 500+ turns.
+        // A choice's death roll has already used the species' clamped chance,
+        // so it is not rolled a second time.
         const maxChance = config.predationVulnerability.deathChanceMax;
-        if (maxChance < 0.05 && state.rng.chance(1 - maxChance)) {
+        if (!consequence.rolled && maxChance < 0.05 && state.rng.chance(1 - maxChance)) {
           // Survived — narrow escape
           break;
         }
@@ -389,6 +399,7 @@ export const createTurnSlice: GameSlice<TurnSlice> = (set, get) => ({
             reproduction: {
               ...state.reproduction,
               spawned: true,
+              spawnedOnTurn: state.time.turn,
               eggCount,
               estimatedSurvivors,
               totalFitness: estimatedSurvivors,
@@ -541,13 +552,11 @@ export const createTurnSlice: GameSlice<TurnSlice> = (set, get) => ({
       } else if (turnUnit === 'week') {
         if (newTime.week === 1) ageIncrement = 1;
       } else if (turnUnit === 'day') {
-        // Increment once when the month changes (dayInMonth wraps back to 1)
-        const prevDay = currentAnimal.age === 0 && newTime.turn <= 1
-          ? 1  // Don't increment on very first turn
-          : (currentTime.dayInMonth ?? 1);
-        if (newTime.dayInMonth === 1 && prevDay !== 1) ageIncrement = 1;
+        // Day-turn species live days or weeks, so they age a day at a time
+        // (1/28 of the game's 28-day month) at each new dawn
+        if ((newTime.dayInMonth ?? 1) !== (currentTime.dayInMonth ?? 1)) ageIncrement = 1 / 28;
       }
-      const newAge = currentAnimal.age + ageIncrement;
+      const newAge = Math.round((currentAnimal.age + ageIncrement) * 10000) / 10000;
 
       // ── TRA / ADV / NOV natural decay ──
       // These stats heal over time toward baseline. Decay is proportional to
@@ -578,9 +587,10 @@ export const createTurnSlice: GameSlice<TurnSlice> = (set, get) => ({
 
       // Starvation debuffs
       tickedStats = removeModifiersBySource(tickedStats, 'starvation-debuff');
-      if (currentAnimal.weight < config.weight.starvationDebuff && currentAnimal.weight >= config.weight.starvationDeath) {
-        const severity = (config.weight.starvationDebuff - currentAnimal.weight) /
-          (config.weight.starvationDebuff - config.weight.starvationDeath);
+      const starveAt = starvationThreshold(config, currentAnimal.sex, currentAnimal.age);
+      const debuffAt = starvationDebuffThreshold(config, currentAnimal.sex, currentAnimal.age);
+      if (currentAnimal.weight < debuffAt && currentAnimal.weight >= starveAt) {
+        const severity = (debuffAt - currentAnimal.weight) / (debuffAt - starveAt);
         const debuffModifier = {
           id: 'starvation-debuff',
           source: 'Near-starvation',
@@ -928,6 +938,7 @@ export const createTurnSlice: GameSlice<TurnSlice> = (set, get) => ({
           currentReproduction = {
             ...currentReproduction,
             spawned: true,
+            spawnedOnTurn: newTime.turn,
             eggCount,
             estimatedSurvivors,
             totalFitness: estimatedSurvivors,

@@ -34,7 +34,7 @@ for (let i = 0; i < 30; i++) {
         }
       }
     } catch { break; }
-    try { (g as any)._store.setState({ showingResults: false, turnResult: null }); } catch {}
+    try { (g as any)._store.setState({ showingResults: false, turnResult: null }); } catch { /* not every turn has results to dismiss */ }
   }
   const snap = g.getSnapshot();
   if (snap.causeOfDeath) deaths.push(snap.causeOfDeath);

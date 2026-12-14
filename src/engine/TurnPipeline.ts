@@ -21,6 +21,10 @@ import type { ScenarioOutcome } from '../types/scenario';
 import type { TurnRecord } from '../store/slices/types';
 import { StatId, computeEffectiveValue } from '../types/stats';
 import { generateTurnEvents, resolveTurn, buildSimulationContext } from './TurnProcessor';
+import { planTurnBudget, countScheduled, recentEventCounts, noveltyWindow } from './EventBudget';
+import { starvationThreshold } from '../simulation/physiology/helpers';
+import { healthFailureCause } from './DeathCauses';
+import { formatAge } from '../utils/timeSpan';
 import { introduceNPC, introduceAllOfType, incrementEncounter, progressRelationship } from './NPCSystem';
 import { tickStorylines } from './StorylineSystem';
 import { generateAmbientText, synthesizeJournalEntry } from './AmbientTextGenerator';
@@ -36,6 +40,7 @@ import { isSimulationMode } from '../simulation/mode';
 import { drainDebriefingEntries } from '../simulation/events/SimEventGenerator';
 import { computeInstincts } from '../simulation/instinct/engine';
 import { isMatingTime } from './ReproductionSystem';
+import { countFoodSources } from './foodSources';
 
 export type GameStore = Pick<StoreApi<GameState>, 'getState' | 'setState'>;
 
@@ -89,23 +94,7 @@ export function beginTurn(store: GameStore): boolean {
   tickTerritoryForTurn(store);
 
   state = store.getState();
-  // Legacy and simulation events, deduplicated by category inside the generator
-  const generated = generateTurnEvents(state).map((event) => {
-    const image = event.definition.image ?? pickIllustration(event.definition, state.rng);
-    return image ? { ...event, definition: { ...event.definition, image } } : event;
-  });
-
-  let instinctNudges: GameState['instinctNudges'] = [];
-  if (isSimulationMode(state.speciesBundle.config)) {
-    instinctNudges = computeInstincts(buildSimulationContext(state));
-    const newEntries = drainDebriefingEntries();
-    if (newEntries.length > 0) {
-      const animal = store.getState().animal;
-      store.setState({ animal: { ...animal, debriefingLog: [...(animal.debriefingLog ?? []), ...newEntries] } });
-    }
-  }
-
-  state = store.getState();
+  // Storylines first: their steps take their place in this turn's budget
   const storylineResult = tickStorylines({
     animal: state.animal,
     time: state.time,
@@ -120,11 +109,37 @@ export function beginTurn(store: GameStore): boolean {
     ecosystem: state.ecosystem,
   });
 
+  const config = state.speciesBundle.config;
+  const withIllustration = (event: ResolvedEvent): ResolvedEvent => {
+    const image = event.definition.image ?? pickIllustration(event.definition, config.id);
+    return image ? { ...event, definition: { ...event.definition, image } } : event;
+  };
+  const budget = planTurnBudget(config, state.time, state.rng, state.turnHistory.length === 0);
+  const recentEvents = recentEventCounts(state.turnHistory, state.time.turn, noveltyWindow(config.turnUnit));
+
+  // Legacy and simulation events, deduplicated by category inside the generator
+  const generated = generateTurnEvents(
+    state,
+    { ...budget, scheduled: countScheduled(storylineResult.injectedEvents) },
+    recentEvents,
+  ).map(withIllustration);
+
+  let instinctNudges: GameState['instinctNudges'] = [];
+  if (isSimulationMode(state.speciesBundle.config)) {
+    instinctNudges = computeInstincts(buildSimulationContext(state));
+    const newEntries = drainDebriefingEntries();
+    if (newEntries.length > 0) {
+      const animal = store.getState().animal;
+      store.setState({ animal: { ...animal, debriefingLog: [...(animal.debriefingLog ?? []), ...newEntries] } });
+    }
+  }
+
+  state = store.getState();
   const timeSkip: ResolvedEvent[] = state.lastTimeSkip
     ? [timeSkipEvent(state.lastTimeSkip, state.speciesBundle.config, state.time.turn)]
     : [];
 
-  state.setEvents([...timeSkip, ...generated, ...storylineResult.injectedEvents]);
+  state.setEvents([...timeSkip, ...generated, ...storylineResult.injectedEvents.map(withIllustration)]);
   store.setState({
     turnPhase: 'choosing',
     instinctNudges,
@@ -309,7 +324,8 @@ function trackEncountersAndLifetimeStats(store: GameStore, events: ResolvedEvent
   let predatorsEvaded = 0;
   let preyEaten = 0;
   let rivalsDefeated = 0;
-  const foodSourceHits: Record<string, number> = {};
+  // Only events that name what the animal ate count toward its top food source
+  const foodSourceHits = countFoodSources(events, turnResult.eventOutcomes);
 
   for (const outcome of turnResult.eventOutcomes) {
     const event = events.find((e) => e.definition.id === outcome.eventId);
@@ -318,7 +334,6 @@ function trackEncountersAndLifetimeStats(store: GameStore, events: ResolvedEvent
     const ateSomething = outcome.consequences.some((c) => c.type === 'modify_weight' && c.amount > 0);
 
     if (tags.includes('foraging') && ateSomething) {
-      foodSourceHits[event.definition.id] = (foodSourceHits[event.definition.id] || 0) + 1;
       if (state.speciesBundle.config.diet !== 'herbivore') preyEaten++;
     }
     if (tags.includes('predator') && outcome.deathRollSurvived === true) {
@@ -354,8 +369,8 @@ function trackEncountersAndLifetimeStats(store: GameStore, events: ResolvedEvent
     const animal = store.getState().animal;
     const lifetime = animal.lifetimeStats;
     const foodSources = { ...lifetime.foodSources };
-    for (const [id, count] of Object.entries(foodSourceHits)) {
-      foodSources[id] = (foodSources[id] || 0) + count;
+    for (const [food, count] of Object.entries(foodSourceHits)) {
+      foodSources[food] = (foodSources[food] || 0) + count;
     }
     store.setState({
       animal: {
@@ -411,7 +426,7 @@ function killIfAlreadyDead(store: GameStore): boolean {
     state.killAnimal(state.animal.causeOfDeath || 'Unknown cause');
     return true;
   }
-  if (state.animal.weight < state.speciesBundle.config.weight.starvationDeath) {
+  if (state.animal.weight < starvationThreshold(state.speciesBundle.config, state.animal.sex, state.animal.age)) {
     state.killAnimal('Starvation -- your body weight dropped below the threshold your organs could sustain.');
     return true;
   }
@@ -428,7 +443,7 @@ export function checkDeathConditions(store: GameStore): void {
 
   if (computeEffectiveValue(animal.stats[StatId.HEA]) <= 0) {
     state.killAnimal(
-      'Systemic Failure -- your health has been completely depleted, and your body can no longer maintain its vital functions.'
+      healthFailureCause(animal, config, state.speciesBundle.parasites, state.speciesBundle.injuries),
     );
     return;
   }
@@ -449,7 +464,8 @@ export function checkDeathConditions(store: GameStore): void {
       const immFactor = 1.0 + (imm / 100); // High IMM = higher death chance
       // Day-unit species take four turns per day, so each check carries a quarter of the risk
       const turnScale = config.turnUnit === 'day' ? 0.25 : 1;
-      if (state.rng.chance(config.diseaseDeathChanceAtCritical * immFactor * turnScale)) {
+      const lethality = def.deathChanceAtCritical ?? config.diseaseDeathChanceAtCritical;
+      if (lethality > 0 && state.rng.chance(lethality * immFactor * turnScale)) {
         state.killAnimal(
           `Died from complications of ${def.name} (${def.scientificName || 'unknown pathogen'}). ` +
           `The infection reached a critical stage your body could not overcome.`
@@ -465,7 +481,7 @@ export function checkDeathConditions(store: GameStore): void {
     const ageDeathChance = config.age.oldAgeBaseChance * Math.pow(config.age.oldAgeEscalation, yearsOver);
     if (state.rng.chance(Math.min(ageDeathChance, config.age.maxOldAgeChance))) {
       state.killAnimal(
-        `Died of old age at ${Math.floor(animal.age / 12)} years. ` +
+        `Died of old age at ${formatAge(animal.age, state.time.turn, config.turnUnit)}. ` +
         `Your body, worn by seasons of survival, finally gave out.`
       );
       return;
@@ -473,6 +489,11 @@ export function checkDeathConditions(store: GameStore): void {
   }
 
   if (state.reproduction.type === 'semelparous' && state.reproduction.spawned) {
+    // Some live on for a while after spawning: a female octopus guards her eggs
+    const repro = config.reproduction;
+    const afterwards = repro.type === 'semelparous' ? repro.postSpawnTurns?.[animal.sex] ?? 0 : 0;
+    const spawnedOn = state.reproduction.spawnedOnTurn ?? state.time.turn;
+    if (state.time.turn - spawnedOn < afterwards) return;
     state.killAnimal(
       'Having completed the spawning that was your life\'s purpose, your body gives out. ' +
       'The cycle is complete.'

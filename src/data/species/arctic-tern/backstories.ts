@@ -4,7 +4,7 @@ export const ARCTIC_TERN_BACKSTORIES: Backstory[] = [
   {
     type: 'colony-fledged',
     label: 'Colony Fledged',
-    description: 'You fledged from a large, healthy colony on the Icelandic coast, raised by attentive parents who took turns guarding the nest and fishing. The colony\'s collective defense against skuas kept you safe during your most vulnerable weeks. You are strong, well-fed, and about to face the first great challenge of your life: the southward migration.',
+    description: 'You fledged from a big, loud colony on a rocky shore. Your parents took turns, one on the nest and one out fishing, and whenever a skua came over, the whole colony rose screaming and drove it off. You are strong and well fed. Soon a pull will start in you, out over open water, and it will not let up.',
     monthsSinceEvent: 0,
     statAdjustments: [
       { stat: 'HEA', amount: 8 },
@@ -14,7 +14,7 @@ export const ARCTIC_TERN_BACKSTORIES: Backstory[] = [
   {
     type: 'first-year-migrant',
     label: 'First-Year Migrant',
-    description: 'You survived your first migration south, a harrowing journey of 12,000 miles over open ocean. You arrived at the Antarctic feeding grounds thin and exhausted but alive. The journey taught you to read wind patterns, find fish in the open sea, and endure storms that would kill most birds. You are a year old and have already traveled farther than most animals will in a lifetime.',
+    description: 'You have made the long flight once already: days and nights over open water with no land in sight, fish wherever you could find them. You reached the ice at the far end thin and spent, and lived. On the way you learned to read the wind, to find fish in open sea, and to ride out storms that drown weaker birds.',
     monthsSinceEvent: 0,
     statAdjustments: [
       { stat: 'TRA', amount: 8 },
@@ -25,7 +25,7 @@ export const ARCTIC_TERN_BACKSTORIES: Backstory[] = [
   {
     type: 'experienced-flyer',
     label: 'Experienced Flyer',
-    description: 'Two years of pole-to-pole migrations have honed your instincts. You know which winds to ride, which currents hold fish, and which coastlines offer safe roosting. Your feathers are sleek, your navigation is precise, and you are ready to claim a nest site and find a mate for the first time.',
+    description: 'You have flown the long route between the two ice edges twice now. You know which winds to ride, which currents hold fish, which shores are safe to rest on. Your feathers are sleek and your flight is sure. This season you will claim a nest site and find a mate.',
     monthsSinceEvent: 0,
     statAdjustments: [
       { stat: 'WIS', amount: 10 },

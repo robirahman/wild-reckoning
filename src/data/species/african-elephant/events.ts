@@ -1,6 +1,14 @@
 import type { GameEvent } from '../../../types/events';
 import { StatId } from '../../../types/stats';
 
+// Deadly choices. Each probability is the risk at zero Health: a Health factor
+// takes back 0.0003 a point, so a prime adult (Health ~80) faces a fraction of
+// a percent, and the old and the sick (Health 60-70) about three times as much.
+// Adversity, near 100 for most of an elephant's life, scales the result by
+// x1.3. Lions take back a little more (0.00038 a point): they kill a sick or
+// old elephant now and then, a healthy adult almost never. Drought choices
+// take back 0.0015 a point: droughts kill the weak, the young and the old, and
+// barely touch a healthy adult.
 export const AFRICAN_ELEPHANT_EVENTS: GameEvent[] = [
   // ══════════════════════════════════════════════
   //  FORAGING EVENTS
@@ -8,10 +16,15 @@ export const AFRICAN_ELEPHANT_EVENTS: GameEvent[] = [
 
   {
     id: 'elephant-acacia-browsing',
+    foodSource: 'Acacia leaves',
     type: 'active',
     category: 'foraging',
     narrativeText:
       'Your trunk curls around an acacia branch and strips it. Thorns rake the sensitive tip, leaving shallow scratches. The leaves taste bitter and resinous as you chew.',
+    narrativeVariants: [
+      'You wrap your trunk around a thorny branch and pull it through, stripping the leaves. The thorns score the soft tip of your trunk. The leaves are bitter and sticky as you chew.',
+      'An acacia, low enough to reach. Your trunk curls, grips, strips. Thorns rake the tip and leave thin scratches. The taste is bitter and resinous. You chew and reach again.',
+    ],
     statEffects: [
       { stat: StatId.HOM, amount: -5, label: '-HOM' },
       { stat: StatId.ADV, amount: -3, label: '-ADV' },
@@ -24,10 +37,15 @@ export const AFRICAN_ELEPHANT_EVENTS: GameEvent[] = [
 
   {
     id: 'elephant-bark-stripping',
+    foodSource: 'Baobab bark',
     type: 'active',
     category: 'foraging',
     narrativeText:
       "You wrap your trunk around a section of baobab bark and peel it away in a long strip. The inner bark is moist and pulpy. The tree trunk is scarred smooth where other trunks have gripped before yours.",
+    narrativeVariants: [
+      'Your trunk grips the bark of the great swollen tree and pulls. It peels away in a long strip. The inside is wet and pulpy. The trunk here is worn smooth by other trunks that gripped it before yours.',
+      'You hook your trunk into a seam of baobab bark and tear it loose in one long strip. Moist, pulpy, good to chew. The wood beneath is scarred smooth from all the trunks before yours.',
+    ],
     statEffects: [
       { stat: StatId.HOM, amount: -8, label: '-HOM' },
     ],
@@ -39,6 +57,7 @@ export const AFRICAN_ELEPHANT_EVENTS: GameEvent[] = [
 
   {
     id: 'elephant-crop-raiding',
+    foodSource: 'Maize',
     type: 'active',
     category: 'foraging',
     narrativeText:
@@ -59,9 +78,9 @@ export const AFRICAN_ELEPHANT_EVENTS: GameEvent[] = [
         revocable: false,
         style: 'danger',
         deathChance: {
-          probability: 0.04,
+          probability: 0.022,
           cause: 'Shot by farmer defending crops',
-          statModifiers: [{ stat: StatId.HEA, factor: -0.002 }],
+          statModifiers: [{ stat: StatId.HEA, factor: -0.0003 }],
         },
       },
       {
@@ -87,6 +106,10 @@ export const AFRICAN_ELEPHANT_EVENTS: GameEvent[] = [
     category: 'foraging',
     narrativeText:
       "The riverbed is cracked and dry, but your trunk detects moisture below the sand. You kneel and dig with your forefeet and trunk, scooping earth until muddy water seeps into the hole.",
+    narrativeVariants: [
+      'Dry, cracked riverbed. But the tip of your trunk finds damp under the sand. You kneel and dig with your forefeet and trunk, throwing earth aside, until muddy water seeps into the hole.',
+      'Your trunk tip moves over the dry riverbed and stops: water smell, under the sand. You go down on your knees and dig, forefeet and trunk working, until the hole darkens and fills with muddy water.',
+    ],
     statEffects: [
       { stat: StatId.HOM, amount: -5, label: '-HOM' },
     ],
@@ -138,9 +161,9 @@ export const AFRICAN_ELEPHANT_EVENTS: GameEvent[] = [
         revocable: false,
         style: 'danger',
         deathChance: {
-          probability: 0.03,
+          probability: 0.0249,
           cause: 'Killed by lion pride',
-          statModifiers: [{ stat: StatId.HEA, factor: -0.002 }],
+          statModifiers: [{ stat: StatId.HEA, factor: -0.00038 }],
         },
       },
       {
@@ -154,9 +177,9 @@ export const AFRICAN_ELEPHANT_EVENTS: GameEvent[] = [
         revocable: false,
         style: 'default',
         deathChance: {
-          probability: 0.08,
+          probability: 0.0226,
           cause: 'Lions found a vulnerable angle',
-          statModifiers: [{ stat: StatId.HEA, factor: -0.003 }],
+          statModifiers: [{ stat: StatId.HEA, factor: -0.00038 }],
         },
       },
     ],
@@ -189,9 +212,9 @@ export const AFRICAN_ELEPHANT_EVENTS: GameEvent[] = [
         revocable: false,
         style: 'default',
         deathChance: {
-          probability: 0.12,
+          probability: 0.0231,
           cause: 'Shot by poachers while fleeing. They tracked you by blood trail.',
-          statModifiers: [{ stat: StatId.HEA, factor: -0.002 }],
+          statModifiers: [{ stat: StatId.HEA, factor: -0.0003 }],
         },
       },
       {
@@ -203,15 +226,19 @@ export const AFRICAN_ELEPHANT_EVENTS: GameEvent[] = [
         revocable: false,
         style: 'danger',
         deathChance: {
-          probability: 0.25,
+          probability: 0.0261,
           cause: 'Poachers found you. They took your tusks.',
-          statModifiers: [{ stat: StatId.HEA, factor: -0.003 }],
+          statModifiers: [{ stat: StatId.HEA, factor: -0.0003 }],
         },
       },
     ],
-    conditions: [],
+    // Poachers want tusks: adults only, and a gang works a herd's range every
+    // couple of years
+    conditions: [
+      { type: 'age_range', min: 120 },
+    ],
     weight: 14,
-    cooldown: 8,
+    cooldown: 24,
     tags: ['predator', 'danger', 'human', 'poaching'],
   },
 
@@ -247,17 +274,18 @@ export const AFRICAN_ELEPHANT_EVENTS: GameEvent[] = [
         revocable: false,
         style: 'danger',
         deathChance: {
-          probability: 0.10,
+          probability: 0.0225,
           cause: 'Shot by farmer',
-          statModifiers: [{ stat: StatId.HEA, factor: -0.002 }],
+          statModifiers: [{ stat: StatId.HEA, factor: -0.0003 }],
         },
       },
     ],
     conditions: [
       { type: 'has_flag', flag: 'raided-crops' },
     ],
+    // A crop raider is met at the field edge now and then, not every few months
     weight: 10,
-    cooldown: 6,
+    cooldown: 24,
     tags: ['predator', 'danger', 'human'],
   },
 
@@ -310,7 +338,8 @@ export const AFRICAN_ELEPHANT_EVENTS: GameEvent[] = [
       { type: 'modify_weight', amount: -5 },
     ],
     conditions: [
-      { type: 'season', seasons: ['winter'] },
+      // The long dry season (June-October) on this savanna
+      { type: 'season', seasons: ['summer'] },
       { type: 'no_flag', flag: 'dry-season-seen' },
     ],
     weight: 25,
@@ -323,6 +352,10 @@ export const AFRICAN_ELEPHANT_EVENTS: GameEvent[] = [
     category: 'seasonal',
     narrativeText:
       "Fat warm drops hit the dust. Then the sky opens. Rain sheets down, turning cracked earth to mud. You lift your trunk, mouth open, tasting the wet air. The herd stands in the downpour.",
+    narrativeVariants: [
+      'The first drops are fat and warm and hit the dust hard. Then the rain comes all at once, sheets of it, and the cracked ground turns to mud. You lift your trunk and open your mouth to the wet air. The herd stands in it.',
+      'A heavy smell of wet earth, then drops, then a roar of rain. The dust turns to mud in moments. You raise your trunk and taste the air with your mouth open. All around you the herd stands still in the downpour.',
+    ],
     statEffects: [
       { stat: StatId.CLI, amount: -10, label: '-CLI' },
       { stat: StatId.TRA, amount: -5, label: '-TRA' },
@@ -352,7 +385,8 @@ export const AFRICAN_ELEPHANT_EVENTS: GameEvent[] = [
     ],
     conditions: [
       { type: 'sex', sex: 'male' },
-      { type: 'age_range', min: 144 },
+      // Bulls come into musth and contest cows from their 20s
+      { type: 'age_range', min: 240 },
       { type: 'no_flag', flag: 'rut-seen' },
     ],
     weight: 20,
@@ -415,7 +449,7 @@ export const AFRICAN_ELEPHANT_EVENTS: GameEvent[] = [
       {
         id: 'accept-bull',
         label: 'Accept the bull',
-        description: 'Mate and conceive \u2014 pregnancy lasts nearly 22 months',
+        description: 'Let him mount. If it takes, you will carry the calf through two seasons of rain and more.',
         statEffects: [
           { stat: StatId.WIS, amount: 3, label: '+WIS' },
         ],
@@ -511,7 +545,7 @@ export const AFRICAN_ELEPHANT_EVENTS: GameEvent[] = [
         eventId: 'elephant-musth-tusk-break-sub',
         chance: 0.10,
         narrativeText:
-          'Your tusks lock. You twist against each other, thousands of pounds of torque on the ivory. A percussive crack travels through your skull. Your tusk has fractured. The broken end drops into the churned earth. The exposed nerve screams.',
+          'Your tusks lock. You twist against each other, the whole weight of both of you twisting at the tusks. A percussive crack travels through your skull. Your tusk has fractured. The broken end drops into the churned earth. The exposed nerve screams.',
         footnote: '(Tusk breakage, tusks do not regrow)',
         statEffects: [
           { stat: StatId.HEA, amount: -5, label: '-HEA' },
@@ -537,7 +571,8 @@ export const AFRICAN_ELEPHANT_EVENTS: GameEvent[] = [
     ],
     conditions: [
       { type: 'sex', sex: 'male' },
-      { type: 'age_range', min: 144 },
+      // Bulls come into musth and contest cows from their 20s
+      { type: 'age_range', min: 240 },
       { type: 'no_flag', flag: 'mated-this-season' },
     ],
     weight: 15,
@@ -639,6 +674,7 @@ export const AFRICAN_ELEPHANT_EVENTS: GameEvent[] = [
 
   {
     id: 'elephant-marula-fruit',
+    foodSource: 'Marula fruit',
     type: 'active',
     category: 'foraging',
     narrativeText:
@@ -714,6 +750,7 @@ export const AFRICAN_ELEPHANT_EVENTS: GameEvent[] = [
 
   {
     id: 'elephant-grass-fire-aftermath',
+    foodSource: 'Fresh green shoots',
     type: 'passive',
     category: 'foraging',
     narrativeText:
@@ -932,6 +969,10 @@ export const AFRICAN_ELEPHANT_EVENTS: GameEvent[] = [
     category: 'environmental',
     narrativeText:
       "A depression of fine, powdery earth. You scoop trunkfuls over your back and flanks, working the dust into every fold and crease. The coating settles over your skin. Biting flies lose their grip. The heat eases.",
+    narrativeVariants: [
+      'A hollow of fine, soft dust. You suck it up and blow it over your back and flanks, trunkful after trunkful, into every fold. It settles on your skin. The biting flies slide off. The heat lets up.',
+      'Powdery earth in a shallow dip. You throw it over yourself with your trunk: back, flanks, the creases behind your ears. A dusty coat settles on your skin. The flies cannot hold on. The heat eases.',
+    ],
     statEffects: [
       { stat: StatId.CLI, amount: -4, label: '-CLI' },
       { stat: StatId.IMM, amount: -3, label: '-IMM' },
@@ -963,9 +1004,9 @@ export const AFRICAN_ELEPHANT_EVENTS: GameEvent[] = [
         revocable: false,
         style: 'danger',
         deathChance: {
-          probability: 0.02,
+          probability: 0.022,
           cause: 'Swept away by the river current and drowned',
-          statModifiers: [{ stat: StatId.HEA, factor: -0.002 }],
+          statModifiers: [{ stat: StatId.HEA, factor: -0.0003 }],
         },
       },
       {
@@ -983,8 +1024,9 @@ export const AFRICAN_ELEPHANT_EVENTS: GameEvent[] = [
       },
     ],
     conditions: [],
+    // A river in spate on the herd's route, every couple of years
     weight: 7,
-    cooldown: 8,
+    cooldown: 24,
     tags: ['environmental', 'water', 'danger'],
   },
 
@@ -1163,7 +1205,8 @@ export const AFRICAN_ELEPHANT_EVENTS: GameEvent[] = [
       },
     ],
     conditions: [
-      { type: 'season', seasons: ['winter'] },
+      // The long dry season (June-October) on this savanna
+      { type: 'season', seasons: ['summer'] },
     ],
     weight: 10,
     cooldown: 6,
@@ -1191,6 +1234,7 @@ export const AFRICAN_ELEPHANT_EVENTS: GameEvent[] = [
 
   {
     id: 'elephant-seasonal-fruit',
+    foodSource: 'Wild figs',
     type: 'active',
     category: 'seasonal',
     narrativeText:
@@ -1231,9 +1275,9 @@ export const AFRICAN_ELEPHANT_EVENTS: GameEvent[] = [
         revocable: false,
         style: 'danger',
         deathChance: {
-          probability: 0.03,
+          probability: 0.022,
           cause: 'The fire rekindled in the wind and closed around you.',
-          statModifiers: [{ stat: StatId.HEA, factor: -0.002 }],
+          statModifiers: [{ stat: StatId.HEA, factor: -0.0003 }],
         },
       },
       {
@@ -1251,8 +1295,9 @@ export const AFRICAN_ELEPHANT_EVENTS: GameEvent[] = [
       },
     ],
     conditions: [],
+    // A grass fire sweeps the herd's range every couple of years
     weight: 6,
-    cooldown: 10,
+    cooldown: 24,
     tags: ['environmental', 'danger', 'seasonal'],
   },
 
@@ -1445,9 +1490,9 @@ export const AFRICAN_ELEPHANT_EVENTS: GameEvent[] = [
         revocable: false,
         style: 'danger',
         deathChance: {
-          probability: 0.02,
+          probability: 0.0244,
           cause: '{{npc.rival.name}} drove a tusk through your skull.',
-          statModifiers: [{ stat: StatId.HEA, factor: -0.002 }],
+          statModifiers: [{ stat: StatId.HEA, factor: -0.0003 }],
         },
       },
       {
@@ -1506,7 +1551,8 @@ export const AFRICAN_ELEPHANT_EVENTS: GameEvent[] = [
     ],
     conditions: [
       { type: 'sex', sex: 'male' },
-      { type: 'age_range', min: 144 },
+      // Bulls come into musth and contest cows from their 20s
+      { type: 'age_range', min: 240 },
     ],
     weight: 7,
     cooldown: 10,
@@ -1680,9 +1726,9 @@ export const AFRICAN_ELEPHANT_EVENTS: GameEvent[] = [
         revocable: false,
         style: 'default',
         deathChance: {
-          probability: 0.03,
+          probability: 0.113,
           cause: 'Collapsed from dehydration while digging for water.',
-          statModifiers: [{ stat: StatId.HEA, factor: -0.003 }],
+          statModifiers: [{ stat: StatId.HEA, factor: -0.0015 }],
         },
       },
       {
@@ -1698,17 +1744,18 @@ export const AFRICAN_ELEPHANT_EVENTS: GameEvent[] = [
         revocable: false,
         style: 'danger',
         deathChance: {
-          probability: 0.05,
+          probability: 0.116,
           cause: 'The river was dry. You walked until your legs would not carry you.',
-          statModifiers: [{ stat: StatId.HEA, factor: -0.004 }],
+          statModifiers: [{ stat: StatId.HEA, factor: -0.0015 }],
         },
       },
     ],
     conditions: [
       { type: 'season', seasons: ['summer', 'autumn'] },
     ],
+    // A hard dry season every couple of years
     weight: 10,
-    cooldown: 8,
+    cooldown: 24,
     tags: ['environmental', 'danger', 'drought'],
     footnote: 'Drought is one of the leading natural causes of elephant mortality, particularly for calves and elderly animals. Extended dry seasons force herds to travel long distances between water sources.',
   },
@@ -1735,9 +1782,9 @@ export const AFRICAN_ELEPHANT_EVENTS: GameEvent[] = [
         revocable: false,
         style: 'default',
         deathChance: {
-          probability: 0.10,
+          probability: 0.0231,
           cause: 'A bullet found you as the herd scattered.',
-          statModifiers: [{ stat: StatId.HEA, factor: -0.002 }],
+          statModifiers: [{ stat: StatId.HEA, factor: -0.0003 }],
         },
       },
       {
@@ -1750,15 +1797,19 @@ export const AFRICAN_ELEPHANT_EVENTS: GameEvent[] = [
         revocable: false,
         style: 'danger',
         deathChance: {
-          probability: 0.20,
+          probability: 0.0261,
           cause: 'You charged. They were waiting. A heavy-caliber round stopped you mid-stride.',
-          statModifiers: [{ stat: StatId.HEA, factor: -0.003 }],
+          statModifiers: [{ stat: StatId.HEA, factor: -0.0003 }],
         },
       },
     ],
-    conditions: [],
+    // Poachers want tusks: adults only, and a gang works a herd's range every
+    // couple of years
+    conditions: [
+      { type: 'age_range', min: 120 },
+    ],
     weight: 12,
-    cooldown: 8,
+    cooldown: 24,
     tags: ['predator', 'danger', 'human', 'poaching'],
     footnote: 'Poaching remains one of the greatest threats to African elephants. An estimated 20,000-30,000 elephants are killed annually for the ivory trade.',
   },
@@ -1858,9 +1909,9 @@ export const AFRICAN_ELEPHANT_EVENTS: GameEvent[] = [
         revocable: false,
         style: 'danger',
         deathChance: {
-          probability: 0.04,
+          probability: 0.116,
           cause: 'Collapsed during drought migration. The herd walked on without you.',
-          statModifiers: [{ stat: StatId.HEA, factor: -0.001 }],
+          statModifiers: [{ stat: StatId.HEA, factor: -0.0015 }],
         },
       },
       {
@@ -1877,19 +1928,52 @@ export const AFRICAN_ELEPHANT_EVENTS: GameEvent[] = [
         revocable: false,
         style: 'default',
         deathChance: {
-          probability: 0.03,
+          probability: 0.113,
           cause: 'Starvation during prolonged drought. Your body gave out at the dry riverbed.',
-          statModifiers: [{ stat: StatId.HEA, factor: -0.001 }],
+          statModifiers: [{ stat: StatId.HEA, factor: -0.0015 }],
         },
       },
     ],
     conditions: [
       { type: 'species', speciesIds: ['african-elephant'] },
-      { type: 'season', seasons: ['winter', 'autumn'] },
+      // The long dry season (Jun-Oct); a severe drought comes every few years
+      { type: 'season', seasons: ['summer', 'autumn'] },
     ],
     weight: 12,
-    cooldown: 6,
+    cooldown: 48,
     tags: ['environmental', 'drought', 'danger'],
     footnote: 'Drought is a major cause of elephant mortality. During severe droughts in Kenya and Tanzania, elephant mortality rates can spike to 10-20% in a single season.',
+  },
+
+  // ══════════════════════════════════════════════
+  //  HERD PACE (why cows stay smaller than bulls)
+  // ══════════════════════════════════════════════
+
+  // Cows live in family herds that move and halt for the youngest calves, and
+  // carry or nurse a calf most of their adult lives; bulls feed alone or with
+  // other bulls and keep growing into their 40s. Weight here follows food
+  // alone, the same for both sexes, so this event is what holds a cow near
+  // her healthy 6000 lb: it costs weight only while she is above it.
+  {
+    id: 'elephant-herd-pace',
+    type: 'passive',
+    // Exempt from the engine's novelty damping, so it keeps up with the rains
+    category: 'reproduction',
+    narrativeText:
+      'The family moves at the pace of its smallest calf. You feed in snatches at every halt, then walk on with the herd before your belly is full.',
+    statEffects: [
+      { stat: StatId.HOM, amount: 3, label: '+HOM' },
+    ],
+    consequences: [
+      { type: 'modify_weight', amount: -200 },
+    ],
+    conditions: [
+      { type: 'species', speciesIds: ['african-elephant'] },
+      { type: 'sex', sex: 'female' },
+      { type: 'weight_above', threshold: 6100 },
+    ],
+    weight: 40,
+    cooldown: 1,
+    tags: ['social', 'herd'],
   },
 ];

@@ -215,7 +215,7 @@ export const ACHIEVEMENTS: AchievementDefinition[] = [
   {
     id: 'octopus-full-cycle',
     name: 'Eight Arms, One Purpose',
-    description: 'Complete the full octopus lifecycle: mate and lay eggs.',
+    description: 'Complete the octopus life cycle: mate, and as a female, lay your eggs.',
     checkOn: 'both',
     species: 'common-octopus',
     check: (s) => s.animal.flags.has('eggs-laid'),
@@ -309,7 +309,7 @@ export const ACHIEVEMENTS: AchievementDefinition[] = [
   {
     id: 'figwasp-full-cycle',
     name: 'The Mutualism',
-    description: 'Lay eggs in a new fig to complete the cycle.',
+    description: 'Complete the cycle: lay eggs in a new fig, or as a male, mate and open the way out for the females.',
     checkOn: 'both',
     species: 'fig-wasp',
     check: (s) => s.animal.flags.has('eggs-laid'),

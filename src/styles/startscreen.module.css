@@ -83,6 +83,24 @@
   margin: 8px 0 6px;
 }
 
+.checkboxLabel {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 8px 0 12px;
+  cursor: pointer;
+}
+
+.checkboxLabel input {
+  margin-top: 3px;
+}
+
+.checkboxHint {
+  display: block;
+  color: var(--color-text-muted);
+  font-size: 0.8rem;
+}
+
 /* ── Section layout ── */
 
 .section {
@@ -116,9 +134,34 @@
   cursor: pointer;
 }
 
+/* Each card carries its species' accent (speciesAccents.ts); the chosen one shows it */
+.speciesButton {
+  --species-accent: var(--species-accent-light, var(--color-text));
+}
+
+[data-theme="dark"] .speciesButton {
+  --species-accent: var(--species-accent-dark, var(--color-text));
+}
+
 .speciesButton.selected {
-  border-color: var(--color-text);
+  border-color: var(--species-accent);
   background: var(--color-bar-bg);
+  box-shadow: inset 4px 0 0 var(--species-accent);
+}
+
+/* With a portrait (only when the art manifest has one) */
+.speciesButton.withPortrait {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.speciesPortrait {
+  width: 64px;
+  height: 64px;
+  flex-shrink: 0;
+  object-fit: cover;
+  border-radius: 4px;
 }
 
 .speciesButton:disabled {

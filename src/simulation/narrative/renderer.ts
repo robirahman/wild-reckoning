@@ -3,12 +3,21 @@ import type {
   NarrativeContext,
   NarrativeBodyEffect,
   DebriefingEntry,
+  EntityArchetype,
 } from './types';
-import { describeEntity, describeEntityClinical } from './perspective';
+import { describeEntityClinical } from './perspective';
 
 // ── Template imports ──
 import { pickZonePain, describeCapabilityImpairment } from './templates/injury';
-import { pickDetection, CANID_DETECTIONS, FELID_DETECTIONS, HUMAN_DETECTIONS } from './templates/predator';
+import { pickDetection, CANID_DETECTIONS, FELID_DETECTIONS, HUMAN_DETECTIONS, type DetectionOpening } from './templates/predator';
+import {
+  CONSPECIFIC_DETECTIONS,
+  VEHICLE_DETECTIONS,
+  TERRAIN_DETECTIONS,
+  WEATHER_DETECTIONS,
+  UNKNOWN_DETECTIONS,
+  GENERIC_DETECTIONS,
+} from './templates/detection';
 
 // ══════════════════════════════════════════════════
 //  ANIMAL-PERSPECTIVE RENDERER
@@ -21,13 +30,13 @@ import { pickDetection, CANID_DETECTIONS, FELID_DETECTIONS, HUMAN_DETECTIONS } f
  */
 export function renderAnimalPerspective(
   ctx: NarrativeContext,
-  wisdomLevel: number,
+  _wisdomLevel: number,
   rng: Rng,
 ): string {
   const parts: string[] = [];
 
   // 1. Opening: entity detection or atmospheric setup
-  const opening = composeOpening(ctx, wisdomLevel, rng);
+  const opening = composeOpening(ctx, rng);
   if (opening) parts.push(opening);
 
   // 2. Action sequence: chronological actions from the event
@@ -52,7 +61,7 @@ export function renderAnimalPerspective(
 
 /**
  * Render a NarrativeContext into clinical text for the game-over debriefing.
- * From simulation_refactor.md: "a 'debriefing' at the end that re-runs through
+ * From docs/notes/simulation-refactor.md: "a 'debriefing' at the end that re-runs through
  * the events of the animal's life in the way we would conceptualize them"
  */
 export function renderDebriefing(ctx: NarrativeContext): string {
@@ -126,38 +135,32 @@ export function toDebriefingEntry(
 //  COMPOSITION HELPERS
 // ══════════════════════════════════════════════════
 
+/**
+ * How the animal first notices each kind of entity, by what its senses pick
+ * up. An entity's actualIdentity ("single fragile fawn, poor viability",
+ * "a golden eagle targeting a fawn") is a label for the debriefing and never
+ * appears in play, whatever the animal's WIS.
+ */
+const DETECTIONS: Record<EntityArchetype, DetectionOpening[]> = {
+  'predator-canid': CANID_DETECTIONS,
+  'predator-felid': FELID_DETECTIONS,
+  'predator-human': HUMAN_DETECTIONS,
+  conspecific: CONSPECIFIC_DETECTIONS,
+  vehicle: VEHICLE_DETECTIONS,
+  terrain: TERRAIN_DETECTIONS,
+  weather: WEATHER_DETECTIONS,
+  unknown: UNKNOWN_DETECTIONS,
+};
+
 function composeOpening(
   ctx: NarrativeContext,
-  wisdomLevel: number,
   rng: Rng,
 ): string | undefined {
-  // If there are entities, describe the primary one
+  // If there are entities, describe how the animal senses the primary one
   if (ctx.entities.length > 0) {
     const primary = ctx.entities[0];
-    const name = describeEntity(primary, wisdomLevel);
-
-    // For predators, use detection pools if available
-    if (primary.archetype === 'predator-canid') {
-      const detection = pickDetection(
-        CANID_DETECTIONS, rng, primary.primarySense, ctx.environment.timeOfDay,
-      );
-      return detection.text;
-    }
-    if (primary.archetype === 'predator-felid') {
-      const detection = pickDetection(
-        FELID_DETECTIONS, rng, primary.primarySense, ctx.environment.timeOfDay,
-      );
-      return detection.text;
-    }
-    if (primary.archetype === 'predator-human') {
-      const detection = pickDetection(
-        HUMAN_DETECTIONS, rng, primary.primarySense, ctx.environment.timeOfDay,
-      );
-      return detection.text;
-    }
-
-    // Default: describe the entity directly
-    return `A scent. ${name}, close.`;
+    const pool = DETECTIONS[primary.archetype] ?? GENERIC_DETECTIONS;
+    return pickDetection(pool, rng, primary.primarySense, ctx.environment.timeOfDay).text;
   }
 
   // No entities: use atmospheric detail
