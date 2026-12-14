@@ -15,7 +15,9 @@ export const CHINOOK_SALMON_CONFIG: SpeciesConfig = {
   startingAge: {
     'hatchery-raised': 18,
     'wild-spawned': 12,
-    'transplanted-stock': 24,
+    // Trucked as a smolt three months ago; starting at 24 left only 15 months
+    // at sea before the first return, doubling its odds over the other stocks
+    'transplanted-stock': 18,
   },
   baseStats: {
     [StatId.IMM]: 40,
@@ -52,11 +54,11 @@ export const CHINOOK_SALMON_CONFIG: SpeciesConfig = {
   activityByMonth: { January: 'quiet', February: 'quiet', August: 'busy', September: 'busy', October: 'busy' },
 
   predationVulnerability: {
-    injuryProbIncrease: 0.08,
-    parasiteProbIncrease: 0.05,
+    injuryProbIncrease: 0.04,
+    parasiteProbIncrease: 0.03,
     underweightFactor: 0.005,
     underweightThreshold: 12,
-    deathChanceMin: 0.02,
+    deathChanceMin: 0.01,
     deathChanceMax: 0.85,
   },
 
@@ -84,12 +86,18 @@ export const CHINOOK_SALMON_CONFIG: SpeciesConfig = {
   reproduction: {
     type: 'semelparous',
     spawningMinAge: 42,  // Real chinook spawn at 3-7 years; min 3.5yr
-    spawningSeasons: ['autumn'],  // Peak spawning is late summer/autumn
+    // Chinook spawn only in gravel after the upstream run (finding a redd, then
+    // the spawning event). No season allows the engine's random spawn, which
+    // would otherwise let a fish spawn at sea without facing the river.
+    spawningSeasons: [],
     baseEggCount: 4000,
     eggCountHeaFactor: 30,
     eggCountWeightFactor: 100,
-    eggSurvivalBase: 0.0002,  // ~2-3 survivors from ~12K eggs (real: ~0.1-0.3% survival)
-    eggSurvivalWisFactor: 0.000005,
+    // Offspring counted are those expected to return and spawn themselves: about
+    // 2 per spawner (stable run) from ~10-18K eggs, i.e. ~0.015% egg-to-spawner
+    // survival; the redd (nest-quality flags) moves it from half to 1.5x.
+    eggSurvivalBase: 0.00013,
+    eggSurvivalWisFactor: 0.0000021,
     spawningMigrationFlag: 'spawning-migration-begun',
     spawningGroundsFlag: 'reached-spawning-grounds',
     spawningCompleteFlag: 'spawning-complete',

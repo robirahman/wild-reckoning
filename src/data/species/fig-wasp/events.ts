@@ -29,7 +29,7 @@ export const FIG_WASP_EVENTS: GameEvent[] = [
           { stat: StatId.HOM, amount: 5, label: '+HOM' },
         ],
         consequences: [
-          { type: 'modify_weight', amount: 0.000000008 },
+          { type: 'modify_weight', amount: 20 },
         ],
         revocable: false,
         style: 'default',
@@ -44,7 +44,7 @@ export const FIG_WASP_EVENTS: GameEvent[] = [
           { stat: StatId.WIS, amount: 2, label: '+WIS' },
         ],
         consequences: [
-          { type: 'modify_weight', amount: 0.000000004 },
+          { type: 'modify_weight', amount: 10 },
         ],
         revocable: false,
         style: 'default',
@@ -97,7 +97,7 @@ export const FIG_WASP_EVENTS: GameEvent[] = [
       { type: 'no_flag', flag: 'emerged-from-gall' },
       { type: 'age_range', max: 2 },
     ],
-    weight: 8,
+    weight: 2,
     cooldown: 6,
     tags: ['health', 'parasite', 'nematode'],
     footnote: 'Parasitodiplogaster nematodes are phoretic on fig wasps. They ride inside the foundress wasp into the fig, then parasitize her offspring. Some species have co-speciated with their fig wasp hosts for tens of millions of years.',
@@ -113,7 +113,7 @@ export const FIG_WASP_EVENTS: GameEvent[] = [
       { stat: StatId.HOM, amount: -4, label: '-HOM' },
     ],
     consequences: [
-      { type: 'modify_weight', amount: 0.000000005 },
+      { type: 'modify_weight', amount: 12 },
     ],
     conditions: [
       { type: 'species', speciesIds: ['fig-wasp'] },
@@ -131,7 +131,7 @@ export const FIG_WASP_EVENTS: GameEvent[] = [
 
   {
     id: 'figwasp-pupation-begins',
-    type: 'passive',
+    type: 'active',
     category: 'health',
     narrativeText: 'Your body stiffens. The skin splits. Beneath it, new structures take shape in the darkness of the gall. You cannot move.',
     statEffects: [
@@ -148,7 +148,7 @@ export const FIG_WASP_EVENTS: GameEvent[] = [
       { type: 'no_flag', flag: 'emerged-from-gall' },
     ],
     weight: 25,
-    cooldown: 99,
+    cooldown: 4,
     tags: ['health', 'metamorphosis', 'lifecycle'],
     footnote: 'Like all holometabolous insects, fig wasps undergo complete metamorphosis, a radical restructuring of the body inside a pupal case. The larval tissues are broken down by digestive enzymes and rebuilt from clusters of undifferentiated cells called imaginal discs.',
   },
@@ -182,7 +182,7 @@ export const FIG_WASP_EVENTS: GameEvent[] = [
 
   {
     id: 'figwasp-male-emergence',
-    type: 'passive',
+    type: 'active',
     category: 'health',
     narrativeText: 'You chew through the gall wall into the dark interior of the fig. No light. No wings. Your compound eyes register nothing. But your mandibles are massive, and the chemical signals around you are dense with information.',
     statEffects: [
@@ -197,10 +197,9 @@ export const FIG_WASP_EVENTS: GameEvent[] = [
       { type: 'species', speciesIds: ['fig-wasp'] },
       { type: 'sex', sex: 'male' },
       { type: 'has_flag', flag: 'is-pupa' },
-      { type: 'age_range', min: 2 },
     ],
     weight: 30,
-    cooldown: 99,
+    cooldown: 4,
     tags: ['lifecycle', 'emergence', 'male'],
     footnote: 'Male fig wasps are among the most morphologically derived insects on Earth. They are wingless, eyeless (or nearly so), and heavily sclerotized with enlarged mandibles. They never leave the fig in which they were born.',
   },
@@ -263,7 +262,7 @@ export const FIG_WASP_EVENTS: GameEvent[] = [
 
   {
     id: 'figwasp-male-mating',
-    type: 'passive',
+    type: 'active',
     category: 'reproduction',
     narrativeText: 'You locate a gall containing a female. You chew a small hole through the wall and extend your aedeagus through the opening. The act is brief.',
     statEffects: [
@@ -280,7 +279,7 @@ export const FIG_WASP_EVENTS: GameEvent[] = [
       { type: 'no_flag', flag: 'mated-in-fig' },
     ],
     weight: 20,
-    cooldown: 99,
+    cooldown: 4,
     tags: ['reproduction', 'mating', 'male'],
   },
 
@@ -304,6 +303,8 @@ export const FIG_WASP_EVENTS: GameEvent[] = [
         ],
         consequences: [
           { type: 'set_flag', flag: 'tunnel-chewed' },
+          // More of his mates get out
+          { type: 'set_flag', flag: 'nest-quality-prime' },
         ],
         revocable: false,
         style: 'danger',
@@ -333,30 +334,32 @@ export const FIG_WASP_EVENTS: GameEvent[] = [
       { type: 'species', speciesIds: ['fig-wasp'] },
       { type: 'sex', sex: 'male' },
       { type: 'has_flag', flag: 'mated-in-fig' },
+      { type: 'no_flag', flag: 'tunnel-chewed' },
     ],
     weight: 22,
-    cooldown: 99,
+    cooldown: 4,
     tags: ['social', 'sacrifice', 'male', 'tunnel'],
     footnote: 'Male fig wasps chew exit tunnels cooperatively. Multiple males may work on the same tunnel. The males gain no direct benefit from the tunnel, as they die inside the fig regardless. The tunnel enables the females to escape and disperse.',
   },
 
   {
     id: 'figwasp-male-death-in-fig',
-    type: 'passive',
+    type: 'active',
     category: 'health',
     narrativeText: 'You cannot feed. You cannot fly. You cannot leave. Your body is failing inside the fig that grew you. The females are gone.',
     statEffects: [],
     consequences: [
+      // The females he mated have left through the tunnel: his offspring are counted now
+      { type: 'spawn' },
       { type: 'death', cause: 'Died inside the natal fig. No wings, no eyes, no way out.' },
     ],
     conditions: [
       { type: 'species', speciesIds: ['fig-wasp'] },
       { type: 'sex', sex: 'male' },
       { type: 'has_flag', flag: 'tunnel-chewed' },
-      { type: 'age_range', min: 3 },
     ],
     weight: 30,
-    cooldown: 99,
+    cooldown: 4,
     tags: ['lifecycle', 'death', 'male'],
   },
 
@@ -366,7 +369,7 @@ export const FIG_WASP_EVENTS: GameEvent[] = [
 
   {
     id: 'figwasp-female-emergence',
-    type: 'passive',
+    type: 'active',
     category: 'health',
     narrativeText: 'You chew through the gall wall. Dim light filters through the fig. You have wings, folded tight. You have compound eyes. You have antennae tuned to fig volatiles. Males move through the darkness around you.',
     statEffects: [
@@ -380,16 +383,15 @@ export const FIG_WASP_EVENTS: GameEvent[] = [
       { type: 'species', speciesIds: ['fig-wasp'] },
       { type: 'sex', sex: 'female' },
       { type: 'has_flag', flag: 'is-pupa' },
-      { type: 'age_range', min: 2 },
     ],
     weight: 30,
-    cooldown: 99,
+    cooldown: 4,
     tags: ['lifecycle', 'emergence', 'female'],
   },
 
   {
     id: 'figwasp-female-mated-in-gall',
-    type: 'passive',
+    type: 'active',
     category: 'reproduction',
     narrativeText: 'A small hole appears in your gall wall. Brief intrusion, then it is over. You carry sperm now, stored in the spermatheca.',
     statEffects: [
@@ -405,7 +407,7 @@ export const FIG_WASP_EVENTS: GameEvent[] = [
       { type: 'no_flag', flag: 'mated-in-fig' },
     ],
     weight: 22,
-    cooldown: 99,
+    cooldown: 4,
     tags: ['reproduction', 'mating', 'female'],
   },
 
@@ -428,7 +430,7 @@ export const FIG_WASP_EVENTS: GameEvent[] = [
         ],
         consequences: [
           { type: 'set_flag', flag: 'pollen-collected' },
-          { type: 'modify_weight', amount: 0.000000002 },
+          { type: 'modify_weight', amount: 5 },
         ],
         revocable: false,
         style: 'default',
@@ -455,7 +457,7 @@ export const FIG_WASP_EVENTS: GameEvent[] = [
       { type: 'no_flag', flag: 'pollen-collected' },
     ],
     weight: 20,
-    cooldown: 99,
+    cooldown: 4,
     tags: ['foraging', 'pollination', 'female', 'mutualism'],
     footnote: 'Fig wasps are active pollinators. Unlike most insect pollinators that transfer pollen passively on their bodies, fig wasps have evolved specialized structures (corbiculae) to deliberately collect and transport pollen. This is thought to be an adaptation driven by the enclosed structure of the fig, where passive pollen transfer is impossible.',
   },
@@ -512,13 +514,13 @@ export const FIG_WASP_EVENTS: GameEvent[] = [
       { type: 'no_flag', flag: 'exited-fig' },
     ],
     weight: 25,
-    cooldown: 99,
+    cooldown: 4,
     tags: ['migration', 'lifecycle', 'female', 'tunnel'],
   },
 
   {
     id: 'figwasp-wind-dispersal',
-    type: 'passive',
+    type: 'active',
     category: 'environmental',
     narrativeText: 'A gust catches you. You are so small the air does what it likes with you. The wind carries you away from the tree you hatched in, to wherever it is going.',
     statEffects: [
@@ -526,7 +528,7 @@ export const FIG_WASP_EVENTS: GameEvent[] = [
       { stat: StatId.NOV, amount: 4, label: '+NOV' },
     ],
     consequences: [
-      { type: 'modify_weight', amount: -0.000000002 },
+      { type: 'modify_weight', amount: -10 },
     ],
     conditions: [
       { type: 'species', speciesIds: ['fig-wasp'] },
@@ -555,7 +557,10 @@ export const FIG_WASP_EVENTS: GameEvent[] = [
           { stat: StatId.NOV, amount: -3, label: '-NOV' },
           { stat: StatId.WIS, amount: 3, label: '+WIS' },
         ],
-        consequences: [],
+        consequences: [
+          // Tracking a receptive tree's plume is how a foundress finds her fig
+          { type: 'set_flag', flag: 'on-fig-scent' },
+        ],
         revocable: false,
         style: 'default',
       },
@@ -569,7 +574,7 @@ export const FIG_WASP_EVENTS: GameEvent[] = [
           { stat: StatId.ADV, amount: 3, label: '+ADV' },
         ],
         consequences: [
-          { type: 'modify_weight', amount: -0.000000003 },
+          { type: 'modify_weight', amount: -10 },
         ],
         revocable: false,
         style: 'default',
@@ -580,8 +585,10 @@ export const FIG_WASP_EVENTS: GameEvent[] = [
       { type: 'sex', sex: 'female' },
       { type: 'has_flag', flag: 'exited-fig' },
       { type: 'no_flag', flag: 'entered-new-fig' },
+      { type: 'no_flag', flag: 'on-fig-scent' },
     ],
-    weight: 16,
+    // Few trees are receptive while a wasp is alive: most never meet a plume
+    weight: 0.5,
     cooldown: 3,
     tags: ['foraging', 'navigation', 'scent', 'female'],
     footnote: 'Fig wasps can detect the volatile chemical signals of receptive figs from several kilometers away. The composition of these volatiles is species-specific, ensuring that each fig species attracts only its own pollinator. This chemical specificity is a key mechanism maintaining the one-to-one mutualism.',
@@ -605,7 +612,7 @@ export const FIG_WASP_EVENTS: GameEvent[] = [
           { stat: StatId.HOM, amount: 4, label: '+HOM' },
         ],
         consequences: [
-          { type: 'modify_weight', amount: -0.000000002 },
+          { type: 'modify_weight', amount: -5 },
         ],
         revocable: false,
         style: 'default',
@@ -635,7 +642,7 @@ export const FIG_WASP_EVENTS: GameEvent[] = [
       { type: 'no_flag', flag: 'entered-new-fig' },
     ],
     weight: 10,
-    cooldown: 3,
+    cooldown: 1,
     tags: ['predator', 'spider', 'danger', 'flight'],
   },
 
@@ -703,7 +710,7 @@ export const FIG_WASP_EVENTS: GameEvent[] = [
           { stat: StatId.HOM, amount: 3, label: '+HOM' },
         ],
         consequences: [
-          { type: 'modify_weight', amount: -0.000000001 },
+          { type: 'modify_weight', amount: -3 },
         ],
         revocable: false,
         style: 'default',
@@ -716,7 +723,7 @@ export const FIG_WASP_EVENTS: GameEvent[] = [
       { type: 'no_flag', flag: 'entered-new-fig' },
     ],
     weight: 10,
-    cooldown: 4,
+    cooldown: 1,
     tags: ['predator', 'ant', 'danger'],
   },
 
@@ -754,7 +761,7 @@ export const FIG_WASP_EVENTS: GameEvent[] = [
           { stat: StatId.WIS, amount: 3, label: '+WIS' },
         ],
         consequences: [
-          { type: 'modify_weight', amount: -0.000000003 },
+          { type: 'modify_weight', amount: -8 },
         ],
         revocable: false,
         style: 'default',
@@ -766,8 +773,8 @@ export const FIG_WASP_EVENTS: GameEvent[] = [
       { type: 'has_flag', flag: 'exited-fig' },
       { type: 'no_flag', flag: 'entered-new-fig' },
     ],
-    weight: 8,
-    cooldown: 99,
+    weight: 0.25,
+    cooldown: 8,
     tags: ['foraging', 'danger', 'wrong-host'],
     footnote: 'The fig-fig wasp mutualism is highly species-specific: each of the ~750 fig species is typically pollinated by only one or a few wasp species. Wasps that enter the wrong fig species waste their reproductive effort. They cannot successfully oviposit, and their pollination effort is wasted.',
   },
@@ -810,7 +817,7 @@ export const FIG_WASP_EVENTS: GameEvent[] = [
           { stat: StatId.ADV, amount: 5, label: '+ADV' },
         ],
         consequences: [
-          { type: 'modify_weight', amount: -0.000000004 },
+          { type: 'modify_weight', amount: -10 },
         ],
         revocable: false,
         style: 'default',
@@ -821,9 +828,10 @@ export const FIG_WASP_EVENTS: GameEvent[] = [
       { type: 'sex', sex: 'female' },
       { type: 'has_flag', flag: 'exited-fig' },
       { type: 'no_flag', flag: 'entered-new-fig' },
+      { type: 'has_flag', flag: 'on-fig-scent' },
     ],
-    weight: 22,
-    cooldown: 99,
+    weight: 12,
+    cooldown: 2,
     tags: ['migration', 'lifecycle', 'ostiole', 'female'],
     footnote: 'The ostiole passage is so traumatic that foundress wasps routinely lose their wings, antennae tips, and parts of their legs. The fig has evolved this narrow entrance as a quality filter: only healthy, well-developed wasps can successfully enter. This is a form of natural selection mediated by architecture.',
   },
@@ -846,6 +854,8 @@ export const FIG_WASP_EVENTS: GameEvent[] = [
         ],
         consequences: [
           { type: 'set_flag', flag: 'pollinating-fig' },
+          // Trees keep well-pollinated figs and drop poorly pollinated ones
+          { type: 'set_flag', flag: 'nest-quality-prime' },
         ],
         revocable: false,
         style: 'default',
@@ -860,6 +870,7 @@ export const FIG_WASP_EVENTS: GameEvent[] = [
         ],
         consequences: [
           { type: 'set_flag', flag: 'pollinating-fig' },
+          { type: 'set_flag', flag: 'nest-quality-poor' },
         ],
         revocable: false,
         style: 'default',
@@ -872,7 +883,7 @@ export const FIG_WASP_EVENTS: GameEvent[] = [
       { type: 'no_flag', flag: 'pollinating-fig' },
     ],
     weight: 22,
-    cooldown: 99,
+    cooldown: 4,
     tags: ['foraging', 'pollination', 'mutualism', 'female'],
     footnote: 'The conflict between the fig and its pollinator is a classic example of mutualism with competing interests. The fig "wants" maximum pollination and minimum seed destruction by wasp larvae. The wasp "wants" maximum egg-laying and minimum pollination effort. The fig constrains cheating by having some flowers with styles too long for the wasp\'s ovipositor. These can only be pollinated, never parasitized.',
   },
@@ -897,7 +908,7 @@ export const FIG_WASP_EVENTS: GameEvent[] = [
       { type: 'no_flag', flag: 'eggs-laid' },
     ],
     weight: 25,
-    cooldown: 99,
+    cooldown: 4,
     tags: ['reproduction', 'egg-laying', 'female', 'lifecycle'],
   },
 
@@ -920,7 +931,7 @@ export const FIG_WASP_EVENTS: GameEvent[] = [
       { type: 'has_flag', flag: 'entered-new-fig' },
     ],
     weight: 12,
-    cooldown: 99,
+    cooldown: 4,
     tags: ['predator', 'parasitoid', 'cheater'],
     footnote: 'Non-pollinating fig wasps (NPFWs) are a diverse group of insects that exploit the fig-pollinator mutualism. Some are parasitoids of pollinator larvae; others are gallers that compete for ovules without pollinating. NPFWs can outnumber pollinators in many fig species, and their impact on the mutualism is a major area of ecological research.',
   },
@@ -938,10 +949,9 @@ export const FIG_WASP_EVENTS: GameEvent[] = [
       { type: 'species', speciesIds: ['fig-wasp'] },
       { type: 'sex', sex: 'female' },
       { type: 'has_flag', flag: 'eggs-laid' },
-      { type: 'age_range', min: 3 },
     ],
     weight: 30,
-    cooldown: 99,
+    cooldown: 4,
     tags: ['lifecycle', 'death', 'female'],
   },
 
@@ -961,7 +971,7 @@ export const FIG_WASP_EVENTS: GameEvent[] = [
     subEvents: [
       {
         eventId: 'figwasp-hurricane-death',
-        chance: 0.12,
+        chance: 0.02,
         narrativeText: 'Your fig tears free and falls. The impact splits the syconium.',
         statEffects: [],
         consequences: [
@@ -972,8 +982,10 @@ export const FIG_WASP_EVENTS: GameEvent[] = [
     conditions: [
       { type: 'species', speciesIds: ['fig-wasp'] },
       { type: 'season', seasons: ['summer', 'autumn'] },
+      // Only ripe figs tear loose: the natal fig, before the females leave it
+      { type: 'no_flag', flag: 'exited-fig' },
     ],
-    weight: 7,
+    weight: 2,
     cooldown: 6,
     tags: ['environmental', 'storm', 'danger'],
   },
@@ -993,9 +1005,12 @@ export const FIG_WASP_EVENTS: GameEvent[] = [
       { type: 'species', speciesIds: ['fig-wasp'] },
       { type: 'no_parasite', parasiteId: 'parasitoid-wasp' },
       { type: 'no_flag', flag: 'exited-fig' },
+      // Parasitoids lay into galls that still hold a larva
+      { type: 'no_flag', flag: 'is-pupa' },
+      { type: 'no_flag', flag: 'emerged-from-gall' },
       { type: 'age_range', max: 2 },
     ],
-    weight: 7,
+    weight: 2,
     cooldown: 6,
     tags: ['health', 'parasite', 'parasitoid'],
   },
