@@ -112,6 +112,9 @@ export function createSeasonalBrowseTrigger(config: SeasonalBrowseConfig): Simul
 
 // ── Risky Foraging Factory ──
 
+/** The scenario each risky-foraging event resolved with, keyed by that turn's context */
+const chosenScenario = new WeakMap<object, number>();
+
 export function createRiskyForagingTrigger(config: RiskyForagingConfig): SimulationTrigger {
   return {
     id: config.id,
@@ -140,16 +143,20 @@ export function createRiskyForagingTrigger(config: RiskyForagingConfig): Simulat
     },
 
     resolve(ctx) {
+      // One scenario per event: the text and the choices must describe the same place
       const scenarioIndex = ctx.rng.int(0, config.scenarios.length - 1);
+      chosenScenario.set(ctx, scenarioIndex);
       const scenario = config.scenarios[scenarioIndex](ctx);
       const env = buildEnvironment(ctx);
       const fragCtx = toFragmentContext(env);
 
-      // Use contextual narrative pool with scenario.narrativeText as fallback
-      const narrativeText =
-        RISKY_FORAGING_NARRATIVES.length > 0
-          ? pickContextualText(RISKY_FORAGING_NARRATIVES, fragCtx, ctx.rng)
-          : scenario.narrativeText;
+      // Text written for this scenario, matched to season and terrain where possible
+      const pool = RISKY_FORAGING_NARRATIVES.filter((f) =>
+        Array.isArray(f.scenario) ? f.scenario.includes(scenario.id) : f.scenario === scenario.id,
+      );
+      const narrativeText = pool.length > 0
+        ? pickContextualText(pool, fragCtx, ctx.rng)
+        : scenario.narrativeText;
 
       return {
         harmEvents: [],
@@ -171,13 +178,15 @@ export function createRiskyForagingTrigger(config: RiskyForagingConfig): Simulat
     },
 
     getChoices(ctx) {
-      // Use the same random selection as resolve by seeding from the same state
-      const scenarioIndex = ctx.rng.int(0, config.scenarios.length - 1);
+      // The scenario resolve() chose for this event
+      const scenarioIndex = chosenScenario.get(ctx) ?? ctx.rng.int(0, config.scenarios.length - 1);
       const scenario = config.scenarios[scenarioIndex](ctx);
       return scenario.choices;
     },
   };
 }
+
+
 
 // ── Toxic Plant Factory ──
 
