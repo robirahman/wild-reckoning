@@ -1,30 +1,27 @@
-## Recently Completed (Phases 11-16)
+# Open work
 
-- [x] **Technical Refactoring** — Created `PhysiologySystem` to encapsulate engine logic, added `RegionalHealth` visualization, and prepared `GameFlag` types.
-- [x] **Store Modularization** — Fully migrated `gameStore.ts` to slices (`UISlice`, `GameSystemSlice`, `AnimalSlice`, `WorldSlice`, `TurnSlice`) using Zustand's slice pattern.
-- [x] **Strict GameFlag Union** — Replaced `string` fallback in `src/types/flags.ts` with a comprehensive union type covering all storyline and event flags.
-- [x] **Web Worker Integration** — Fully migrated `EventGenerator` logic to `EventWorker` for off-thread event generation, reducing UI stutter during turn transitions.
-- [x] **Physiology System Integration** — Integrated `PhysiologySystem` into the core turn loop to handle metabolism, stress, and nutrient decay in a decoupled manner.
-- [x] **Journal Synthesis** — Added cohesive journal entry generation in `TurnResultsScreen` to summarize the turn's narrative outcome.
+## Needs a design decision
 
-## Gameplay Depth
+- **Eusocial grading.** Honeybee workers are sterile, so their fitness is always 0 and the A–F scale says little about a worker's life. Scoring a worker by what she contributes to the colony (brood raised, nectar and pollen brought in, defence) needs a design. The bee's current scoring is deliberately unchanged.
+- **Real-world reproductive-success distributions.** A per-species, per-sex distribution of lifetime reproductive success from field studies (not from playthroughs) would let the death screen say where a life falls among real animals, alongside the letter grade. It needs a literature search for each species and sex.
 
-- [x] **More events per species** — Double the event count for each species (~18→36+). Add event chaining where surviving one event can trigger follow-up events in subsequent turns.
-- [x] **Seasonal weight/food economy** — Implement a reliable seasonal food cycle where winter drains weight consistently and summer restores it. 
-- [x] **Migration system for deer** — Make the migration choice event functional: moving to a winter yard changes the region and unlocks winter-specific events.
-- [x] **Aging progression** — Add age-gated event pools and stat modifiers. 
+## Simulation and balance
 
-## Narrative & Atmosphere
+- **Stress read as strength.** STR is "total stress, lower is better", but the mating contest (`computeBuckWinProbability`) and four arctic tern events treat a high value as an advantage.
+- **HOM** (homeostatic strain) is read almost nowhere; it is a gauge, not a mechanic. The physiology model's hypothermia counter is never read.
+- **Injuries.** The severity levels' `statEffects` and `worseningChance` are never applied: an injury matters through its count (predator odds, fights) and its healing time, and every unrested injury worsens at a flat 10% a turn. No choice lets the animal rest an injury.
+- **Ecosystem links** (`src/data/ecosystem.ts`) name regions that do not exist (`northern-forest`, `great-lakes-forest`, `appalachian-forest`, `amboseli-basin`, `hudson-bay-coast`, `arctic-sea-ice`, `caribbean-reef`, `atlantic-coast`, `pacific-northwest-river`), so predator–prey population cycles never run where the deer, wolf, polar bear, salmon and turtle live. Predator encounter rates read those populations, so fixing the ids changes balance and needs a recalibration.
+- **Simulation events carry only template tags** (`foraging`, `predator`, ...), not the situation's (`winter`, `wolf`), which limits tag-based art, journal lines and behaviour settings.
+- **Unused content.** Many parasites and injuries are defined but never added by any event (listed in docs/ARTWORK_PLAN.md, data note 10). The gray wolf's bundle includes the deer's parasites and antler injuries. Region `parasitePrevalence` is never read and names an undefined `lung-fluke`.
 
-- [x] **Persistent NPCs** — Track named herd members, a recurring rival buck, a specific wolf pack. Reference NPCs by name in events via template variables. 
-- [x] **Multi-turn storylines** — Event chains that span multiple turns: drought arcs, poacher camp arcs, herd leadership arcs. 
-- [x] **Illustrations** — Infrastructure for event illustrations by category and tags. Image picker integrated into event resolution. 
+## Engineering
 
-## UI/UX
+- **Code-split species data.** The main bundle is about 420 KB gzipped, a third of it species data. Loading a species' events and config on demand needs an async species registry.
+- **Worker type check.** `worker/` type-checks with Cloudflare's types only, so shared code that touches `localStorage` and `import.meta.env` fails `tsc -p worker`; the worker itself builds and runs.
 
-- [x] **Choice outcome clarity** — Turn results screen between turns showing per-event outcomes, narrative results, stat effect badges, and health narratives.
-- [x] **Stat trend indicators** — Trend arrows next to each stat showing whether it's rising, falling, or stable.
-- [x] **Event history log** — Slide-out panel showing past turns in reverse chronological order. 
-- [x] **Tooltips on stats** — Hover tooltip showing full name, description, polarity, and all active modifiers.
-- [x] **Tutorial / first-turn guidance** — 4-step tutorial overlay on first game explaining core mechanics. 
-- [x] **Mobile layout** — Responsive at 768px and 480px breakpoints. 
+## Done (earlier phases)
+
+- Store split into slices; strict `GameFlag` union; event generation off the main thread; physiology system in the turn loop; journal synthesis.
+- Twice the events per species, with chains; seasonal food economy; deer migration to a winter yard; age-gated events.
+- Persistent named NPCs; multi-turn storylines; illustration infrastructure.
+- Turn results screen; stat trends and tooltips; event history; tutorial; mobile layout.
