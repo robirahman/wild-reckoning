@@ -8,7 +8,10 @@ export const FIG_WASP_CONFIG: SpeciesConfig = {
   description:
     'A creature so small it is invisible to most of the world, performing an obligate mutualism 80 million years old. Without you, the strangler fig cannot reproduce. Without the fig, you cannot exist. Your entire adult life lasts less than 48 hours. In that time, you must find a fig, enter it, pollinate it, lay your eggs, and die. You are not just an insect. You are a key that fits exactly one lock in the living world.',
   diet: 'herbivore',
-  massType: 'micro',
+  // No massType: the 'micro' class adds a fixed 0.000001 lb per turn of node,
+  // weather and cover effects, 25 times this wasp's whole body. Without it the
+  // engine scales those effects to body weight, as for the other small species,
+  // and modify_weight amounts in events.ts are percentages of current weight.
   defaultRegion: 'florida-fig-hammock',
   defaultRegionDisplayName: 'Florida Tropical Hammock',
 
@@ -61,12 +64,12 @@ export const FIG_WASP_CONFIG: SpeciesConfig = {
 
   seasonalWeight: {
     // Adults don't eat; they burn finite larval fat reserves each turn (6 hours).
-    // Starting weight ~0.000000040, starvation at 0.000000008.
-    // Budget: 0.000000032 lbs of reserves ÷ ~8 turns = ~0.000000004/turn burn.
-    spring: -0.000000004,
-    summer: -0.000000004,
-    autumn: -0.000000004,
-    winter: -0.000000005,
+    // Starting weight ~0.000000040, starvation at 0.000000008: about 12 turns
+    // (3 days) at rest. Searching flights, wind and detours cost more (events).
+    spring: -0.0000000025,
+    summer: -0.0000000025,
+    autumn: -0.0000000025,
+    winter: -0.000000003,
     foragingBonus: 0,
   },
 
@@ -113,7 +116,11 @@ export const FIG_WASP_CONFIG: SpeciesConfig = {
   reproduction: {
     type: 'semelparous',
     spawningMinAge: 1.0, // Adult
-    spawningSeasons: ['spring', 'summer', 'autumn', 'winter'],
+    // Figs fruit all year, but eggs are only laid inside a receptive fig
+    // (the egg-laying event) or credited when a male's mates leave the natal
+    // fig. No season allows the engine's random spawn, which would otherwise
+    // fire inside the natal gall from the first turn.
+    spawningSeasons: [],
     baseEggCount: 300,
     eggCountHeaFactor: 2,
     eggCountWeightFactor: 5000000000,

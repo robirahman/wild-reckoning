@@ -67,7 +67,7 @@ export const FIG_WASP_PARASITES: Record<string, ParasiteDefinition> = {
         ],
         secondaryEffects: [],
         turnDuration: { min: 2, max: 4 },
-        progressionChance: 0.30,
+        progressionChance: 0.15,
         remissionChance: 0.08,
       },
       {
@@ -80,7 +80,7 @@ export const FIG_WASP_PARASITES: Record<string, ParasiteDefinition> = {
         ],
         secondaryEffects: ['tissue consumption', 'progressive replacement'],
         turnDuration: { min: 1, max: 3 },
-        progressionChance: 0.25,
+        progressionChance: 0.15,
         remissionChance: 0.01,
       },
       {
