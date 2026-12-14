@@ -89,6 +89,8 @@ h1, h2, h3, h4 {
 button {
   font-family: var(--font-ui);
   cursor: pointer;
+  /* Buttons don't inherit text colour; without this they stay black in dark mode */
+  color: var(--color-text);
 }
 
 img {
