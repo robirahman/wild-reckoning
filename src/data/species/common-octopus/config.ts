@@ -126,8 +126,8 @@ export const COMMON_OCTOPUS_CONFIG: SpeciesConfig = {
     // Offspring counted are those expected to survive to spawn themselves: about
     // 2 per spawner from ~1M eggs counted here, i.e. ~0.0002% egg-to-adult
     // survival; den quality (nest-quality flags) moves it from half to 1.5x.
-    eggSurvivalBase: 0.000001,
-    eggSurvivalWisFactor: 0.000000015,
+    eggSurvivalBase: 0.0000012,
+    eggSurvivalWisFactor: 0.000000018,
     spawningMigrationFlag: 'den-search-begun',
     spawningGroundsFlag: 'brooding-den-found',
     spawningCompleteFlag: 'eggs-laid',

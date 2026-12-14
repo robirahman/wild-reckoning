@@ -316,7 +316,7 @@ export const COMMON_OCTOPUS_EVENTS: GameEvent[] = [
         revocable: false,
         style: 'default',
         deathChance: {
-          probability: 0.08,
+          probability: 0.10,
           cause: 'Caught in the open by a predator while stalking prey.',
           statModifiers: [{ stat: StatId.HEA, factor: -0.0005 }],
         },
@@ -496,7 +496,7 @@ export const COMMON_OCTOPUS_EVENTS: GameEvent[] = [
         revocable: false,
         style: 'default',
         deathChance: {
-          probability: 0.24,
+          probability: 0.30,
           cause: 'The moray detected you through the camouflage. Its jaws closed on your mantle.',
           statModifiers: [
             { stat: StatId.WIS, factor: -0.0005 },
@@ -549,7 +549,7 @@ export const COMMON_OCTOPUS_EVENTS: GameEvent[] = [
         revocable: false,
         style: 'default',
         deathChance: {
-          probability: 0.10,
+          probability: 0.13,
           cause: 'A dolphin reached into the den with its rostrum and pulled you out.',
           statModifiers: [{ stat: StatId.HEA, factor: -0.0005 }],
         },
@@ -567,7 +567,7 @@ export const COMMON_OCTOPUS_EVENTS: GameEvent[] = [
         revocable: false,
         style: 'danger',
         deathChance: {
-          probability: 0.20,
+          probability: 0.25,
           cause: 'A dolphin followed your ink trail across the open sand.',
           statModifiers: [{ stat: StatId.HEA, factor: -0.0005 }],
         },
@@ -641,7 +641,7 @@ export const COMMON_OCTOPUS_EVENTS: GameEvent[] = [
         revocable: false,
         style: 'default',
         deathChance: {
-          probability: 0.30,
+          probability: 0.38,
           cause: 'The grouper was faster. Its mouth engulfed you mid-jet.',
           statModifiers: [{ stat: StatId.HEA, factor: -0.0005 }],
         },
@@ -1153,7 +1153,7 @@ export const COMMON_OCTOPUS_EVENTS: GameEvent[] = [
         revocable: false,
         style: 'default',
         deathChance: {
-          probability: 0.09,
+          probability: 0.12,
           cause: 'A nocturnal predator found you in the open.',
           statModifiers: [{ stat: StatId.HEA, factor: -0.0005 }],
         },
