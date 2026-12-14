@@ -1,5 +1,6 @@
 import type { GameSlice, TurnSlice } from './types';
 import { advanceTime } from '../../engine/TimeSystem';
+import { starvationThreshold, starvationDebuffThreshold } from '../../simulation/physiology/helpers';
 import { getRegionDefinition } from '../../data/regions';
 import { generateWeather, tickWeather, computeWeatherPenalty, weatherLabel } from '../../engine/WeatherSystem';
 import { tickSocial } from '../../engine/SocialSystem';
@@ -585,9 +586,10 @@ export const createTurnSlice: GameSlice<TurnSlice> = (set, get) => ({
 
       // Starvation debuffs
       tickedStats = removeModifiersBySource(tickedStats, 'starvation-debuff');
-      if (currentAnimal.weight < config.weight.starvationDebuff && currentAnimal.weight >= config.weight.starvationDeath) {
-        const severity = (config.weight.starvationDebuff - currentAnimal.weight) /
-          (config.weight.starvationDebuff - config.weight.starvationDeath);
+      const starveAt = starvationThreshold(config, currentAnimal.sex, currentAnimal.age);
+      const debuffAt = starvationDebuffThreshold(config, currentAnimal.sex, currentAnimal.age);
+      if (currentAnimal.weight < debuffAt && currentAnimal.weight >= starveAt) {
+        const severity = (debuffAt - currentAnimal.weight) / (debuffAt - starveAt);
         const debuffModifier = {
           id: 'starvation-debuff',
           source: 'Near-starvation',

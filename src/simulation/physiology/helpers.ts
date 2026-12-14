@@ -117,6 +117,29 @@ export function healthyReferenceWeight(
   return young + (adult[sex] - young) * ((ageMonths - youngAge) / (adultAge - youngAge));
 }
 
+/** Weight below which this animal starves to death. */
+export function starvationThreshold(
+  config: SpeciesConfig,
+  sex: 'male' | 'female',
+  ageMonths: number,
+): number {
+  const floor = config.weight.starvationDeath;
+  const fraction = config.weight.starvationFraction;
+  if (!fraction) return floor;
+  const reference = healthyReferenceWeight(config, sex, ageMonths);
+  return reference === undefined ? floor : Math.max(floor, fraction * reference);
+}
+
+/** Weight below which near-starvation starts to cost health (same margin above the lethal line as the config). */
+export function starvationDebuffThreshold(
+  config: SpeciesConfig,
+  sex: 'male' | 'female',
+  ageMonths: number,
+): number {
+  const margin = config.weight.starvationDebuff - config.weight.starvationDeath;
+  return starvationThreshold(config, sex, ageMonths) + margin;
+}
+
 /**
  * Body Condition Score (1-5) derived from weight relative to species frame.
  * Mirrors the real BCS system used by wildlife biologists.

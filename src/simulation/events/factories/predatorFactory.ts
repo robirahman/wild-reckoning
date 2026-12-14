@@ -382,7 +382,7 @@ function resolveFreezeOutcome(
         { stat: StatId.TRA, amount: 15, duration: 6, label: '+TRA' },
       ],
       consequences: ctx.rng.chance(0.20)
-        ? [{ type: 'death' as const, cause: `Killed by ${config.speciesLabel}s` }]
+        ? [{ type: 'death' as const, cause: `Killed by ${pluralLabel(config.speciesLabel)}` }]
         : [],
     };
   }
@@ -501,4 +501,12 @@ function resolveCougarDodgeChase(
       ? [{ type: 'death' as const, cause: 'Killed by cougar' }]
       : [],
   };
+}
+
+/** "wolf" → "wolves", "coyote" → "coyotes". */
+function pluralLabel(label: string): string {
+  if (/(?:^|\s)wolf$/i.test(label)) return label.replace(/wolf$/i, 'wolves');
+  if (/[^aeiou]y$/i.test(label)) return label.slice(0, -1) + 'ies';
+  if (/(s|x|ch|sh)$/i.test(label)) return label + 'es';
+  return label + 's';
 }

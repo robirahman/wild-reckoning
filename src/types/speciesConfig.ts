@@ -155,6 +155,10 @@ export interface SpeciesConfig {
 
   weight: {
     starvationDeath: number;
+    /** Starvation threshold as a fraction of the healthy weight for the
+     *  animal's sex and age (see healthyReferenceWeight). The higher of this and
+     *  starvationDeath applies, so a big buck can't starve down to a fawn's weight. */
+    starvationFraction?: number;
     starvationDebuff: number;
     vulnerabilityThreshold: number;
     minFloor: number;

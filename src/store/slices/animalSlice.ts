@@ -1,3 +1,4 @@
+import { resolveIndependentOffspring } from '../../engine/ReproductionSystem';
 import type { GameSlice, AnimalSlice } from './types';
 import { DEFAULT_BEHAVIORAL_SETTINGS, DEFAULT_ATTENTION_BUDGET, behaviorPointsUsed, fitBehaviorToBudget } from '../../types/behavior';
 import { getScaling } from '../../engine/SpeciesScale';
@@ -117,6 +118,8 @@ export const createAnimalSlice: GameSlice<AnimalSlice> = (set, get) => {
             return o;
           });
         }
+        // Weaned young go on alone; decide whether each reaches adulthood
+        updatedOffspring = resolveIndependentOffspring(updatedOffspring, config, state.time, state.rng);
 
         const causalChains = state.animal.bodyState
           ? buildCausalChains(state.worldMemory, state.animal.bodyState.conditionProgressions, cause)

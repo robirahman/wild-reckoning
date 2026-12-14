@@ -1,3 +1,4 @@
+import { findSpeciesProfile } from './profiles/predatorSpecies';
 import type { SimulationContext } from '../types';
 import type { Situation } from './types';
 import { getTerrainProfile } from '../../interactions/types';
@@ -39,7 +40,13 @@ function detectEntitySituations(ctx: SimulationContext, out: Situation[]): void 
     if (!npc.alive) continue;
 
     const sameNode = npc.currentNodeId === ctx.currentNodeId;
-    if (!sameNode) continue;
+    // Some predators are about everywhere in their season (hunters in November),
+    // wherever their NPC happens to be on the map
+    const profile = npc.type === 'predator' ? findSpeciesProfile(npc.speciesLabel) : undefined;
+    const pervasive = !sameNode && profile?.presence !== undefined
+      && (!profile.months || profile.months.includes(ctx.time.month))
+      && ctx.rng.chance(profile.presence);
+    if (!sameNode && !pervasive) continue;
 
     const behavior = ctx.npcBehaviorStates?.[npc.id];
 

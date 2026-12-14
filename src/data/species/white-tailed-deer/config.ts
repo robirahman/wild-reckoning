@@ -39,6 +39,9 @@ export const WHITE_TAILED_DEER_CONFIG: SpeciesConfig = {
     // Real deer die at ~50-55% of lean body mass. Female starts at 84 lbs,
     // male at 110 lbs. 40 lbs represents severe emaciation for either sex.
     starvationDeath: 40,
+    // A deer dies when it has burned through its fat and much of its muscle:
+    // about 40% of its healthy weight (52 lb for a 130 lb doe, 68 lb for a buck)
+    starvationFraction: 0.40,
     starvationDebuff: 60,
     vulnerabilityThreshold: 80,
     minFloor: 40,
@@ -60,7 +63,8 @@ export const WHITE_TAILED_DEER_CONFIG: SpeciesConfig = {
 
   // Reduced from 0.08: deer are adapted to most regional parasites.
   // Lethal disease accounts for ~3% annual mortality in real populations.
-  diseaseDeathChanceAtCritical: 0.015,
+  // Chronic wasting disease and EHD are the real killers; ticks override this to 0
+  diseaseDeathChanceAtCritical: 0.01,
 
   predationVulnerability: {
     injuryProbIncrease: 0.05,
@@ -164,7 +168,7 @@ export const WHITE_TAILED_DEER_CONFIG: SpeciesConfig = {
     offspringLabelTriple: 'triplet fawns',
     dependenceTurns: 20,
     maturationTurns: 72,
-    offspringBaseSurvival: 0.992,
+    offspringBaseSurvival: 0.982,
     offspringSurvivalWinterPenalty: 0.008,
     offspringSurvivalSummerBonus: 0.003,
     offspringSurvivalYoungPenalty: 0.005,

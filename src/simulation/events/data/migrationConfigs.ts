@@ -305,7 +305,7 @@ export const SPRING_RETURN_CONFIG: MigrationTriggerConfig = {
 
   isPlausible(ctx) {
     if (ctx.time.season !== 'spring') return false;
-    if (!ctx.animal.flags.has('wintering-in-yard')) return false;
+    if (!ctx.animal.flags.has('wintering-in-yard') && !ctx.animal.flags.has('wintering-alone')) return false;
     return true;
   },
 
@@ -333,8 +333,11 @@ export const SPRING_RETURN_CONFIG: MigrationTriggerConfig = {
       consequences: [
         { type: 'remove_flag', flag: 'wintering-in-yard' as any },
         { type: 'remove_flag', flag: 'scouting-winter-yard' as any },
+        { type: 'remove_flag', flag: 'wintering-alone' as const },
       ],
-      narrativeText: `The snow is patchy and grey. The packed trails are turning to slush. From the north, on a warm wind, comes the smell of green. New growth, tender shoots, herbs pushing through thawing soil. One by one, the deer drift away from the yard, following the retreating snow line. ${conditionNarrative}`,
+      narrativeText: ctx.animal.flags.has('wintering-alone')
+        ? `The snow is patchy and grey, slumping off the south slopes. From the north, on a warm wind, comes the smell of green. All winter you were alone in the drifts. Now your trails run wider each day. ${conditionNarrative}`
+        : `The snow is patchy and grey. The packed trails are turning to slush. From the north, on a warm wind, comes the smell of green. New growth, tender shoots, herbs pushing through thawing soil. One by one, the deer drift away from the yard, following the retreating snow line. ${conditionNarrative}`,
       emotionalTone: bcs <= 1 ? 'tension' : 'relief',
       eventType: 'spring-return',
       actionNarrative: `The snow is retreating. Green on the wind from the north. ${conditionNarrative}`,

@@ -117,6 +117,15 @@ export interface DeathChance {
   probability: number;
   cause: string;
   statModifiers?: { stat: StatId; factor: number }[];
+  /**
+   * How the animal's surroundings change the risk: the probability is
+   * multiplied by `open` with no cover and by `dense` in the thickest cover,
+   * in proportion between. Lets the right choice depend on where you are
+   * (freezing works in thick brush; in the open, it doesn't).
+   */
+  cover?: { open: number; dense: number };
+  /** Multiply the risk when the animal carries a flag: experience it earned, or a refuge it chose earlier. */
+  flagMultipliers?: { flag: GameFlag; multiplier: number }[];
   /** If present, show escape choices instead of pure RNG */
   escapeOptions?: EscapeOption[];
 }

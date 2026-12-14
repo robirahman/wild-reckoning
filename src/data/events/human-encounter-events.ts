@@ -501,6 +501,10 @@ export const HUMAN_ENCOUNTER_EVENTS: GameEvent[] = [
     id: 'deer-hunting-season',
     type: 'active',
     category: 'predator',
+    // Superseded for deer by the simulation's November hunter encounter
+    // (simulation/events/situations/profiles/predatorSpecies.ts), which
+    // reads cover, the refuge chosen in October and past experience.
+    simulated: true,
     narrativeText: 'Orange flickers between the trees. Boots crunch on frozen leaves. The sharp chemical smell of gun oil. Several shapes, moving in a line through the timber.',
     statEffects: [
       { stat: StatId.TRA, amount: 12, label: '+TRA' },
@@ -567,13 +571,13 @@ export const HUMAN_ENCOUNTER_EVENTS: GameEvent[] = [
       {
         id: 'circle-downwind',
         label: 'Circle downwind',
-        description: 'Get the wind in your favor.',
+        description: 'Get the wind in your favor. You leave the acorns behind.',
         narrativeResult: 'You circle wide, testing the air. The wind brings the smell: sweat, rubber, chemical cover scent. You melt back into the timber.',
         statEffects: [
           { stat: StatId.WIS, amount: 5, label: '+WIS' },
           { stat: StatId.TRA, amount: -5, label: '-TRA' },
         ],
-        consequences: [],
+        consequences: [{ type: 'modify_weight', amount: -1 }],
         revocable: false,
         style: 'default',
       },
@@ -583,22 +587,111 @@ export const HUMAN_ENCOUNTER_EVENTS: GameEvent[] = [
         description: 'The acorns are thick here. Ignore the unease.',
         narrativeResult: 'You lower your head to the acorns. A whisper of displaced air.',
         statEffects: [],
-        consequences: [],
+        consequences: [{ type: 'modify_weight', amount: 3 }],
         revocable: false,
-        style: 'default',
+        style: 'danger',
         deathChance: {
-          probability: 0.08,
+          probability: 0.05,
           cause: 'An arrow through the lungs. You ran a hundred yards before collapsing in the creek bottom.',
-          statModifiers: [{ stat: StatId.WIS, factor: -0.0008 }],
+          statModifiers: [{ stat: StatId.WIS, factor: -0.0005 }],
+          // Bowhunters sit over trails and open feeding spots; thick cover spoils the shot
+          cover: { open: 1.4, dense: 0.5 },
+          flagMultipliers: [{ flag: 'survived-gun-season', multiplier: 0.8 }],
         },
       },
     ],
     conditions: [
       { type: 'species', speciesIds: ['white-tailed-deer'] },
-      { type: 'season', seasons: ['autumn'] },
+      // Minnesota archery season runs from mid-September to the end of December
+      { type: 'month', months: ['September', 'October', 'November', 'December'] },
     ],
     weight: 12,
     cooldown: 6,
     tags: ['predator', 'danger', 'human', 'hunting'],
+  },
+
+  // ── Deer Hunting: before the guns ──
+  // Where a deer spends November decides most of its risk. Thick, wet cover
+  // keeps hunters out but has little to eat; the oak ridges and field edges
+  // are where the food is, and where the hunters walk.
+  {
+    id: 'deer-gun-season-approach',
+    type: 'active',
+    category: 'seasonal',
+    narrativeText: 'More people in the woods each day. Boot rubber on the trails, fresh-cut branches where something was built in the trees, truck exhaust at the field edges at dawn. The smell of gun oil, once, on the wind.',
+    statEffects: [
+      { stat: StatId.ADV, amount: 4, label: '+ADV' },
+    ],
+    choices: [
+      {
+        id: 'retreat-swamp',
+        label: 'Move into the cedar swamp',
+        description: 'Thick, wet ground where people rarely walk. Little to eat there.',
+        narrativeResult: 'You drift down into the swamp. Cedar and alder so close your flanks brush both sides. The browse is thin and bitter, but the only sounds are water and chickadees.',
+        statEffects: [
+          { stat: StatId.WIS, amount: 2, label: '+WIS' },
+          { stat: StatId.HOM, amount: 4, duration: 4, label: '+HOM' },
+        ],
+        consequences: [
+          { type: 'set_flag', flag: 'gun-season-refuge' },
+          { type: 'remove_flag', flag: 'gun-season-exposed' },
+          { type: 'modify_weight', amount: -4 },
+        ],
+        revocable: false,
+        style: 'default',
+      },
+      {
+        id: 'stay-oaks',
+        label: 'Stay on the oak ridges',
+        description: 'The acorns and the field edges are here. So are the people, soon.',
+        narrativeResult: 'You stay where the food is. Acorns under every oak, waste corn in the stubble at the field edge. Your sides fill out. The human smell gets stronger every morning.',
+        statEffects: [
+          { stat: StatId.HOM, amount: -3, label: '-HOM' },
+        ],
+        consequences: [
+          { type: 'set_flag', flag: 'gun-season-exposed' },
+          { type: 'remove_flag', flag: 'gun-season-refuge' },
+          { type: 'modify_weight', amount: 5 },
+        ],
+        revocable: false,
+        style: 'danger',
+      },
+    ],
+    conditions: [
+      { type: 'species', speciesIds: ['white-tailed-deer'] },
+      { type: 'month', months: ['October'] },
+      { type: 'age_range', min: 12 },
+      { type: 'no_flag', flag: 'gun-season-refuge' },
+      { type: 'no_flag', flag: 'gun-season-exposed' },
+    ],
+    weight: 40,
+    cooldown: 20,
+    tags: ['human', 'hunting', 'seasonal'],
+    footnote: 'In hunted populations, deer that shift into dense escape cover during firearms season survive it far more often; it is one reason older deer are harder to hunt.',
+  },
+
+  // ── Deer Hunting: after the guns ──
+  {
+    id: 'deer-gun-season-ends',
+    type: 'passive',
+    category: 'seasonal',
+    narrativeText: 'No boots on the ridges. No gun oil on the wind, no crack and echo at dawn. The trucks are gone from the field edges. You move out along the old trails, slowly, and nothing follows.',
+    statEffects: [
+      { stat: StatId.TRA, amount: -4, label: '-TRA' },
+      { stat: StatId.WIS, amount: 3, label: '+WIS' },
+    ],
+    consequences: [
+      { type: 'set_flag', flag: 'survived-gun-season' },
+      { type: 'remove_flag', flag: 'gun-season-refuge' },
+      { type: 'remove_flag', flag: 'gun-season-exposed' },
+    ],
+    conditions: [
+      { type: 'species', speciesIds: ['white-tailed-deer'] },
+      { type: 'month', months: ['December'] },
+      { type: 'age_range', min: 12 },
+    ],
+    weight: 60,
+    cooldown: 30,
+    tags: ['human', 'seasonal'],
   },
 ];

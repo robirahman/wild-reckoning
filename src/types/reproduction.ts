@@ -11,6 +11,8 @@ export interface Offspring {
   matured: boolean;
   ageTurns: number;
   siredByPlayer: boolean;
+  /** Its fate was decided after its parent died (it was already independent). */
+  outlivedParent?: boolean;
 }
 
 export interface PregnancyState {

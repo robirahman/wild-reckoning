@@ -195,8 +195,8 @@ export const AUTUMN_RUT_CONFIG: SeasonalTriggerConfig = {
   },
 
   weight: {
-    // Guaranteed to fire once per autumn for eligible bucks
-    base: 0.2,
+    // Fires early in autumn for eligible bucks: the rut takes over their October and November
+    base: 0.6,
   },
 
   statEffects: [
@@ -236,7 +236,8 @@ export const WINTER_YARD_CONFIG: SeasonalTriggerConfig = {
 
   plausibility: {
     seasons: ['winter'],
-    excludedFlags: ['wintering-in-yard'],
+    // Asked once a winter: a deer that chose to winter alone isn't asked again each week
+    excludedFlags: ['wintering-in-yard', 'wintering-alone'],
   },
 
   weight: {
@@ -271,7 +272,7 @@ export const WINTER_YARD_CONFIG: SeasonalTriggerConfig = {
     {
       id: 'join-yard',
       label: 'Join the winter yard',
-      description: 'Safety in numbers and shared warmth, but limited food.',
+      description: 'Many eyes and packed trails against wolves. The browse will be stripped bare.',
       style: 'default' as const,
       narrativeResult: 'You push through the last deep snow onto a packed trail. A doe lifts her head, watches you, then goes back to stripping bark. You are one more body in the shelter, one more mouth on the browse.',
       modifyOutcome(base) {
@@ -286,7 +287,7 @@ export const WINTER_YARD_CONFIG: SeasonalTriggerConfig = {
     {
       id: 'stay-independent',
       label: 'Stay independent',
-      description: 'More browse, but no shelter and no herd warmth.',
+      description: 'Untouched browse, but deep snow, no shelter, and no one else watching for wolves.',
       style: 'default' as const,
       narrativeResult: 'You turn away from the yard and push back into open forest. The browse here is untouched. Balsam fir boughs heavy with needles, red maple twigs with dried buds. But the wind cuts through you and the snow is unbroken.',
       modifyOutcome(base, innerCtx) {
@@ -304,6 +305,7 @@ export const WINTER_YARD_CONFIG: SeasonalTriggerConfig = {
             { stat: StatId.NOV, amount: 3, duration: 2, label: '+NOV' },
           ],
           consequences: [
+            { type: 'set_flag' as const, flag: 'wintering-alone' as const },
             ...(exposure.caloriesCost > 0 ? [{ type: 'add_calories' as const, amount: -exposure.caloriesCost, source: 'winter exposure' }] : []),
           ],
         };

@@ -9,6 +9,7 @@ import type { SimulationContext } from '../simulation/events/types';
 import { tickHealth, tickBodyState } from './HealthSystem';
 import { computeBuckWinProbability, determineOffspringCount } from './ReproductionSystem';
 import { getRegionDefinition } from '../data/regions';
+import { getTerrainProfile } from '../simulation/interactions/types';
 import type { TurnBudget, ScheduledEvents } from './EventBudget';
 
 /**
@@ -43,6 +44,12 @@ export function generateTurnEvents(
     worldMemory: state.worldMemory,
     npcBehaviorStates: state.npcBehaviorStates,
   });
+}
+
+/** Cover density (0 = open ground, 1 = thickest cover) where the animal is now. */
+export function currentCoverDensity(state: GameState): number {
+  const node = state.map?.nodes.find((n) => n.id === state.map!.currentLocationId);
+  return getTerrainProfile(node?.type, state.currentWeather?.type, state.time.season).coverDensity;
 }
 
 /** The simulation layer's view of the current turn (for instinct nudges and sim events) */
@@ -188,6 +195,18 @@ export function resolveTurn(state: GameState): {
           // High adversity slightly increases predator danger
           const adv = computeEffectiveValue(state.animal.stats[StatId.ADV]);
           prob += (adv / 100) * 0.03;
+
+          // Where the animal stands: thick cover hides it, open ground exposes it
+          if (dc.cover) {
+            const cover = currentCoverDensity(state);
+            prob *= dc.cover.open + (dc.cover.dense - dc.cover.open) * cover;
+          }
+          // What it learned, or chose, earlier (experience, a refuge)
+          if (dc.flagMultipliers) {
+            for (const fm of dc.flagMultipliers) {
+              if (state.animal.flags.has(fm.flag)) prob *= fm.multiplier;
+            }
+          }
 
           // Apply difficulty multiplier to death chance
           prob *= DIFFICULTY_PRESETS[state.difficulty ?? 'normal'].deathChanceFactor;

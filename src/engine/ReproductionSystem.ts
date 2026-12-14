@@ -3,6 +3,7 @@ import type { AnimalState } from '../types/species';
 import type { TimeState, Season } from '../types/world';
 import { StatId, computeEffectiveValue } from '../types/stats';
 import type { Rng } from './RandomUtils';
+import { advanceTime } from './TimeSystem';
 import type { IteroparousReproConfig, SpeciesConfig } from '../types/speciesConfig';
 
 /** Whether it's the time of year this species conceives (months when set, else seasons) */
@@ -105,6 +106,39 @@ export function rollOffspringSurvival(
 
   survivalProb = Math.max(repro.offspringSurvivalMin, Math.min(repro.offspringSurvivalMax, survivalProb));
   return rng.chance(survivalProb);
+}
+
+/**
+ * When a parent dies, its weaned young don't die with it: they go on alone.
+ * Roll each independent, not-yet-mature offspring's remaining turns with the
+ * same survival model, so the parent's fitness counts the ones that reach
+ * adulthood instead of only those that happened to mature first.
+ */
+export function resolveIndependentOffspring(
+  offspring: Offspring[],
+  config: SpeciesConfig,
+  time: TimeState,
+  rng: Rng,
+): Offspring[] {
+  const repro = config.reproduction;
+  if (repro.type !== 'iteroparous') return offspring;
+  const turnUnit = config.turnUnit ?? 'week';
+  return offspring.map((off) => {
+    if (!off.alive || !off.independent || off.matured) return off;
+    const o = { ...off, outlivedParent: true };
+    let t = time;
+    while (o.ageTurns < repro.maturationTurns) {
+      t = advanceTime(t, turnUnit);
+      o.ageTurns++;
+      if (!rollOffspringSurvival(o, t.season, config, rng)) {
+        o.alive = false;
+        o.causeOfDeath = rng.pick(repro.offspringDeathCauses);
+        return o;
+      }
+    }
+    o.matured = true;
+    return o;
+  });
 }
 
 /** Tick reproduction state each turn */

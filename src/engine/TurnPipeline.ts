@@ -22,6 +22,8 @@ import type { TurnRecord } from '../store/slices/types';
 import { StatId, computeEffectiveValue } from '../types/stats';
 import { generateTurnEvents, resolveTurn, buildSimulationContext } from './TurnProcessor';
 import { planTurnBudget, countScheduled, recentEventCounts, noveltyWindow } from './EventBudget';
+import { starvationThreshold } from '../simulation/physiology/helpers';
+import { healthFailureCause } from './DeathCauses';
 import { introduceNPC, introduceAllOfType, incrementEncounter, progressRelationship } from './NPCSystem';
 import { tickStorylines } from './StorylineSystem';
 import { generateAmbientText, synthesizeJournalEntry } from './AmbientTextGenerator';
@@ -421,7 +423,7 @@ function killIfAlreadyDead(store: GameStore): boolean {
     state.killAnimal(state.animal.causeOfDeath || 'Unknown cause');
     return true;
   }
-  if (state.animal.weight < state.speciesBundle.config.weight.starvationDeath) {
+  if (state.animal.weight < starvationThreshold(state.speciesBundle.config, state.animal.sex, state.animal.age)) {
     state.killAnimal('Starvation -- your body weight dropped below the threshold your organs could sustain.');
     return true;
   }
@@ -438,7 +440,7 @@ export function checkDeathConditions(store: GameStore): void {
 
   if (computeEffectiveValue(animal.stats[StatId.HEA]) <= 0) {
     state.killAnimal(
-      'Systemic Failure -- your health has been completely depleted, and your body can no longer maintain its vital functions.'
+      healthFailureCause(animal, config, state.speciesBundle.parasites, state.speciesBundle.injuries),
     );
     return;
   }
@@ -459,7 +461,8 @@ export function checkDeathConditions(store: GameStore): void {
       const immFactor = 1.0 + (imm / 100); // High IMM = higher death chance
       // Day-unit species take four turns per day, so each check carries a quarter of the risk
       const turnScale = config.turnUnit === 'day' ? 0.25 : 1;
-      if (state.rng.chance(config.diseaseDeathChanceAtCritical * immFactor * turnScale)) {
+      const lethality = def.deathChanceAtCritical ?? config.diseaseDeathChanceAtCritical;
+      if (lethality > 0 && state.rng.chance(lethality * immFactor * turnScale)) {
         state.killAnimal(
           `Died from complications of ${def.name} (${def.scientificName || 'unknown pathogen'}). ` +
           `The infection reached a critical stage your body could not overcome.`

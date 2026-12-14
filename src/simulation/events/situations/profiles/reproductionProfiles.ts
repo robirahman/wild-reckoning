@@ -323,7 +323,8 @@ export const RUT_DISPLAY_PROFILE: ReproductionProfile = {
   requiredFlags: ['rut-active'],
   minAge: 18,
 
-  baseWeight: 0.06,
+  // Bucks spend the rut searching for does; most rut weeks bring one
+  baseWeight: 1.0,
   clinicalDetail: 'Rut courtship display',
   emotionalTone: 'tension',
 
@@ -383,7 +384,13 @@ export const RUT_DISPLAY_PROFILE: ReproductionProfile = {
         narrativeResult: 'You follow her for hours through the forest, matching her pace, never pressing too close. The courtship chase is a test of endurance as much as fitness — she is measuring your stamina, your persistence, your ability to keep up without flagging. When she finally stops and allows you to approach, the relief is as physical as the triumph.',
         modifyOutcome(base: SimulationOutcome, innerCtx: SimulationContext) {
           const caloriesCost = 300 + (bcs < 3 ? 100 : 0);
-          const mated = innerCtx.rng.chance(bcs >= 3 ? 0.6 : 0.3);
+          // Prime, heavy bucks do most of the breeding; yearlings and thin
+          // bucks are usually displaced by bigger rivals before the doe settles
+          const age = innerCtx.animal.age;
+          let chance = age >= 30 && age <= 78 ? 0.9 : age < 30 ? 0.45 : 0.7;
+          if (bcs < 3) chance *= 0.5;
+          if (bcs >= 4) chance *= 1.15;
+          const mated = innerCtx.rng.chance(chance);
 
           return {
             ...base,
