@@ -96,7 +96,7 @@ export function createSeasonalTrigger(config: SeasonalTriggerConfig): Simulation
             narr.intensity,
           )],
           environment: env,
-          emotionalTone: narr.emotionalTone as any,
+          emotionalTone: narr.emotionalTone,
         }),
       };
     },

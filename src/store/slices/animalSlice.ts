@@ -221,7 +221,7 @@ export const createAnimalSlice: GameSlice<AnimalSlice> = (set, get) => {
         // the new matriarch hasn't confirmed them through enough drought cycles.
         // They upgrade to 'permanent' only after being revisited many times.
         const existing = updatedWorldMemory.waterKnowledge.knownSources[nodeId];
-        const wasMatriarchKilled = state.animal.flags.has('matriarch-killed' as any);
+        const wasMatriarchKilled = state.animal.flags.has('matriarch-killed');
         const reliability = existing?.reliability === 'permanent'
           ? 'permanent' as const
           : wasMatriarchKilled

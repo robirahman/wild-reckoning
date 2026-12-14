@@ -1,3 +1,5 @@
+import type { EventCategory } from '../../../types/events';
+import type { EmotionalTone } from '../../narrative/types';
 import type { SimulationContext, SimulationChoice } from '../types';
 import type { HarmType } from '../../harm/types';
 import type { StatEffect } from '../../../types/events';
@@ -31,7 +33,7 @@ export interface SeasonalBrowseEntry {
 
 export interface SeasonalBrowseConfig {
   id: string;
-  category: string;
+  category: EventCategory;
   tags: string[];
 
   baseWeight: number;
@@ -59,14 +61,14 @@ export interface ForagingScenario {
   statEffects: StatEffect[];
   /** Base consequences on resolve (before choice) */
   consequences: any[];
-  emotionalTone: string;
+  emotionalTone: EmotionalTone;
   /** Choices available */
   choices: SimulationChoice[];
 }
 
 export interface RiskyForagingConfig {
   id: string;
-  category: string;
+  category: EventCategory;
   tags: string[];
 
   plausibleSeasons: string[];
@@ -83,7 +85,7 @@ export interface RiskyForagingConfig {
 
 export interface ToxicPlantConfig {
   id: string;
-  category: string;
+  category: EventCategory;
   tags: string[];
 
   plausibleSeasons: string[];
@@ -104,7 +106,7 @@ export interface ToxicPlantConfig {
 
   narrativeText: string;
   clinicalDetail: string;
-  emotionalTone: string;
+  emotionalTone: EmotionalTone;
 }
 
 // ══════════════════════════════════════════════════

@@ -1,3 +1,4 @@
+import type { EmotionalTone } from '../../../narrative/types';
 import type { SimulationContext, SimulationChoice, SimulationOutcome } from '../../types';
 import type { Situation } from '../types';
 import { StatId } from '../../../../types/stats';
@@ -45,7 +46,7 @@ export interface ReproductionProfile {
   /** Narratives pool */
   narratives: ContextualFragment[];
   clinicalDetail: string;
-  emotionalTone: string;
+  emotionalTone: EmotionalTone;
 
   /** Resolve the event */
   resolve: (ctx: SimulationContext, situations: Situation[]) => SimulationOutcome;
@@ -102,9 +103,9 @@ export const FAWN_BIRTH_PROFILE: ReproductionProfile = {
         { stat: StatId.WIS, amount: 5, label: '+WIS' },
       ],
       consequences: [
-        { type: 'set_flag', flag: 'has-fawns' as any },
+        { type: 'set_flag', flag: 'has-fawns' as const },
         { type: 'modify_weight', amount: -4 },
-        ...(bcs <= 1 ? [{ type: 'set_flag' as any, flag: 'fawn-fragile' as any }] : []),
+        ...(bcs <= 1 ? [{ type: 'set_flag' as const, flag: 'fawn-fragile' as const }] : []),
       ],
       narrativeText: `The contractions begin at dawn, deep and rhythmic, pulling you into a crouch in the densest cover you can find. ${viableNarrative} ${coverNarrative} You eat the placenta — every calorie matters now, and the scent would draw predators. Then you move away from the birth site, putting distance between yourself and the hidden fawn. You will return to nurse, but for now, absence is the fawn's best defense.`,
       narrativeContext: buildNarrativeContext({
@@ -240,7 +241,7 @@ export const FAWN_DEFENSE_PROFILE: ReproductionProfile = {
               ],
               consequences: [
                 ...(fight.caloriesCost > 0 ? [{ type: 'add_calories' as const, amount: -fight.caloriesCost, source: 'fawn defense' }] : []),
-                ...(fawnLost ? [{ type: 'remove_flag' as const, flag: 'has-fawns' as any }] : []),
+                ...(fawnLost ? [{ type: 'remove_flag' as const, flag: 'has-fawns' as const }] : []),
               ],
               footnote: fawnLost ? '(Fawn lost to predator)' : '(Predator retreated, fawn survives)',
             };
@@ -301,7 +302,7 @@ export const FAWN_DEFENSE_PROFILE: ReproductionProfile = {
                   { stat: StatId.HOM, amount: 10, duration: 4, label: '+HOM' },
                 ],
                 consequences: [
-                  ...(fawnLost ? [{ type: 'remove_flag' as const, flag: 'has-fawns' as any }] : []),
+                  ...(fawnLost ? [{ type: 'remove_flag' as const, flag: 'has-fawns' as const }] : []),
                 ],
                 footnote: fawnLost ? '(Fawn lost to predator)' : '(Fawn stayed hidden)',
               };
@@ -407,8 +408,8 @@ export const RUT_DISPLAY_PROFILE: ReproductionProfile = {
             consequences: [
               { type: 'add_calories' as const, amount: -caloriesCost, source: 'mating chase' },
               ...(mated ? [
-                { type: 'set_flag' as any, flag: 'mated-this-season' as any },
-                { type: 'sire_offspring' as any, offspringCount: 0 },
+                { type: 'set_flag' as const, flag: 'mated-this-season' as const },
+                { type: 'sire_offspring' as const, offspringCount: 0 },
               ] : []),
             ],
             footnote: mated ? '(Mating successful)' : '(Doe rejected pursuit)',
@@ -535,7 +536,7 @@ export const RUT_COMBAT_PROFILE: ReproductionProfile = {
                 { stat: StatId.HOM, amount: 6, duration: 2, label: '+HOM' },
               ],
               consequences: [
-                { type: 'set_flag', flag: 'attempted-buck-challenge' as any },
+                { type: 'set_flag', flag: 'attempted-buck-challenge' as const },
                 ...(fight.caloriesCost > 0 ? [{ type: 'add_calories' as const, amount: -fight.caloriesCost, source: 'rut combat' }] : []),
                 ...(fight.deathCause ? [{ type: 'death' as const, cause: fight.deathCause }] : []),
               ],

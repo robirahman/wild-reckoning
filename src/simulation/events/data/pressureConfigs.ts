@@ -1,3 +1,4 @@
+import type { EmotionalTone } from '../../narrative/types';
 import type { SimulationContext, SimulationChoice } from '../types';
 import type { StatEffect, EventCategory } from '../../../types/events';
 import type { NarrativeEntity } from '../../narrative/types';
@@ -31,7 +32,7 @@ export interface PressureConfig {
     actionDetail: string;
     clinicalDetail: string;
     intensity: 'low' | 'medium' | 'high' | 'extreme';
-    emotionalTone: string;
+    emotionalTone: EmotionalTone;
   };
 
   /** Build player choices */
@@ -143,7 +144,7 @@ export const STARVATION_PRESSURE_CONFIG: PressureConfig = {
             consequences.push({ type: 'add_calories' as const, amount: forage.caloriesGained, source: 'desperate-foraging' });
           }
           if (forage.detectedByPredator) {
-            consequences.push({ type: 'set_flag' as const, flag: 'predator-alerted' as any });
+            consequences.push({ type: 'set_flag' as const, flag: 'predator-alerted' as const });
           }
 
           return {
@@ -719,7 +720,7 @@ export const RUT_COMBAT_CONFIG: PressureConfig = {
                 { stat: StatId.HOM, amount: 6, duration: 2, label: '+HOM' },
               ],
               consequences: [
-                { type: 'set_flag', flag: 'rut-challenge-won' as any },
+                { type: 'set_flag', flag: 'rut-challenge-won' as const },
                 ...(fight.caloriesCost > 0 ? [{ type: 'add_calories' as const, amount: -fight.caloriesCost, source: 'rut combat' }] : []),
                 ...(fight.deathCause ? [{ type: 'death' as const, cause: fight.deathCause }] : []),
               ],

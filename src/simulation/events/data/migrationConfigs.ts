@@ -1,3 +1,5 @@
+import type { EventCategory } from '../../../types/events';
+import type { EmotionalTone } from '../../narrative/types';
 import type { SimulationContext, SimulationChoice } from '../types';
 import type { StatEffect } from '../../../types/events';
 import { StatId } from '../../../types/stats';
@@ -7,7 +9,7 @@ import { resolveExposure } from '../../interactions/exposure';
 
 export interface MigrationTriggerConfig {
   id: string;
-  category: string;
+  category: EventCategory;
   tags: string[];
 
   /** Quick-check: given context, is this trigger plausible? */
@@ -22,7 +24,7 @@ export interface MigrationTriggerConfig {
     consequences: any[];
     narrativeText: string;
     /** emotional tone for narrative context */
-    emotionalTone: string;
+    emotionalTone: EmotionalTone;
     /** event type key for narrative context */
     eventType: string;
     /** short action narrative */
@@ -106,7 +108,7 @@ export const WINTER_YARD_SCOUT_CONFIG: MigrationTriggerConfig = {
               { stat: StatId.WIS, amount: 4, label: '+WIS' },
             ],
             consequences: [
-              { type: 'set_flag' as const, flag: 'scouting-winter-yard' as any },
+              { type: 'set_flag' as const, flag: 'scouting-winter-yard' as const },
             ],
           };
         },
@@ -121,7 +123,7 @@ export const WINTER_YARD_SCOUT_CONFIG: MigrationTriggerConfig = {
           // Exploring unfamiliar territory has risks
           const roadCrossing = innerCtx.rng.chance(0.15);
           const consequences: any[] = [
-            { type: 'set_flag' as const, flag: 'scouting-winter-yard' as any },
+            { type: 'set_flag' as const, flag: 'scouting-winter-yard' as const },
           ];
 
           if (roadCrossing) {
@@ -331,8 +333,8 @@ export const SPRING_RETURN_CONFIG: MigrationTriggerConfig = {
         { stat: StatId.WIS, amount: 3, label: '+WIS' },
       ],
       consequences: [
-        { type: 'remove_flag', flag: 'wintering-in-yard' as any },
-        { type: 'remove_flag', flag: 'scouting-winter-yard' as any },
+        { type: 'remove_flag', flag: 'wintering-in-yard' as const },
+        { type: 'remove_flag', flag: 'scouting-winter-yard' as const },
         { type: 'remove_flag', flag: 'wintering-alone' as const },
       ],
       narrativeText: ctx.animal.flags.has('wintering-alone')

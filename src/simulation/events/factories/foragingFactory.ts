@@ -42,7 +42,7 @@ function matchBrowseEntry(
 export function createSeasonalBrowseTrigger(config: SeasonalBrowseConfig): SimulationTrigger {
   return {
     id: config.id,
-    category: config.category as any,
+    category: config.category,
     tags: config.tags,
 
     isPlausible(_ctx) {
@@ -90,7 +90,7 @@ export function createSeasonalBrowseTrigger(config: SeasonalBrowseConfig): Simul
           : [],
         narrativeText,
         narrativeContext: buildNarrativeContext({
-          eventCategory: config.category as any,
+          eventCategory: config.category,
           eventType: 'seasonal-browse',
           actions: [action(
             narrativeText,
@@ -114,7 +114,7 @@ export function createSeasonalBrowseTrigger(config: SeasonalBrowseConfig): Simul
 export function createRiskyForagingTrigger(config: RiskyForagingConfig): SimulationTrigger {
   return {
     id: config.id,
-    category: config.category as any,
+    category: config.category,
     tags: config.tags,
 
     isPlausible(ctx) {
@@ -156,7 +156,7 @@ export function createRiskyForagingTrigger(config: RiskyForagingConfig): Simulat
         consequences: [...scenario.consequences],
         narrativeText,
         narrativeContext: buildNarrativeContext({
-          eventCategory: config.category as any,
+          eventCategory: config.category,
           eventType: `risky-foraging-${scenario.id}`,
           actions: [action(
             narrativeText.substring(0, 200) + '...',
@@ -164,7 +164,7 @@ export function createRiskyForagingTrigger(config: RiskyForagingConfig): Simulat
             'medium',
           )],
           environment: env,
-          emotionalTone: scenario.emotionalTone as any,
+          emotionalTone: scenario.emotionalTone,
         }),
       };
     },
@@ -183,7 +183,7 @@ export function createRiskyForagingTrigger(config: RiskyForagingConfig): Simulat
 export function createToxicPlantTrigger(config: ToxicPlantConfig): SimulationTrigger {
   return {
     id: config.id,
-    category: config.category as any,
+    category: config.category,
     tags: config.tags,
 
     isPlausible(ctx) {
@@ -232,7 +232,7 @@ export function createToxicPlantTrigger(config: ToxicPlantConfig): SimulationTri
         ],
         narrativeText,
         narrativeContext: buildNarrativeContext({
-          eventCategory: config.category as any,
+          eventCategory: config.category,
           eventType: 'toxic-plant',
           actions: [action(
             narrativeText.substring(0, 200) + '...',
@@ -241,7 +241,7 @@ export function createToxicPlantTrigger(config: ToxicPlantConfig): SimulationTri
             [config.targetZone as any],
           )],
           environment: env,
-          emotionalTone: config.emotionalTone as any,
+          emotionalTone: config.emotionalTone,
           sourceHarmEvents: [harmEvent],
         }),
       };

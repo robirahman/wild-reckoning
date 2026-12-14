@@ -23,7 +23,7 @@ if (typeof globalThis.localStorage === 'undefined') {
 }
 
 import { GameAPI } from '../src/api/GameAPI';
-import type { EventSummary, GameSnapshot, TurnResultSummary } from '../src/api/GameAPI';
+import type { EventSummary, TurnResultSummary } from '../src/api/GameAPI';
 import { StatId } from '../src/types/stats';
 
 const GAMES_PER_MODE = 50;

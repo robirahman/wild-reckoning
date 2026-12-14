@@ -1,3 +1,4 @@
+import type { EmotionalTone } from '../../narrative/types';
 import type { SimulationContext, SimulationChoice } from '../types';
 import type { StatEffect } from '../../../types/events';
 import { StatId } from '../../../types/stats';
@@ -46,7 +47,7 @@ export interface SeasonalTriggerConfig {
     actionDetail: string;
     clinicalDetail: string;
     intensity: 'low' | 'medium' | 'high' | 'extreme';
-    emotionalTone: string;
+    emotionalTone: EmotionalTone;
     eventType: string;
   };
 
@@ -79,7 +80,7 @@ export const ANTLER_VELVET_CONFIG: SeasonalTriggerConfig = {
   consequences: (ctx) => {
     const bcs = ctx.animal.physiologyState?.bodyConditionScore ?? 3;
     return [
-      { type: 'set_flag', flag: 'antlers-growing' as any },
+      { type: 'set_flag', flag: 'antlers-growing' as const },
       // Antler growth costs calories -- more for larger racks
       { type: 'add_calories', amount: bcs >= 3 ? -150 : -80, source: 'antler growth' },
     ];
@@ -206,8 +207,8 @@ export const AUTUMN_RUT_CONFIG: SeasonalTriggerConfig = {
   ],
 
   consequences: [
-    { type: 'set_flag', flag: 'rut-active' as any },
-    { type: 'remove_flag', flag: 'antlers-growing' as any },
+    { type: 'set_flag', flag: 'rut-active' as const },
+    { type: 'remove_flag', flag: 'antlers-growing' as const },
     { type: 'modify_weight', amount: -4 },
   ],
 
@@ -279,7 +280,7 @@ export const WINTER_YARD_CONFIG: SeasonalTriggerConfig = {
         return {
           ...base,
           consequences: [
-            { type: 'set_flag' as const, flag: 'wintering-in-yard' as any },
+            { type: 'set_flag' as const, flag: 'wintering-in-yard' as const },
           ],
         };
       },
@@ -336,10 +337,10 @@ export const RUT_ENDS_CONFIG: SeasonalTriggerConfig = {
   ],
 
   consequences: [
-    { type: 'remove_flag', flag: 'rut-active' as any },
-    { type: 'remove_flag', flag: 'fought-rut-rival' as any },
-    { type: 'remove_flag', flag: 'lost-rut-contest' as any },
-    { type: 'remove_flag', flag: 'rut-challenge-won' as any },
+    { type: 'remove_flag', flag: 'rut-active' as const },
+    { type: 'remove_flag', flag: 'fought-rut-rival' as const },
+    { type: 'remove_flag', flag: 'lost-rut-contest' as const },
+    { type: 'remove_flag', flag: 'rut-challenge-won' as const },
   ],
 
   narrative: (ctx) => {
