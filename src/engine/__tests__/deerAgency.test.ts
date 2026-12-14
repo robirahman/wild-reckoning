@@ -73,8 +73,9 @@ describe('offspring that outlive their parent', () => {
     const repro = deer.reproduction;
     if (repro.type !== 'iteroparous') throw new Error('deer should be iteroparous');
     const [sired] = createOffspring(1, 40, 1, 50, true, deer, rng);
-    expect(sired.ageTurns).toBe(-repro.gestationTurns);
-    expect(sired.bornOnTurn).toBe(40 + repro.gestationTurns);
+    // Reaches age 1 on the turn its mother gives birth, like a mother's newborn
+    expect(sired.ageTurns).toBe(1 - repro.gestationTurns);
+    expect(sired.bornOnTurn).toBe(40 + repro.gestationTurns - 1);
     expect(sired.independent).toBe(false);
 
     // The father dies while the fawn is unborn: it goes on with its mother
@@ -105,6 +106,11 @@ describe('death cause categories', () => {
     ['Died of old age at 9 years. Your body, worn by seasons of survival, finally gave out.', 'old-age'],
     ['You misjudged the speed of an oncoming vehicle.', 'vehicle'],
     ['Died from complications of Chronic Wasting Disease (prion).', 'disease'],
+    ['Overrun by fire ants.', 'predation'],
+    ['Struck down by a peregrine.', 'predation'],
+    ['The thrumming came down on you as you rose to breathe. Something hard and spinning split your shell.', 'vehicle'],
+    ['You rushed the seal over rotten ice. It broke at the hole, and the current pulled you under the floe.', 'drowning'],
+    ['A big male rose off the gravel and came for you at the carcass. He was heavier, and he did not stop.', 'conflict'],
   ])('%s → %s', (cause, category) => {
     expect(categorizeDeathCause(cause)).toBe(category);
   });

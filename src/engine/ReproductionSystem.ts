@@ -59,22 +59,24 @@ export function createOffspring(
   const offspring: Offspring[] = [];
   const speciesId = config.id;
   // A father's young are carried and raised by their mother: they are born
-  // after gestation (ageTurns counts up from minus the gestation) and weaned
-  // on the same schedule as a mother's own young
+  // after gestation and weaned on the same schedule as a mother's own young.
+  // A mother's newborn is created at age 0 and ticked to 1 on its birth turn,
+  // so a sired one starts at 1 - gestation to reach 1 on that same turn
   const gestation = siredByPlayer && config.reproduction.type === 'iteroparous'
     ? config.reproduction.gestationTurns
     : 0;
+  const startAge = gestation > 0 ? 1 - gestation : 0;
   for (let i = 0; i < count; i++) {
     offspring.push({
       id: `${speciesId}-offspring-${turn}-${i}`,
       sex: rng.chance(0.5) ? 'male' : 'female',
-      bornOnTurn: turn + gestation,
+      bornOnTurn: turn + Math.max(0, gestation - 1),
       bornInYear: year, // a sired youngster's is set again when it is born
       motherWisAtBirth: motherWis,
       alive: true,
       independent: false,
       matured: false,
-      ageTurns: -gestation,
+      ageTurns: startAge,
       siredByPlayer,
     });
   }
@@ -121,7 +123,7 @@ export function rollOffspringSurvival(
 export function rollDependentSurvival(offspring: Offspring, config: SpeciesConfig, rng: Rng): boolean {
   const repro = config.reproduction;
   if (repro.type !== 'iteroparous' || repro.dependentSurvival === undefined) return true;
-  if (offspring.ageTurns < 0) return true; // not born yet
+  if (offspring.ageTurns <= 0) return true; // not born yet (a newborn is 1 on its birth turn)
   let p = repro.dependentSurvival;
   if (offspring.ageTurns < repro.offspringSurvivalYoungThreshold) p -= repro.offspringSurvivalYoungPenalty;
   return rng.chance(Math.max(0, Math.min(1, p)));
@@ -150,7 +152,7 @@ export function resolveIndependentOffspring(
     while (o.ageTurns < repro.maturationTurns) {
       t = advanceTime(t, turnUnit);
       o.ageTurns++;
-      if (o.siredByPlayer && o.ageTurns === 0) o.bornInYear = t.year;
+      if (o.siredByPlayer && o.ageTurns === 1) o.bornInYear = t.year;
       if (!o.independent) {
         if (o.ageTurns < repro.dependenceTurns) {
           // Still with its mother
@@ -250,7 +252,7 @@ export function tickReproduction(
 
     const o = { ...off, ageTurns: off.ageTurns + 1 };
     // A father's young is born to its mother this turn
-    if (o.siredByPlayer && o.ageTurns === 0) o.bornInYear = time.year;
+    if (o.siredByPlayer && o.ageTurns === 1) o.bornInYear = time.year;
 
     // Independence check
     if (!o.independent && o.ageTurns >= reproConfig.dependenceTurns) {

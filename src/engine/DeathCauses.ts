@@ -33,15 +33,17 @@ const RULES: [DeathCategory, RegExp][] = [
   ['old-age', /old age|senescence|worn by seasons/i],
   ['hunting', /hunter|rifle|arrow|bullet|gunshot|\bshot\b|poach|harpoon|\bbow\b|trap|snare/i],
   ['fishing', /\bnet\b|bycatch|longline|hook|trawl|gillnet|fishing/i],
-  ['vehicle', /vehicle|truck|\bcar\b|the machine|headlights|propeller|vessel|boat|collision|road/i],
+  ['vehicle', /vehicle|\btruck\b|\bcar\b|the machine|headlights|propeller|vessel|boat|collision|road|something hard and spinning/i],
   ['pollution', /\boil\b|plastic|chemical|pesticide|poison|toxic|contaminat/i],
   ['starvation', /starv|emaciat|reserves ran out|nothing left to burn/i],
-  ['drowning', /drown|the water closed|ice gave way/i],
-  ['exposure', /hypotherm|froze|frozen|cold stun|heat stroke|dehydrat|desiccat|exposure|storm|hurricane|blizzard|fire|flames|smoke/i],
+  // Predators that drown their prey, before plain drowning
+  ['predation', /skua|\bgull\b/i],
+  ['drowning', /drown|the water closed|ice gave way|ice .{0,40}broke under you|pulled you under/i],
+  ['exposure', /hypotherm|froze|frozen|cold stun|heat stroke|dehydrat|desiccat|exposure|storm|hurricane|blizzard|\bfire\b(?! ants?)|flames|smoke/i],
   ['disease', /complications|disease|infection|parasite|virus|bacteri|fungal|chytrid|fever|sepsis/i],
   // Killed by its own kind: rivals, an alpha, a stranger from another pack
-  ['conflict', /rival|territor|dispute|alpha|the stranger|intruder|another (male|female|bull|buck|wolf|bear)|dominant|infanticid/i],
-  ['predation', /wolf|wolves|coyote|cougar|bobcat|lynx|bear|lion|hyena|crocodile|shark|orca|seal|eagle|hawk|owl|heron|snake|spider|\bants?\b|bird|fish|eel|grouper|dolphin|moray|skua|gull|fox|predator|jaws|talons|dragonfly|darner|mantis|robber fly|wasp|crab|cornered/i],
+  ['conflict', /rival|territor|dispute|alpha|the stranger|intruder|another (male|female|bull|buck|wolf|bear)|dominant|infanticid|a bigger bear|big male|grapple|bear whose trail/i],
+  ['predation', /wolf|wolves|coyote|cougar|bobcat|lynx|bear|lion|hyena|crocodile|shark|orca|seal|eagle|hawk|owl|falcon|peregrine|kingbird|heron|snake|spider|\bants?\b|bird|fish|eel|grouper|dolphin|moray|skua|gull|fox|predator|jaws|talons|dragonfly|darner|mantis|robber fly|wasp|crab|cornered/i],
   ['injury', /charged|hoof|antler|gored|kick|trampl|wound|fracture|bleed|injur|fell|fall\b|spine|neck/i],
   ['exhaustion', /exhaust|systemic|gave out|wore you down/i],
 ];
