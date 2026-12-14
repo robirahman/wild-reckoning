@@ -368,7 +368,7 @@ const turtleEvents: GameEvent[] = [
     subEvents: [
       {
         eventId: 'turtle-net-drowning',
-        chance: 0.15,
+        chance: 0.01,
         conditions: [],
         narrativeText:
           'The mesh holds you under. You strain upward but each movement pulls tighter. Your lungs burn. The light above dims.',
@@ -404,7 +404,7 @@ const turtleEvents: GameEvent[] = [
     subEvents: [
       {
         eventId: 'turtle-boat-strike-fatal',
-        chance: 0.08,
+        chance: 0.004,
         conditions: [],
         narrativeText:
           'The propeller strikes across your spine. The shell shatters. You sink through water that reddens around you.',
@@ -523,10 +523,24 @@ const turtleEvents: GameEvent[] = [
       },
       {
         eventId: 'turtle-tiger-shark-kill',
-        chance: 0.06,
-        conditions: [],
+        chance: 0.015,
+        // A grown turtle's shell is too broad for most bites
+        conditions: [{ type: 'age_range', min: 240 }],
         narrativeText:
           'It strikes from below. Its jaws close around your midsection and the shell cracks apart.',
+        footnote: '(Killed by tiger shark)',
+        statEffects: [],
+        consequences: [
+          { type: 'death', cause: 'Killed by tiger shark.' },
+        ],
+      },
+      {
+        eventId: 'turtle-tiger-shark-kill-young',
+        chance: 0.15,
+        // Tiger sharks take far more young turtles, whose shells they can bite through
+        conditions: [{ type: 'age_range', max: 240 }],
+        narrativeText:
+          'It strikes from below. Its jaws close across your shell and it bites straight through.',
         footnote: '(Killed by tiger shark)',
         statEffects: [],
         consequences: [
@@ -569,7 +583,7 @@ const turtleEvents: GameEvent[] = [
       },
       {
         eventId: 'turtle-bull-shark-kill',
-        chance: 0.03,
+        chance: 0.01,
         conditions: [],
         narrativeText: 'The bull shark hit from below. Its jaws closed around your neck.',
         footnote: '(Killed by bull shark)',
@@ -1064,10 +1078,65 @@ const turtleEvents: GameEvent[] = [
       { type: 'age_range', min: 240 },
       { type: 'no_flag', flag: 'pregnant' },
       { type: 'no_flag', flag: 'mated-this-season' },
+      // Still rebuilding her reserves after her last nesting
+      { type: 'no_flag', flag: 'reproductive-rest' },
     ],
     weight: 15,
     cooldown: 8,
     tags: ['reproduction', 'social'],
+  },
+
+  {
+    id: 'turtle-male-courtship',
+    type: 'active',
+    category: 'reproduction',
+    narrativeText:
+      'The water off the nesting beach is crowded. Females rise to breathe and sink away again, and other males cruise the shallows with their heads up, watching for them.',
+    statEffects: [
+      { stat: StatId.NOV, amount: 4, label: '+NOV' },
+    ],
+    choices: [
+      {
+        id: 'turtle-male-pursue',
+        label: 'Chase a female and hold on',
+        description: 'Grip her shell with your fore-claws and stay on for hours while rival males bite at your flippers and tail.',
+        narrativeResult: 'You reach her as she surfaces and hook your claws over the edge of her shell. Other males circle and bite at your tail. You hold on while she swims, breathes, and swims again.',
+        statEffects: [
+          { stat: StatId.HOM, amount: 6, duration: 2, label: '+HOM' },
+          { stat: StatId.ADV, amount: 3, duration: 2, label: '+ADV' },
+        ],
+        consequences: [
+          { type: 'set_flag', flag: 'mating-attempted' },
+          { type: 'modify_weight', amount: -2 },
+        ],
+        revocable: false,
+        style: 'default',
+      },
+      {
+        id: 'turtle-male-graze',
+        label: 'Go back to the seagrass',
+        description: 'Leave the shallows to the other males and feed.',
+        narrativeResult: 'You turn away from the churn of bodies and go back down to the grass.',
+        statEffects: [
+          { stat: StatId.NOV, amount: -3, label: '-NOV' },
+        ],
+        consequences: [
+          { type: 'modify_weight', amount: 1 },
+        ],
+        revocable: false,
+        style: 'default',
+      },
+    ],
+    conditions: [
+      { type: 'species', speciesIds: ['green-sea-turtle'] },
+      { type: 'season', seasons: ['spring', 'summer'] },
+      { type: 'sex', sex: 'male' },
+      { type: 'age_range', min: 240 },
+      { type: 'no_flag', flag: 'mated-this-season' },
+    ],
+    weight: 15,
+    cooldown: 8,
+    tags: ['reproduction', 'mating'],
   },
 
   {
@@ -1259,7 +1328,7 @@ const turtleEvents: GameEvent[] = [
         revocable: false,
         style: 'default',
         deathChance: {
-          probability: 0.10,
+          probability: 0.004,
           cause: 'Caught in a shrimp trawl. Drowned before the net was hauled.',
           statModifiers: [{ stat: StatId.HEA, factor: -0.002 }],
         },
@@ -1272,7 +1341,7 @@ const turtleEvents: GameEvent[] = [
         revocable: false,
         style: 'danger',
         deathChance: {
-          probability: 0.18,
+          probability: 0.008,
           cause: 'Tangled in the trawl. Held under until the air was gone.',
           statModifiers: [{ stat: StatId.HEA, factor: -0.003 }],
         },
@@ -1301,7 +1370,7 @@ const turtleEvents: GameEvent[] = [
     subEvents: [
       {
         eventId: 'turtle-longline-drown',
-        chance: 0.14,
+        chance: 0.005,
         conditions: [],
         narrativeText: 'The hook sets deep. The line holds you under. You cannot surface to breathe.',
         footnote: '(Drowned on longline)',
@@ -1334,7 +1403,7 @@ const turtleEvents: GameEvent[] = [
     subEvents: [
       {
         eventId: 'turtle-channel-strike',
-        chance: 0.10,
+        chance: 0.004,
         conditions: [],
         narrativeText: 'A hull shadow passes over you. Then the propeller. The blades catch your carapace.',
         footnote: '(Killed by vessel strike)',
