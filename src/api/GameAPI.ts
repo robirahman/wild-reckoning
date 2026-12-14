@@ -18,9 +18,9 @@
  */
 
 import { useGameStore, type GameState } from '../store/gameStore';
-import { beginTurn, commitTurn, dismissResults, resolveDeathRoll as resolveTurnDeathRoll } from '../engine/TurnPipeline';
+import { beginTurn, commitTurn, dismissResults, resolveDeathRoll as resolveTurnDeathRoll, type GameStore } from '../engine/TurnPipeline';
 import { getLifeOutcome } from '../engine/LifeOutcome';
-import { StatId, computeEffectiveValue } from '../types/stats';
+import { StatId, computeEffectiveValue, type LifetimeStats } from '../types/stats';
 import { categorizeDeathCause } from '../engine/DeathCauses';
 import type { DeathCategory } from '../engine/DeathCauses';
 import { getSpeciesBundle, getAllSpeciesIds } from '../data/species';
@@ -122,7 +122,7 @@ export interface RunSummary {
   totalFitness: number;
   /** Reproductive-success letter grade, or 'N/A' if the animal died before it could breed */
   grade: string;
-  lifetimeStats: any; // LifetimeStats type from stats.ts
+  lifetimeStats: LifetimeStats;
   timeline: TimelineEntry[];
 }
 
@@ -161,9 +161,9 @@ export class GameAPI {
   static readonly speciesIds = getAllSpeciesIds();
   static readonly backstoryOptions = BACKSTORY_OPTIONS;
 
-  private _store: any; // Using any to avoid complex Zustand type issues in constructor for now
+  private _store: GameStore;
 
-  constructor(customStore?: any) {
+  constructor(customStore?: GameStore) {
     this._store = customStore || useGameStore;
   }
 
@@ -710,8 +710,7 @@ function summarizeTurnResult(tr: TurnResult, statDelta: StatSnapshot): TurnResul
       deathRollSurvived: o.deathRollSurvived,
       deathRollProbability: o.deathRollProbability,
       weightChange: o.consequences
-        .filter((c: any) => c.type === 'modify_weight')
-        .reduce((sum: number, c: any) => sum + (c.amount ?? 0), 0),
+        .reduce((sum, c) => sum + (c.type === 'modify_weight' ? c.amount : 0), 0),
     })),
     healthNarratives: tr.healthNarratives,
     weightChange: tr.weightChange,

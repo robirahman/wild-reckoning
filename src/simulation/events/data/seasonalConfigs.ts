@@ -1,6 +1,6 @@
 import type { EmotionalTone } from '../../narrative/types';
 import type { SimulationContext, SimulationChoice } from '../types';
-import type { StatEffect } from '../../../types/events';
+import type { StatEffect, Consequence } from '../../../types/events';
 import { StatId } from '../../../types/stats';
 import { resolveExposure } from '../../interactions/exposure';
 
@@ -39,7 +39,7 @@ export interface SeasonalTriggerConfig {
   /** Stat effects applied when event fires */
   statEffects: StatEffect[] | ((ctx: SimulationContext) => StatEffect[]);
   /** Consequences applied when event fires */
-  consequences: any[] | ((ctx: SimulationContext) => any[]);
+  consequences: Consequence[] | ((ctx: SimulationContext) => Consequence[]);
 
   /** Narrative builder */
   narrative: (ctx: SimulationContext) => {

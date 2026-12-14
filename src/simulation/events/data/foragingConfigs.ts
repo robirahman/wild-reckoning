@@ -1,8 +1,7 @@
-import type { EventCategory } from '../../../types/events';
+import type { EventCategory, Consequence, StatEffect } from '../../../types/events';
 import type { EmotionalTone } from '../../narrative/types';
 import type { SimulationContext, SimulationChoice } from '../types';
 import type { HarmType } from '../../harm/types';
-import type { StatEffect } from '../../../types/events';
 import type { BodyZone } from '../../anatomy/types';
 import { StatId } from '../../../types/stats';
 
@@ -62,7 +61,7 @@ export interface ForagingScenario {
   /** Base stat effects on resolve (before choice) */
   statEffects: StatEffect[];
   /** Base consequences on resolve (before choice) */
-  consequences: any[];
+  consequences: Consequence[];
   emotionalTone: EmotionalTone;
   /** Choices available */
   choices: SimulationChoice[];
@@ -99,7 +98,7 @@ export interface ToxicPlantConfig {
 
   harmType: HarmType;
   magnitudeRange: [number, number];
-  targetZone: BodyZone | 'random' | 'internal';
+  targetZone: BodyZone | 'random';
   spread: number;
   sourceLabel: string;
 

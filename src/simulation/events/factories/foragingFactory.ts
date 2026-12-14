@@ -248,7 +248,7 @@ export function createToxicPlantTrigger(config: ToxicPlantConfig): SimulationTri
             narrativeText.substring(0, 200) + '...',
             config.clinicalDetail,
             'high',
-            [config.targetZone as any],
+            config.targetZone === 'random' ? undefined : [config.targetZone],
           )],
           environment: env,
           emotionalTone: config.emotionalTone,

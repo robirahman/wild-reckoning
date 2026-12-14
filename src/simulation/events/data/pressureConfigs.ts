@@ -1,6 +1,6 @@
 import type { EmotionalTone } from '../../narrative/types';
 import type { SimulationContext, SimulationChoice } from '../types';
-import type { StatEffect, EventCategory } from '../../../types/events';
+import type { StatEffect, EventCategory, Consequence } from '../../../types/events';
 import type { NarrativeEntity } from '../../narrative/types';
 import { StatId } from '../../../types/stats';
 import { resolveExposure } from '../../interactions/exposure';
@@ -27,7 +27,7 @@ export interface PressureConfig {
   resolve: (ctx: SimulationContext) => {
     narrative: string;
     statEffects: StatEffect[];
-    consequences: any[];
+    consequences: Consequence[];
     entity?: NarrativeEntity;
     actionDetail: string;
     clinicalDetail: string;
@@ -139,7 +139,7 @@ export const STARVATION_PRESSURE_CONFIG: PressureConfig = {
             humanProximity: terrain === 'plain' ? 0.04 : 0,
           });
 
-          const consequences: any[] = [];
+          const consequences: Consequence[] = [];
           if (forage.caloriesGained !== 0) {
             consequences.push({ type: 'add_calories' as const, amount: forage.caloriesGained, source: 'desperate-foraging' });
           }

@@ -1,6 +1,6 @@
-import { GameAPI } from '../../src/api/GameAPI';
+import { GameAPI, type StartOptions } from '../../src/api/GameAPI';
 import { createGameStore } from '../../src/store/gameStore';
-import { serializeState, deserializeState } from '../../src/store/persistence';
+import { serializeState, deserializeState, type SerializedState } from '../../src/store/persistence';
 import type { Env } from './index';
 
 function getSessionId(request: Request): string {
@@ -16,8 +16,8 @@ async function runWithAPI(
   sessionId: string,
   fn: (api: GameAPI) => Response,
 ): Promise<Response> {
-  const saved = await env.GAME_STATE.get(sessionId, 'json');
-  const initialState = saved ? deserializeState(saved as any) : {};
+  const saved = await env.GAME_STATE.get<SerializedState>(sessionId, 'json');
+  const initialState = saved ? deserializeState(saved) : {};
   const store = createGameStore(initialState);
   const api = new GameAPI(store);
 
@@ -51,7 +51,7 @@ export async function handleApiRequest(
           return errorResponse('Method Not Allowed', 405);
         const body = await request.json();
         return await runWithAPI(env, sessionId, (api) =>
-          jsonResponse(api.start(body as any)),
+          jsonResponse(api.start(body as StartOptions)),
         );
       }
 
@@ -114,12 +114,12 @@ export async function handleApiRequest(
       default:
         return errorResponse('Not Found', 404);
     }
-  } catch (err: any) {
-    return errorResponse(err.message || 'Internal Error', 400);
+  } catch (err) {
+    return errorResponse((err instanceof Error && err.message) || 'Internal Error', 400);
   }
 }
 
-function jsonResponse(data: any): Response {
+function jsonResponse(data: unknown): Response {
   return new Response(JSON.stringify(data), {
     headers: { 'Content-Type': 'application/json' },
   });

@@ -1,9 +1,8 @@
-import type { EventCategory } from '../../../types/events';
+import type { EventCategory, Consequence, StatEffect } from '../../../types/events';
 import type { EmotionalTone } from '../../narrative/types';
 import type { SimulationContext, SimulationChoice } from '../types';
 import type { HarmEvent, HarmType } from '../../harm/types';
 import type { BodyZone } from '../../anatomy/types';
-import type { StatEffect } from '../../../types/events';
 import type { NarrativeEntity } from '../../narrative/types';
 import { StatId } from '../../../types/stats';
 import { resolveExposure } from '../../interactions/exposure';
@@ -72,7 +71,7 @@ export interface EnvironmentalHazardConfig {
   /** Stat effects applied when event fires */
   statEffects: StatEffect[] | ((ctx: SimulationContext) => StatEffect[]);
   /** Consequences applied when event fires */
-  consequences?: any[] | ((ctx: SimulationContext) => any[]);
+  consequences?: Consequence[] | ((ctx: SimulationContext) => Consequence[]);
   /** Harm template (undefined = no base harm) */
   harmTemplate?: HarmTemplate | ((ctx: SimulationContext) => HarmTemplate);
 

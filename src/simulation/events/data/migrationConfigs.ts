@@ -1,7 +1,6 @@
-import type { EventCategory } from '../../../types/events';
+import type { EventCategory, Consequence, StatEffect } from '../../../types/events';
 import type { EmotionalTone } from '../../narrative/types';
 import type { SimulationContext, SimulationChoice } from '../types';
-import type { StatEffect } from '../../../types/events';
 import { StatId } from '../../../types/stats';
 import { resolveExposure } from '../../interactions/exposure';
 
@@ -21,7 +20,7 @@ export interface MigrationTriggerConfig {
   /** Build the resolve payload from context */
   buildResolve: (ctx: SimulationContext) => {
     statEffects: StatEffect[];
-    consequences: any[];
+    consequences: Consequence[];
     narrativeText: string;
     /** emotional tone for narrative context */
     emotionalTone: EmotionalTone;
@@ -122,7 +121,7 @@ export const WINTER_YARD_SCOUT_CONFIG: MigrationTriggerConfig = {
         modifyOutcome(base, innerCtx) {
           // Exploring unfamiliar territory has risks
           const roadCrossing = innerCtx.rng.chance(0.15);
-          const consequences: any[] = [
+          const consequences: Consequence[] = [
             { type: 'set_flag' as const, flag: 'scouting-winter-yard' as const },
           ];
 
