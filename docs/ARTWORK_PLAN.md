@@ -38,7 +38,7 @@ Contents
 6. Add its line to `src/data/artManifest.ts` or `src/data/illustrations.ts` (or the event's `image:` line).
 7. Run the two checks in 6.2, then `npm run dev` and look at it where it appears (6.3).
 
-Before registering any event illustration in a shared pool, read 4.5.2: the event picture picker needs a small species filter first.
+Event pictures are filtered by species: the picker only uses files in the playing species' folder (4.5.2), so category pools and shared tags are safe to fill.
 
 ---
 
@@ -46,9 +46,9 @@ Before registering any event illustration in a shared pool, read 4.5.2: the even
 
 ### 2.1 Where the look comes from
 
-The concept mockup, `Wildlife adventure game.jpg` at the repository root, sets the tone: a typewriter face on near-white paper, thin black rules, a single picture beside each event, and black line-drawn icons in framed squares. The parasite icons pair the organism with a small framed inset of the organ it attacks: a roundworm with a stomach inset framed in red, a meningeal worm with a brain inset framed in violet. The tick has no inset, and the injury icon is a plain line drawing of a fractured leg bone.
+The concept mockup, `docs/concept/wildlife-adventure-game.jpg`, sets the tone: a typewriter face on near-white paper, thin black rules, a single picture beside each event, and black line-drawn icons in framed squares. The parasite icons pair the organism with a small framed inset of the organ it attacks: a roundworm with a stomach inset framed in red, a meningeal worm with a brain inset framed in violet. The tick has no inset, and the injury icon is a plain line drawing of a fractured leg bone.
 
-The game's writing guide, `NARRATIVE_REWRITE.md`, asks for the animal's own sensory experience: accurate anatomy, no sentiment, no human concepts, humans as strange shapes rather than characters. The pictures follow the same rules.
+The game's writing guide, `docs/NARRATIVE_REWRITE.md`, asks for the animal's own sensory experience: accurate anatomy, no sentiment, no human concepts, humans as strange shapes rather than characters. The pictures follow the same rules.
 
 ### 2.2 The look: a naturalist's field notebook
 
@@ -167,7 +167,7 @@ Make the anchors first. Before any production work, make these four pictures and
 Subject: An adult white-tailed doe (Odocoileus virginianus) in her grey-brown autumn coat, standing in three-quarter view facing left, head up, large ears turned forward; white throat patch, white eye ring and white band behind the black nose; tail down, showing its brown upper side. Behind her, a few loose strokes of aspen trunks and one spruce; leaf litter under her hooves.
 ```
 
-2. Icon anchor (`parasites/gi-roundworm.webp`). Crop the roundworm icon out of `Wildlife adventure game.jpg` (the first icon under "Parasitic Infections") and attach it:
+2. Icon anchor (`parasites/gi-roundworm.webp`). Crop the roundworm icon out of `docs/concept/wildlife-adventure-game.jpg` (the first icon under "Parasitic Infections") and attach it:
 
 ```text
 Redraw the attached icon as a clean, finished icon, keeping its idea and layout: the worm drawn large, the stomach in a small inset in the lower-right corner framed by a thin red line.
@@ -228,9 +228,9 @@ public/images/
 
 | Slot | Generate at | Export | Display | Format | Budget (aim) |
 |---|---|---|---|---|---|
-| Portrait | 1:1 (1024 x 1024) | 512 x 512 | small card art (slot being added); sharp up to 256 CSS px | lossy WebP q80 | 60 KB (30 to 45) |
+| Portrait | 1:1 (1024 x 1024) | 512 x 512 | 64 x 64 CSS px on the start screen, 96 x 96 in the stats panel (`object-fit: cover`); sharp up to 256 CSS px | lossy WebP q80 | 60 KB (30 to 45) |
 | Icon | 1:1 | 256 x 256, transparent | `.cardIcon` is 40 x 40 CSS px; sharp up to 128 | lossy WebP q85, lossless alpha | 30 KB (8 to 15) |
-| Silhouette | 3:2 (1248 x 832) | 360 x 240, transparent | small (slot being added); sharp up to 180 x 120 CSS px | lossy WebP q85, lossless alpha | 20 KB (3 to 10) |
+| Silhouette | 3:2 (1248 x 832) | 360 x 240, transparent | 48 x 48 CSS px box beside the body-condition gauge (`object-fit: contain`, so 3:2 art shows at 48 x 32); sharp up to 180 x 120 CSS px | lossy WebP q85, lossless alpha | 20 KB (3 to 10) |
 | Event | 4:3 (1184 x 864) | 800 x 600 | 120 x 90 CSS px box, `object-fit: cover`; sharp up to 400 x 300 | lossy WebP q75 to q80 | 150 KB (60 to 110) |
 | Biome header | 21:9 (1536 x 672) | 1280 x 560 | no slot yet | lossy WebP q75 | 120 KB (60 to 90) |
 
@@ -357,7 +357,7 @@ How to draw them:
 
 Red and violet match the mockup's frames and the game's `--color-danger` and `--color-accent`. The colour is a secondary cue: the organ drawing itself names the system, so nothing depends on colour alone.
 
-Status column: Shown = the species can catch it and the Parasitic Infections panel shows its card today. Hidden = the species can catch it, but the panel only shows the five shared deer parasites, so no card (and no icon) appears until the panel reads the species bundle (Data note 5). Unused = defined, but nothing in the game adds it yet. Tier 1 is every deer parasite (as planned); otherwise Tier 2 = can be caught, Tier 3 = unused.
+Status column: Shown = the species can catch it, and the Parasitic Infections panel shows its card (the panel reads each species' own parasite list). Unused = defined, but nothing in the game adds it yet. Tier 1 is every deer parasite (as planned); otherwise Tier 2 = can be caught, Tier 3 = unused.
 
 Consistency: make the four ticks (`lone-star-tick`, `deer-tick`, `winter-tick`, `elephant-tick`) as an edit chain from the first finished tick, changing only the markings and body shape; do the same for `canine-distemper` and `morbillivirus` (both morbilliviruses; only the inset differs) and for the two mange keys.
 
@@ -369,49 +369,49 @@ Consistency: make the four ticks (`lone-star-tick`, `deer-tick`, `winter-tick`, 
 | `liver-fluke` | Liver Fluke | Fascioloides magna | white-tailed-deer | Shown | 1 | A large, flat, leaf-shaped fluke, broadly oval, with its branching gut drawn as fine lines. | a liver, red frame |
 | `nasal-bot-fly` | Nasal Bot Fly | Cephenemyia stimulator | white-tailed-deer | Unused | 1 | A plump, segmented bot-fly larva with rings of tiny spines and two mouth hooks at the narrow front end. | the nasal passages of a deer head in section, blue frame |
 | `chronic-wasting-disease` | Chronic Wasting Disease | CWD prion (PrPSc) | white-tailed-deer | Unused | 1 | A deer brain in side view whose tissue is full of small round holes, like a sponge. | none |
-| `deer-tick` | Deer Tick | Ixodes scapularis | white-tailed-deer | Hidden | 1 | An adult female blacklegged tick seen from above: small dark shield behind the head, dark legs, the body behind the shield lightly stippled. | none |
-| `winter-tick` | Winter Tick | Dermacentor albipictus | white-tailed-deer | Hidden | 1 | An engorged adult female winter tick: a large swollen oval body with a tiny head, short legs and a small pale, marbled shield. | none |
+| `deer-tick` | Deer Tick | Ixodes scapularis | white-tailed-deer | Shown | 1 | An adult female blacklegged tick seen from above: small dark shield behind the head, dark legs, the body behind the shield lightly stippled. | none |
+| `winter-tick` | Winter Tick | Dermacentor albipictus | white-tailed-deer | Shown | 1 | An engorged adult female winter tick: a large swollen oval body with a tiny head, short legs and a small pale, marbled shield. | none |
 | `epizootic-hemorrhagic-disease` | Epizootic Hemorrhagic Disease | Orbivirus (EHDV) | white-tailed-deer | Unused | 1 | A tiny biting midge (Culicoides) in side view, its spotted wings folded flat over the back. | a small blood vessel, rose frame |
 | `sarcoptic-mange` | Sarcoptic Mange | Sarcoptes scabiei | gray-wolf | Unused | 3 | A mange mite under the microscope: a round body with fine spines and pegs on the back and four pairs of short, stubby legs. | none |
 | `canine-distemper` | Canine Distemper | Canine distemper virus (CDV) | gray-wolf | Unused | 3 | A round virus particle under the microscope, its envelope fringed with short surface spikes. | a brain in side view, violet frame |
 | `rabies` | Rabies | Lyssavirus | gray-wolf | Unused | 3 | A small group of bullet-shaped virus particles (one end rounded, the other flat), under the microscope. | a brain in side view, violet frame |
 | `parvovirus` | Canine Parvovirus | Canine parvovirus type 2 (CPV-2) | gray-wolf | Unused | 3 | A small, round, many-faceted virus particle with no envelope, under the microscope. | a loop of intestine, red frame |
-| `elephant-roundworm` | Elephant Roundworm | Murshidia sp. | african-elephant | Hidden | 2 | A short, stout strongyle worm with a cup-shaped mouth capsule at its front end. | a loop of large intestine, red frame |
-| `elephant-tick` | Elephant Tick | Amblyomma tholloni | african-elephant | Hidden | 2 | A large hard tick seen from above, its shield covered in an ornate pale pattern. | none |
+| `elephant-roundworm` | Elephant Roundworm | Murshidia sp. | african-elephant | Shown | 2 | A short, stout strongyle worm with a cup-shaped mouth capsule at its front end. | a loop of large intestine, red frame |
+| `elephant-tick` | Elephant Tick | Amblyomma tholloni | african-elephant | Shown | 2 | A large hard tick seen from above, its shield covered in an ornate pale pattern. | none |
 | `trypanosomiasis` | Trypanosomiasis | Trypanosoma sp. | african-elephant | Unused | 3 | A single trypanosome under the microscope: a long, wavy cell with a rippling membrane along one side and a long whip-like flagellum. | red blood cells, rose frame |
-| `sea-lice` | Sea Lice | Lepeophtheirus salmonis | chinook-salmon | Hidden | 2 | An adult female salmon louse seen from above: a broad, shield-shaped front body, a small rear body and two long egg strings trailing behind. | none |
+| `sea-lice` | Sea Lice | Lepeophtheirus salmonis | chinook-salmon | Shown | 2 | An adult female salmon louse seen from above: a broad, shield-shaped front body, a small rear body and two long egg strings trailing behind. | none |
 | `ich-white-spot` | Ich / White Spot Disease | Ichthyophthirius multifiliis | chinook-salmon | Unused | 3 | A large, round, ciliated single cell with a horseshoe-shaped nucleus, under the microscope. | fish gills, blue frame |
 | `bacterial-kidney-disease` | Bacterial Kidney Disease | Renibacterium salmoninarum | chinook-salmon | Unused | 3 | Small, short rod-shaped bacteria lying in pairs, under the microscope. | a kidney, orange frame |
-| `trichinella` | Trichinella | Trichinella nativa | polar-bear | Hidden | 2 | A larva coiled tightly inside a lemon-shaped capsule. | a bundle of striped muscle fibres, ochre frame |
+| `trichinella` | Trichinella | Trichinella nativa | polar-bear | Shown | 2 | A larva coiled tightly inside a lemon-shaped capsule. | a bundle of striped muscle fibres, ochre frame |
 | `mange-mites` | Mange Mites | Sarcoptes scabiei | polar-bear | Unused | 3 | A mange mite under the microscope: a round body with fine spines and pegs on the back and four pairs of short, stubby legs. | none |
 | `morbillivirus` | Phocine Distemper | Phocine distemper virus (PDV) | polar-bear | Unused | 3 | A round virus particle under the microscope, its envelope fringed with short surface spikes. | a pair of lungs, blue frame |
-| `fibropapillomatosis` | Fibropapillomatosis | Chelonid herpesvirus 5 | green-sea-turtle | Hidden | 2 | A sea turtle's front flipper with several lumpy, cauliflower-like tumours on its skin. | none |
-| `spirorchid-fluke` | Spirorchid Blood Fluke | Neospirorchis spp. | green-sea-turtle | Hidden | 2 | A long, slender blood fluke. | a heart with its main blood vessels, rose frame |
-| `gut-fluke` | Intestinal Fluke | Cricocephalus spp. | green-sea-turtle | Hidden | 2 | A small, flat, oval fluke with a rim-like collar around its front end and two suckers. | a loop of intestine, red frame |
-| `turtle-leech` | Marine Turtle Leech | Ozobranchus branchiatus | green-sea-turtle | Hidden | 2 | A small, segmented marine leech with a row of finger-like gill lobes along each side. | none |
+| `fibropapillomatosis` | Fibropapillomatosis | Chelonid herpesvirus 5 | green-sea-turtle | Shown | 2 | A sea turtle's front flipper with several lumpy, cauliflower-like tumours on its skin. | none |
+| `spirorchid-fluke` | Spirorchid Blood Fluke | Neospirorchis spp. | green-sea-turtle | Shown | 2 | A long, slender blood fluke. | a heart with its main blood vessels, rose frame |
+| `gut-fluke` | Intestinal Fluke | Cricocephalus spp. | green-sea-turtle | Shown | 2 | A small, flat, oval fluke with a rim-like collar around its front end and two suckers. | a loop of intestine, red frame |
+| `turtle-leech` | Marine Turtle Leech | Ozobranchus branchiatus | green-sea-turtle | Shown | 2 | A small, segmented marine leech with a row of finger-like gill lobes along each side. | none |
 | `barnacle-overload` | Barnacle Overload | Chelonibia testudinaria | green-sea-turtle | Unused | 3 | A cluster of turtle barnacles, low volcano-shaped shells with ridged plates, growing on a piece of sea turtle shell. | none |
 | `oe-protozoan` | OE Protozoan | Ophryocystis elektroscirrha | monarch-butterfly | Unused | 3 | Under the microscope: a butterfly's overlapping abdominal scales with many small, dark, lemon-shaped spores lying between them. | none |
-| `tachinid-parasitoid` | Tachinid Parasitoid | Lespesia archippivora | monarch-butterfly | Hidden | 2 | A bristly tachinid fly in side view, stout like a house fly, with strong bristles on its body. | a monarch caterpillar, slate grey frame |
-| `fig-nematode` | Fig Nematode | Parasitodiplogaster laevigata | fig-wasp | Hidden | 2 | Three tiny, slender nematodes curled together. | a fig wasp larva, slate grey frame |
-| `parasitoid-wasp` | Non-Pollinating Fig Wasp | Idarnes sp. | fig-wasp | Hidden | 2 | A female non-pollinating fig wasp with a thin ovipositor longer than her whole body. | none |
+| `tachinid-parasitoid` | Tachinid Parasitoid | Lespesia archippivora | monarch-butterfly | Shown | 2 | A bristly tachinid fly in side view, stout like a house fly, with strong bristles on its body. | a monarch caterpillar, slate grey frame |
+| `fig-nematode` | Fig Nematode | Parasitodiplogaster laevigata | fig-wasp | Shown | 2 | Three tiny, slender nematodes curled together. | a fig wasp larva, slate grey frame |
+| `parasitoid-wasp` | Non-Pollinating Fig Wasp | Idarnes sp. | fig-wasp | Shown | 2 | A female non-pollinating fig wasp with a thin ovipositor longer than her whole body. | none |
 | `fungal-infection` | Fig Cavity Fungus | Fusarium solani | fig-wasp | Unused | 3 | Under the microscope: branching fungal threads with curved, canoe-shaped spores divided into several cells. | a fig wasp larva, slate grey frame |
 | `dicyemid-parasite` | Dicyemid Parasite | Dicyema typus | common-octopus | Unused | 3 | Under the microscope: a tiny worm-like animal made of a few large cells, with a rounded cap at the front and fine cilia all over. | a kidney sac, orange frame |
 | `aggregata-coccidian` | Coccidian Parasite | Aggregata octopiana | common-octopus | Unused | 3 | Under the microscope: round cysts packed with many small spore cases. | a loop of intestine, red frame |
-| `vibrio-infection` | Vibrio Infection | Vibrio alginolyticus | common-octopus | Hidden | 2 | Under the microscope: curved, comma-shaped bacteria, each with one long whip-like tail. | an octopus arm tip with a pale sore, slate grey frame |
-| `varroa-mite` | Varroa Mite | Varroa destructor | honeybee-worker | Hidden | 2 | A varroa mite seen from above: an oval shield wider than it is long, with short legs crowded at the front edge. | none |
-| `nosema-ceranae` | Nosema | Nosema ceranae | honeybee-worker | Hidden | 2 | Under the microscope: a scatter of small oval spores. | a bee midgut, red frame |
+| `vibrio-infection` | Vibrio Infection | Vibrio alginolyticus | common-octopus | Shown | 2 | Under the microscope: curved, comma-shaped bacteria, each with one long whip-like tail. | an octopus arm tip with a pale sore, slate grey frame |
+| `varroa-mite` | Varroa Mite | Varroa destructor | honeybee-worker | Shown | 2 | A varroa mite seen from above: an oval shield wider than it is long, with short legs crowded at the front edge. | none |
+| `nosema-ceranae` | Nosema | Nosema ceranae | honeybee-worker | Shown | 2 | Under the microscope: a scatter of small oval spores. | a bee midgut, red frame |
 | `deformed-wing-virus` | Deformed Wing Virus | Deformed wing virus (DWV) | honeybee-worker | Unused | 3 | A worker honeybee in side view with small, crumpled, shrivelled wings. | none |
-| `avian-malaria` | Avian Malaria | Plasmodium relictum | arctic-tern | Hidden | 2 | A mosquito (Culex) in side view. | oval, nucleated bird red blood cells, some with dark parasites inside, rose frame |
-| `feather-lice` | Feather Lice | Quadraceps punctatus | arctic-tern | Hidden | 2 | A flat, elongated chewing louse gripping the barbs of a feather. | none |
+| `avian-malaria` | Avian Malaria | Plasmodium relictum | arctic-tern | Shown | 2 | A mosquito (Culex) in side view. | oval, nucleated bird red blood cells, some with dark parasites inside, rose frame |
+| `feather-lice` | Feather Lice | Quadraceps punctatus | arctic-tern | Shown | 2 | A flat, elongated chewing louse gripping the barbs of a feather. | none |
 | `cestode-tapeworm` | Intestinal Tapeworm | Tetrabothrius erostris | arctic-tern | Unused | 3 | A ribbon-like tapeworm with a tiny head and a long chain of segments. | a loop of intestine, red frame |
 | `avian-cholera` | Avian Cholera | Pasteurella multocida | arctic-tern | Unused | 3 | Under the microscope: short, oval rod-shaped bacteria, darker at both ends. | red blood cells, rose frame |
-| `chytrid-fungus` | Chytrid Fungus | Batrachochytrium dendrobatidis | poison-dart-frog | Hidden | 2 | Under the microscope: frog skin cells with round spore cases inside them, each spore case with a short discharge tube. | none |
-| `frog-nematode` | Lung Nematode | Rhabdias pseudosphaerocephala | poison-dart-frog | Hidden | 2 | A slender nematode in loose loops. | a pair of frog lungs, blue frame |
+| `chytrid-fungus` | Chytrid Fungus | Batrachochytrium dendrobatidis | poison-dart-frog | Shown | 2 | Under the microscope: frog skin cells with round spore cases inside them, each spore case with a short discharge tube. | none |
+| `frog-nematode` | Lung Nematode | Rhabdias pseudosphaerocephala | poison-dart-frog | Shown | 2 | A slender nematode in loose loops. | a pair of frog lungs, blue frame |
 | `myxosporidian` | Myxosporidian Protozoan | Myxobolus sp. | poison-dart-frog | Unused | 3 | Under the microscope: oval spores, each with two small pear-shaped capsules at one end (keep the capsules small and close together so they do not look like eyes). | a bundle of striped muscle fibres, ochre frame |
-| `chicken-mite` | Red Mite | Dermanyssus gallinae | chicken | Hidden | 2 | A red mite seen from above: a rounded, swollen body and long legs. | none |
-| `scaly-leg-mite` | Scaly Leg Mite | Knemidocoptes mutans | chicken | Hidden | 2 | A chicken's lower leg and foot with its scales lifted and crusted. | none |
-| `pig-louse` | Hog Louse | Haematopinus suis | pig | Hidden | 2 | A large sucking louse seen from above: a flat body, narrow head and claw-tipped legs. | none |
-| `swine-roundworm` | Large Roundworm | Ascaris suum | pig | Hidden | 2 | A large, thick roundworm in loose coils. | a loop of intestine, red frame |
+| `chicken-mite` | Red Mite | Dermanyssus gallinae | chicken | Shown | 2 | A red mite seen from above: a rounded, swollen body and long legs. | none |
+| `scaly-leg-mite` | Scaly Leg Mite | Knemidocoptes mutans | chicken | Shown | 2 | A chicken's lower leg and foot with its scales lifted and crusted. | none |
+| `pig-louse` | Hog Louse | Haematopinus suis | pig | Shown | 2 | A large sucking louse seen from above: a flat body, narrow head and claw-tipped legs. | none |
+| `swine-roundworm` | Large Roundworm | Ascaris suum | pig | Shown | 2 | A large, thick roundworm in loose coils. | a loop of intestine, red frame |
 
 Lines for `src/data/artManifest.ts` (add only the lines whose file exists). `mange-mites` (polar bear) and `sarcoptic-mange` (gray wolf) are the same mite, *Sarcoptes scabiei*, so one drawing can serve both keys:
 
@@ -485,18 +485,27 @@ export const PARASITE_ICONS: Partial<Record<string, string>> = {
 
 ### 4.3 Injury icons
 
-Purpose: identifies the injury on its card in "Health Complications" (decorative, `alt=""`). Fifty-nine keys. `leg-fracture` is defined twice (the shared registry, used by the deer and the wolf, and the elephant's own) and `beak-damage` twice (octopus and tern); each key gets one icon.
+Purpose: identifies the injury on its card in "Health Complications" (decorative, `alt=""`). Sixty-eight keys. `leg-fracture` is defined twice (the shared registry, used by the deer and the wolf, and the elephant's own) and `beak-damage` twice (octopus and tern); each key gets one icon.
 
 File: `public/images/injuries/{injuryId}.webp`, 256 x 256, transparent, 30 KB. Prompt: style block (accent: none) + icon format block with "No inset." + subject. Attach the icon anchor. Injury icons have no inset, like the mockup's fractured leg bone.
 
 How to draw them: draw the mark on the body part (a patch of hair, hide, scales, feathers, a fin, a wing, a bone) and, where it makes the icon readable, the thing that caused it, small and to one side (a strand of barbed wire, a tine tip, a thorn). Line only: no red, no blood. Every injury card already names the body part in text.
 
-Status column: Shown = the species can receive it and the Health Complications panel shows it. Unused = nothing in the game adds it yet. In simulation mode the deer can only receive `antler-wound` and `leg-fracture` (Data note 6), so those two come first; `antler-wound` stands in for bites, frostbite and burns there, so it is drawn as a generic puncture-and-tear without an antler.
+Status column: Shown = the species can receive it and the Health Complications panel shows it. Unused = nothing in the game adds it yet. In simulation mode the deer's wounds come from the harm simulation, which names them for what happened: the nine generic wounds at the top of the table (Data note 6). They are drawn on a patch of deer hair, but any species whose wounds come from the harm simulation would share them. `antler-wound` now only comes from losing a rut fight.
 
 | Key (id) | Name | Species | Status | Tier | Subject (paste after the icon format block) |
 |---|---|---|---|---|---|
+| `laceration` | Laceration | white-tailed-deer (harm simulation) | Shown | 1 | A patch of short deer hair with one long, ragged-edged tear through the skin. |
+| `puncture-wound` | Puncture Wound | white-tailed-deer (harm simulation) | Shown | 1 | A patch of short deer hair with an arc of three small, deep, round holes. |
+| `bleeding-wound` | Bleeding Wound | white-tailed-deer (harm simulation) | Shown | 1 | A patch of short deer hair with a short deep cut and a few drops below it, drawn as hollow ink outlines. |
+| `bruising` | Deep Bruising | white-tailed-deer (harm simulation) | Shown | 1 | A patch of short deer hair with a rounded, swollen area shown by concentric ink contour lines. |
+| `burn` | Burn | white-tailed-deer (harm simulation) | Shown | 1 | A patch of short deer hair singed short and curled at the tips, with a small wavy flame outline to one side. |
+| `frostbite` | Frostbite | white-tailed-deer (harm simulation) | Shown | 1 | A deer's ear in profile with its tip outlined in a darker hatched band and a small six-pointed ice crystal beside it. |
+| `sprain` | Sprain | white-tailed-deer (harm simulation) | Shown | 1 | A deer's lower leg and fetlock joint with short curved strain lines around the joint. |
+| `dislocation` | Dislocated Joint | white-tailed-deer (harm simulation) | Shown | 1 | Two leg bones meeting at a joint, the end of one bone shifted out of its socket. |
+| `fracture` | Broken Bone | white-tailed-deer (harm simulation) | Shown | 1 | A long bone drawn whole, with a clean crack across the shaft (distinct from `leg-fracture` by showing no leg outline). |
 | `antler-wound` | Antler Wound | white-tailed-deer | Shown | 1 | A patch of short deer hair with two deep punctures and a short torn edge. |
-| `leg-fracture` | Leg Fracture | white-tailed-deer (also african-elephant) | Shown | 1 | A long leg bone drawn whole, with a jagged crack across the middle of the shaft. |
+| `leg-fracture` | Leg Fracture | african-elephant (also white-tailed-deer, legacy events) | Shown | 1 | A long leg bone drawn whole, with a jagged crack across the middle of the shaft. |
 | `barbed-wire-wound` | Barbed Wire Wound | white-tailed-deer | Unused | 1 | A strand of barbed wire above two shallow parallel scratches in a patch of hair. |
 | `arrow-wound` | Arrow Wound | white-tailed-deer | Unused | 1 | A long, straight, shallow cut across a patch of hair, with the outline of a broadhead arrow point beside it. |
 | `antler-break` | Broken Antler Tine | white-tailed-deer | Unused | 1 | A deer antler with its brow tine snapped off, leaving a jagged stump; the broken piece lies apart. |
@@ -559,6 +568,16 @@ Lines for `src/data/artManifest.ts` (add only the lines whose file exists):
 
 ```ts
 export const INJURY_ICONS: Partial<Record<string, string>> = {
+  // harm simulation (white-tailed-deer)
+  'laceration': 'injuries/laceration.webp',
+  'puncture-wound': 'injuries/puncture-wound.webp',
+  'bleeding-wound': 'injuries/bleeding-wound.webp',
+  'bruising': 'injuries/bruising.webp',
+  'burn': 'injuries/burn.webp',
+  'frostbite': 'injuries/frostbite.webp',
+  'sprain': 'injuries/sprain.webp',
+  'dislocation': 'injuries/dislocation.webp',
+  'fracture': 'injuries/fracture.webp',
   // white-tailed-deer
   'antler-wound': 'injuries/antler-wound.webp',
   'leg-fracture': 'injuries/leg-fracture.webp',
@@ -639,7 +658,7 @@ export const INJURY_ICONS: Partial<Record<string, string>> = {
 
 Purpose: shows the animal's fat reserves at a glance next to the stats panel's "Body condition: Emaciated / Thin / Good / Well fed / Fat" text (scores 1 to 5). Decorative, `alt=""`, because the word is always shown.
 
-Only species with a metabolism configuration report a body condition score, and today that is only the white-tailed deer (Data note 7). So the deer's five silhouettes are Tier 1 and the other species' are Tier 3, useful only once they get a metabolism config.
+Every species shows the body-condition gauge. The deer's score comes from its physiology simulation; the others' are judged from weight, against a healthy adult where the species defines one, otherwise against its starting weight (`src/components/stats/bodyCondition.ts`). The deer's five silhouettes are Tier 1 and the other species' are Tier 3.
 
 File: `public/images/body-condition/{speciesId}/bcs-{score}.webp`, 360 x 240, transparent, 20 KB. Fill: flat warm mid-grey `#8C8273` with a dark outline `#3A342C`. The grey keeps at least 3:1 contrast on both the light theme background (`#fafaf8`, 3.6:1) and the dark panel (`#222226`, 4.2:1), so silhouettes read in both themes without a backing.
 
@@ -707,39 +726,18 @@ For each generated event:
 1. If the event definition has its own `image`, that is used.
 2. Otherwise `pickIllustration()` (`src/engine/IllustrationPicker.ts`) walks the event's `tags` in order; the first tag with a non-empty list in `TAG_ILLUSTRATIONS` wins.
 3. Otherwise it uses the event category's list in `ILLUSTRATION_POOLS`.
-4. If several pictures are listed, one is chosen at random.
+4. Only pictures in the playing species' folder (`events/{category}/{speciesId}/`) count. If several are left, one is chosen from the event id, so a recurring event keeps its picture and the game's random numbers are never used.
 
 Two consequences shape this plan:
 
-- Both lists are shared by all fourteen species. A deer picture in `ILLUSTRATION_POOLS.foraging` would also appear beside a honeybee's foraging event. 4.5.2 fixes this.
+- Both lists are shared by all fourteen species; the species folder in each path keeps them apart (4.5.2).
 - Order matters. A picture registered under a common tag such as `predator` or `human` would win before any later, more specific tag on the same event. So pictures are registered only under the distinctive tags named in the tables, and never under these: `foraging`, `food`, `social`, `predator`, `danger`, `human`, `environmental`, `seasonal`, `weather` (except for the elephant, see its table), `mating`, `reproduction`, `psychological`, `health`, `migration`, `milestone`, `parasite`, `stress`, `trauma`.
 
 The white-tailed deer runs in simulation mode: most of its foraging, predator, migration, social and body-pressure events come from simulation templates, which carry only their template's tags (for example `['foraging', 'food']`) and none of the situation's (no `wolf`, no `winter`). Those events can only be matched by category, so the deer's category pictures are deliberately general, and its simulated seasonal events (insects, antler velvet, winter yard, rut) get no picture, because no single picture suits every season (Data note 3).
 
-#### 4.5.2 Before registering pool pictures: make the picker species-aware
+#### 4.5.2 The picker is species-aware
 
-This is a small code change for the developer, outside the art work, and it should land before any category pool or shared tag gets a picture. Paths already contain the species (`events/{category}/{speciesId}/...`), so the picker only needs to ignore other species' files and skip tags that have nothing for this species. A sketch:
-
-```ts
-// src/engine/IllustrationPicker.ts (sketch)
-export function pickIllustration(event: GameEvent, speciesId: string): string | undefined {
-  // Paths look like 'events/{category}/{speciesId}/{file}.webp'
-  const mine = (pool: string[] = []) => pool.filter((p) => p.split('/')[2] === speciesId);
-  // Choose by event id rather than the game RNG, so adding art never changes a seeded game
-  const choose = (pool: string[]) =>
-    pool[[...event.id].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7) % pool.length];
-  for (const tag of event.tags) {
-    const pool = mine(TAG_ILLUSTRATIONS[tag]);
-    if (pool.length > 0) return choose(pool);
-  }
-  const pool = mine(ILLUSTRATION_POOLS[event.category]);
-  return pool.length > 0 ? choose(pool) : undefined;
-}
-```
-
-The two call sites pass the species id: `resolveEvent()` in `src/engine/EventGenerator.ts` (`ctx.config.id`) and the turn pipeline in `src/engine/TurnPipeline.ts` (`state.speciesBundle.config.id`). Choosing by event id also means a recurring event keeps its picture, while simulated events (whose ids include the turn) vary.
-
-Until that change lands, register only the entries the tables do not mark with a dagger (†): `image:` lines on events, and tags used by one species only. Leave `ILLUSTRATION_POOLS` empty.
+`pickIllustration(event, speciesId)` in `src/engine/IllustrationPicker.ts` ignores every path whose species folder (`events/{category}/{speciesId}/...`) is not the species being played, and skips a tag that has nothing for that species. A path without a species folder would be shared by every species, so always use the folder. The choice among several pictures is keyed on the event id rather than the game's random numbers, so registering art never changes a seeded game. A recurring event keeps its picture, while simulated events (whose ids include the turn) vary. `src/engine/__tests__/IllustrationPicker.test.ts` covers this.
 
 #### 4.5.3 How to register a picture
 
@@ -747,9 +745,7 @@ The Register column in each table uses three forms. Paths are relative to `publi
 
 - pool `foraging`: append the path to that category's array in `ILLUSTRATION_POOLS` in `src/data/illustrations.ts`.
 - tag `shelter`: add the path to `TAG_ILLUSTRATIONS` under that key, creating the key if it is missing (quote keys that contain a hyphen).
-- image on `seasonal-summer-storm`: add an `image:` line to that event's object in the file named under the table. Use this for events whose tags cannot single them out. The event card treats it exactly like a picked picture, so it takes the same relative path, provided the card resolves the path with `artUrl()` when it renders (if paths are instead resolved inside the picker, write `image: artUrl('events/...')`).
-
-† marks a pool, or a tag that several species use: register it only after the species-aware picker from 4.5.2 is in place.
+- image on `seasonal-summer-storm`: add an `image:` line to that event's object in the file named under the table. Use this for events whose tags cannot single them out. The event card treats it exactly like a picked picture and resolves it with `artUrl()`, so it takes the same relative path.
 
 Several species can share a tag key (`hunting` has deer, wolf and polar bear pictures): keep one key with all their paths in its array; the species filter sorts them out.
 
@@ -788,7 +784,6 @@ and, inside the `passive-spring-thaw` event in `src/data/events/index.ts`:
     image: 'events/environmental/white-tailed-deer/spring-thaw.webp',
 ```
 
-Of these, `shelter`, `cross-species`, `wolf`, `travel`, `narrative` and the spring-thaw `image:` line are safe before the picker change; the pools, `herd` and `hunting` are not.
 
 #### 4.5.4 Per-species lists
 
@@ -802,26 +797,26 @@ Accent: deep spruce green; no saturated reds or oranges (2.2). Tier 1 is the ele
 
 | File (under `public/images/`) | Register | Covers | Per 100 turns | Tier | Subject (paste after the event format block) |
 |---|---|---|---|---|---|
-| `events/environmental/white-tailed-deer/woods-edge.webp` | pool `environmental` † | `human-camera-trap`, `human-conservation-ranger`, `human-fence-encounter`, `human-habitat-fragmentation`, `human-light-pollution`, `human-noise-pollution`, `human-researcher-return-fled`, `human-researcher-return-tagged`, `human-road-crossing`, `human-road-crossing-winter`, sim hazards (falls, blizzard, vehicles, fire, flood, barbed wire, ice, mud) | 51 | 1 | Where the woods meet human ground: a wire fence with a barbed top strand along the tree line; beyond it a gravel road shoulder, a line of wooden poles and the stumps of a cleared field. A doe stands just inside the trees, head up, ears toward the open ground. No people, no vehicles. |
-| `events/social/white-tailed-deer/browse-standoff.webp` | pool `social` † | sim social (alarm, rivals, hierarchy, dispersal), `social-territorial-dispute` | 27 | 1 | Two antlerless white-tailed deer at a patch of young browse under overhanging branches. The nearer one stands tall, ears pinned flat back, one foreleg raised to stamp; the other holds its head low with ears sideways, about to give way. |
-| `events/foraging/white-tailed-deer/browse.webp` | pool `foraging` † | sim foraging (browse, orchard, cornfield, mushrooms, toxic plants) | 22 | 1 | A white-tailed doe browsing in northern mixed forest: head low, lips closed on the tip of a maple sapling, ears turned in two directions, tail down. Leaf litter, aspen and birch trunks, one dark spruce behind. |
-| `events/predator/white-tailed-deer/hunting-season.webp` | tag `hunting` † | `deer-bow-season`, `deer-hunting-season` | 18 | 1 | Late-autumn oak woods. Between the trunks, two motionless human shapes, one on a tree stand, one standing, faces turned away; their vests drawn as a dull ochre-olive, the way a deer sees that colour, not bright orange. In the foreground a deer stands frozen, head raised. No weapons shown. |
-| `events/migration/white-tailed-deer/snow-trail.webp` | tag `travel`; pool `migration` † | `migration-spring-return`, `seasonal-migration-decision`, sim migration (yard scouting, travel hazards, spring return) | 15 | 1 | Early-winter dusk. A line of white-tailed deer walks single file on a packed trail through shin-deep snow toward a dark stand of northern white cedar; the trail crosses a plowed two-lane road and the lead deer waits at the snowbank, head up. Two small pale points of distant headlights. |
-| `events/social/white-tailed-deer/does-together.webp` | tag `herd` † | `passive-herd-encounter` | 12 | 1 | Four white-tailed does grazing, loosely spaced, at the edge of a small forest meadow; three heads down, one head up with ears turned toward the trees. |
-| `events/predator/white-tailed-deer/alarm.webp` | pool `predator` † | `deer-bobcat-stalk`, sim predators (wolf, coyote, cougar, hunter) | 12 | 1 | A white-tailed deer at the edge of a clearing in full alarm: head high, ears cupped forward, weight on the haunches, white tail raised and flared. Whatever it has sensed is outside the picture. |
+| `events/environmental/white-tailed-deer/woods-edge.webp` | pool `environmental` | `human-camera-trap`, `human-conservation-ranger`, `human-fence-encounter`, `human-habitat-fragmentation`, `human-light-pollution`, `human-noise-pollution`, `human-researcher-return-fled`, `human-researcher-return-tagged`, `human-road-crossing`, `human-road-crossing-winter`, sim hazards (falls, blizzard, vehicles, fire, flood, barbed wire, ice, mud) | 51 | 1 | Where the woods meet human ground: a wire fence with a barbed top strand along the tree line; beyond it a gravel road shoulder, a line of wooden poles and the stumps of a cleared field. A doe stands just inside the trees, head up, ears toward the open ground. No people, no vehicles. |
+| `events/social/white-tailed-deer/browse-standoff.webp` | pool `social` | sim social (alarm, rivals, hierarchy, dispersal), `social-territorial-dispute` | 27 | 1 | Two antlerless white-tailed deer at a patch of young browse under overhanging branches. The nearer one stands tall, ears pinned flat back, one foreleg raised to stamp; the other holds its head low with ears sideways, about to give way. |
+| `events/foraging/white-tailed-deer/browse.webp` | pool `foraging` | sim foraging (browse, orchard, cornfield, mushrooms, toxic plants) | 22 | 1 | A white-tailed doe browsing in northern mixed forest: head low, lips closed on the tip of a maple sapling, ears turned in two directions, tail down. Leaf litter, aspen and birch trunks, one dark spruce behind. |
+| `events/predator/white-tailed-deer/hunting-season.webp` | tag `hunting` | `deer-bow-season`, `deer-hunting-season` | 18 | 1 | Late-autumn oak woods. Between the trunks, two motionless human shapes, one on a tree stand, one standing, faces turned away; their vests drawn as a dull ochre-olive, the way a deer sees that colour, not bright orange. In the foreground a deer stands frozen, head raised. No weapons shown. |
+| `events/migration/white-tailed-deer/snow-trail.webp` | tag `travel`; pool `migration` | `migration-spring-return`, `seasonal-migration-decision`, sim migration (yard scouting, travel hazards, spring return) | 15 | 1 | Early-winter dusk. A line of white-tailed deer walks single file on a packed trail through shin-deep snow toward a dark stand of northern white cedar; the trail crosses a plowed two-lane road and the lead deer waits at the snowbank, head up. Two small pale points of distant headlights. |
+| `events/social/white-tailed-deer/does-together.webp` | tag `herd` | `passive-herd-encounter` | 12 | 1 | Four white-tailed does grazing, loosely spaced, at the edge of a small forest meadow; three heads down, one head up with ears turned toward the trees. |
+| `events/predator/white-tailed-deer/alarm.webp` | pool `predator` | `deer-bobcat-stalk`, sim predators (wolf, coyote, cougar, hunter) | 12 | 1 | A white-tailed deer at the edge of a clearing in full alarm: head high, ears cupped forward, weight on the haunches, white tail raised and flared. Whatever it has sensed is outside the picture. |
 | `events/environmental/white-tailed-deer/fallen-tree-bed.webp` | tag `shelter` | `deer-fallen-tree-shelter` | 12 | 1 | A white-tailed deer lying folded in deep dry leaves under a big fallen trunk on a slope, the upturned root plate beside it, legs tucked under, jaw working, ears turned outward. Grey light, still air. |
-| `events/physiology/white-tailed-deer/hard-winter.webp` | pool `physiology` † | sim body pressure (starvation, cold, immune, injury) | 8 | 1 | Late winter in a cedar yard browsed bare up to a level browse line. A thin doe stretches up to strip bark and twigs; hip bones and ribs show under a dull, rough coat. Trampled snow, bitten stems. |
+| `events/physiology/white-tailed-deer/hard-winter.webp` | pool `physiology` | sim body pressure (starvation, cold, immune, injury) | 8 | 1 | Late winter in a cedar yard browsed bare up to a level browse line. A thin doe stretches up to strip bark and twigs; hip bones and ribs show under a dull, rough coat. Trampled snow, bitten stems. |
 | `events/environmental/white-tailed-deer/wolves-heard.webp` | tag `cross-species`; tag `wolf` | `chain-wolf-territory-marked`, `cross-deer-hears-wolves` | 6 | 1 | Night in a snowy spruce forest under a pale moon. A white-tailed deer stands rigid on a packed trail, both ears turned toward a far ridge, nostrils wide, one forefoot lifted. No wolves visible. |
 | `events/environmental/white-tailed-deer/spring-thaw.webp` | image on `passive-spring-thaw` | `passive-spring-thaw` | 5 | 1 | Early spring snowmelt: rivulets over dark wet earth between patches of old snow, first green shoots through dead leaves. A white-tailed deer in a ragged moulting coat noses the shoots. |
 | `events/milestone/white-tailed-deer/release.webp` | tag `narrative` | sim rehabilitation release, first night and first forage | turns 1 to 3 of a rehabilitation game | 1 | A young white-tailed deer at the edge of a forest, head low and ears spread wide; behind it in the clearing, an empty wooden transport crate with its door open. No people visible. |
-| `events/health/white-tailed-deer/field-edge-drift.webp` | tag `pollution` † | `human-pesticide-drift` | 7 | 2 | The edge of a crop field in summer: browse leaves at the forest edge curled and yellowed, a faint haze drifting from the rows. A white-tailed deer stands with its nose close to the wilted leaves, not eating. |
-| `events/reproduction/white-tailed-deer/doe-and-fawn.webp` | pool `reproduction` †; tag `fawn` | `age-fawn-first-steps`, `age-fawn-mother-lesson`, `deer-birth-site-defense`, `reproduction-fawn-independence`, `reproduction-pregnancy-midpoint`, sim reproduction (fawn birth, fawn defence, rut display) | 6 | 2 | Early-summer bracken. A white-tailed doe stands over a spotted fawn curled flat in the ferns; the doe's head is up and ears forward, the fawn motionless with its head down. |
+| `events/health/white-tailed-deer/field-edge-drift.webp` | tag `pollution` | `human-pesticide-drift` | 7 | 2 | The edge of a crop field in summer: browse leaves at the forest edge curled and yellowed, a faint haze drifting from the rows. A white-tailed deer stands with its nose close to the wilted leaves, not eating. |
+| `events/reproduction/white-tailed-deer/doe-and-fawn.webp` | pool `reproduction`; tag `fawn` | `age-fawn-first-steps`, `age-fawn-mother-lesson`, `deer-birth-site-defense`, `reproduction-fawn-independence`, `reproduction-pregnancy-midpoint`, sim reproduction (fawn birth, fawn defence, rut display) | 6 | 2 | Early-summer bracken. A white-tailed doe stands over a spotted fawn curled flat in the ferns; the doe's head is up and ears forward, the fawn motionless with its head down. |
 | `events/seasonal/white-tailed-deer/summer-storm.webp` | image on `seasonal-summer-storm` | `seasonal-summer-storm` | 5 | 2 | A summer storm in the northern forest: birches bent sideways with leaves flipped pale, rain in grey sheets, a split birch trunk. A white-tailed deer presses its flank against a big boulder, head low. |
 | `events/psychological/white-tailed-deer/clover-meadow.webp` | tag `peaceful` | `passive-peaceful-grazing` | 4 | 2 | A sunlit clover meadow in summer. A white-tailed doe grazes with head down, tail still, ears loose; insects are tiny marks in the warm air. |
 | `events/reproduction/white-tailed-deer/rut-rub.webp` | image on `seasonal-rut-onset-male`; image on `seasonal-rut-onset`; image on `reproduction-doe-mating` | `reproduction-doe-mating`, `seasonal-rut-onset`, `seasonal-rut-onset-male` | 4 | 2 | November woods. A white-tailed buck with a swollen neck and polished antlers rubs a sapling, its bark stripped pale; at his feet a fresh scrape of bare earth under an overhanging branch. |
-| `events/psychological/white-tailed-deer/startle.webp` | pool `psychological` † | `passive-ptsd-wolf-chase`, `passive-startle-response` | 3 | 2 | A white-tailed deer caught mid-startle in the forest: legs braced wide, head whipped round toward a snapped branch behind it, tail half raised. |
+| `events/psychological/white-tailed-deer/startle.webp` | pool `psychological` | `passive-ptsd-wolf-chase`, `passive-startle-response` | 3 | 2 | A white-tailed deer caught mid-startle in the forest: legs braced wide, head whipped round toward a snapped branch behind it, tail half raised. |
 | `events/seasonal/white-tailed-deer/first-frost.webp` | image on `seasonal-first-frost` | `seasonal-first-frost` | 2 | 2 | Dawn after the first hard frost: every grass blade sheathed in white crystals, low sun on the treetops. A white-tailed deer stands in the frosted meadow, breath steaming. |
-| `events/health/white-tailed-deer/itch.webp` | pool `health` † | `age-elderly-slowing-down`, `chain-injury-adaptation`, sim health (wounds, fever, parasites) | 2 | 2 | A white-tailed deer scratching behind its ear with a hind hoof, neck twisted, coat rough; a few swollen ticks cling to the edge of the ear. |
+| `events/health/white-tailed-deer/itch.webp` | pool `health` | `age-elderly-slowing-down`, `chain-injury-adaptation`, sim health (wounds, fever, parasites) | 2 | 2 | A white-tailed deer scratching behind its ear with a hind hoof, neck twisted, coat rough; a few swollen ticks cling to the edge of the ear. |
 | `events/health/white-tailed-deer/first-antlers.webp` | tag `antlers` | `age-yearling-first-antlers` | 1 | 2 | A yearling white-tailed buck in spring with two short velvet-covered spikes, rubbing his forehead against a willow twig. |
 | `events/milestone/white-tailed-deer/home-range.webp` | tag `home-range` | `deer-home-range-known` | 1 | 3 | From a low knoll, a white-tailed deer, seen from behind and small in the frame, looks over its home ground: a cedar swamp, a creek bend, a ridge of oaks and a faint deer trail. |
 
@@ -833,18 +828,18 @@ Accent: deep spruce green. With Tier 2, 87 percent of the wolf's event cards get
 
 | File (under `public/images/`) | Register | Covers | Per 100 turns | Tier | Subject (paste after the event format block) |
 |---|---|---|---|---|---|
-| `events/foraging/gray-wolf/hunt-run.webp` | tag `hunting` † | `wolf-deer-chase`, `wolf-elk-ambush`, `wolf-failed-hunt-snow`, `wolf-moose-confrontation`, `wolf-pack-takedown`, `wolf-rabbit-hunt`, `wolf-surplus-kill` | 81 | 2 | A gray wolf running flat out through snowy birch forest, ears forward, tail streaming, all four feet off the ground, snow kicked up behind. The prey is ahead, outside the picture. |
+| `events/foraging/gray-wolf/hunt-run.webp` | tag `hunting` | `wolf-deer-chase`, `wolf-elk-ambush`, `wolf-failed-hunt-snow`, `wolf-moose-confrontation`, `wolf-pack-takedown`, `wolf-rabbit-hunt`, `wolf-surplus-kill` | 81 | 2 | A gray wolf running flat out through snowy birch forest, ears forward, tail streaming, all four feet off the ground, snow kicked up behind. The prey is ahead, outside the picture. |
 | `events/social/gray-wolf/pack.webp` | tag `pack` | `wolf-courtship-howl`, `wolf-dominance-challenge`, `wolf-hierarchy-challenge`, `wolf-pack-howl`, `wolf-pack-reunion`, `wolf-pup-teaching`, `wolf-rival-pack-fight` | 56 | 2 | A gray wolf pack of five in open snowy woods: two adults greeting muzzle to muzzle, one howling with head raised, a half-grown pup crouched low with tail wagging, one lying in the snow. |
-| `events/social/gray-wolf/scent-mark.webp` | tag `territory` † | `wolf-stranger-encounter`, `wolf-territory-patrol` | 24 | 2 | A gray wolf at a trail junction lifting a hind leg to mark a stump, snow scratched up by its hind feet nearby. |
+| `events/social/gray-wolf/scent-mark.webp` | tag `territory` | `wolf-stranger-encounter`, `wolf-territory-patrol` | 24 | 2 | A gray wolf at a trail junction lifting a hind leg to mark a stump, snow scratched up by its hind feet nearby. |
 | `events/foraging/gray-wolf/carcass-ravens.webp` | tag `scavenging` | `wolf-scavenge-kill` | 18 | 2 | An old deer carcass in trampled snow, mostly ribs and hide; a gray wolf feeding and three ravens waiting a few steps away. At most a faint rust stain in the snow. |
-| `events/predator/gray-wolf/standoff.webp` | pool `predator` † | `wolf-bear-encounter`, `wolf-livestock-raid` | 18 | 2 | A gray wolf standing its ground at the edge of a clearing, hackles raised along its back, head low, ears forward, mouth closed. The threat is outside the picture. |
+| `events/predator/gray-wolf/standoff.webp` | pool `predator` | `wolf-bear-encounter`, `wolf-livestock-raid` | 18 | 2 | A gray wolf standing its ground at the edge of a clearing, hackles raised along its back, head low, ears forward, mouth closed. The threat is outside the picture. |
 | `events/environmental/gray-wolf/highway.webp` | image on `wolf-highway-crossing` | `wolf-highway-crossing` | 11 | 2 | Night. A gray wolf at the plowed shoulder of a two-lane highway through spruce forest, a reflector post and a ridge of dirty snow beside it, two pale headlights far down the road. |
 | `events/environmental/gray-wolf/deep-snow.webp` | tag `winter`; image on `wolf-deep-freeze` | `wolf-deep-freeze`, `wolf-deep-snow`, `wolf-frozen-lake`, `wolf-winter-starvation` | 7 | 2 | A gray wolf plowing chest-deep through fresh snow along the shore of a frozen lake, frost on its muzzle, wind-scoured grey ice beyond. |
-| `events/foraging/gray-wolf/pack-stalk.webp` | pool `foraging` † | `wolf-coordinated-elk-hunt`, `wolf-coordinated-moose-hunt`, `wolf-lone-hunt-penalty` | 8 | 3 | Three gray wolves strung out across a frozen lake, heads low, trotting toward a group of elk at the far tree line. |
+| `events/foraging/gray-wolf/pack-stalk.webp` | pool `foraging` | `wolf-coordinated-elk-hunt`, `wolf-coordinated-moose-hunt`, `wolf-lone-hunt-penalty` | 8 | 3 | Three gray wolves strung out across a frozen lake, heads low, trotting toward a group of elk at the far tree line. |
 | `events/predator/gray-wolf/trap.webp` | tag `trap` | `wolf-human-trapper` | 8 | 3 | A steel foothold trap half hidden under leaves on a game trail, jaws open and set; a gray wolf's nose close to it, sniffing. |
-| `events/social/gray-wolf/dominance.webp` | pool `social` † | `wolf-breeding-suppression`, `wolf-dispersal-decision`, `wolf-dispersal-pressure`, `wolf-dispersal-rival-territory`, `wolf-new-alpha-pup-threat` | 4 | 3 | Two gray wolves: one standing tall with tail raised and ears up, the other crouched low with ears flat and tail tucked, licking toward the first wolf's muzzle. |
-| `events/environmental/gray-wolf/smoke.webp` | tag `fire` † | `wolf-forest-fire` | 4 | 3 | A gray wolf running through smoky northern forest, the air orange-brown, a low line of fire glowing between the trunks behind it. |
-| `events/seasonal/gray-wolf/leaving.webp` | tag `dispersal` †; image on `wolf-dispersal-settlement`; image on `wolf-dispersal-journey-danger` | `wolf-autumn-dispersal`, `wolf-dispersal-journey-danger`, `wolf-dispersal-settlement` | 3 | 3 | A young gray wolf alone on a gravel logging road at the edge of unfamiliar country, looking back over its shoulder; open hills ahead. |
+| `events/social/gray-wolf/dominance.webp` | pool `social` | `wolf-breeding-suppression`, `wolf-dispersal-decision`, `wolf-dispersal-pressure`, `wolf-dispersal-rival-territory`, `wolf-new-alpha-pup-threat` | 4 | 3 | Two gray wolves: one standing tall with tail raised and ears up, the other crouched low with ears flat and tail tucked, licking toward the first wolf's muzzle. |
+| `events/environmental/gray-wolf/smoke.webp` | tag `fire` | `wolf-forest-fire` | 4 | 3 | A gray wolf running through smoky northern forest, the air orange-brown, a low line of fire glowing between the trunks behind it. |
+| `events/seasonal/gray-wolf/leaving.webp` | tag `dispersal`; image on `wolf-dispersal-settlement`; image on `wolf-dispersal-journey-danger` | `wolf-autumn-dispersal`, `wolf-dispersal-journey-danger`, `wolf-dispersal-settlement` | 3 | 3 | A young gray wolf alone on a gravel logging road at the edge of unfamiliar country, looking back over its shoulder; open hills ahead. |
 | `events/reproduction/gray-wolf/den.webp` | tag `den` | `wolf-denning-prep`, `wolf-spring-denning` | 2 | 3 | A she-wolf lying at the mouth of a den dug into a sandy bank under spruce roots, fresh earth fanned out below the entrance. |
 | `events/reproduction/gray-wolf/pups.webp` | tag `pup` | `wolf-pup-independence`, `wolf-pup-survival`, `wolf-summer-pup-rearing` | 1 | 3 | An adult gray wolf lying in a summer meadow while three woolly pups tumble near it; one chews a stick. |
 
@@ -852,28 +847,28 @@ Event `image:` lines go in `src/data/species/gray-wolf/events.ts`.
 
 ##### African elephant
 
-Accent: dry-grass ochre. Tier 2 covers 75 percent of event cards; all rows, 96 percent. Here the `weather` tag is safe to use for the elephant's storm picture, because once the picker is species-aware only elephant events can reach it.
+Accent: dry-grass ochre. Tier 2 covers 75 percent of event cards; all rows, 96 percent. Here the `weather` tag is safe to use for the elephant's storm picture, because the species-aware picker lets only elephant events reach it.
 
 | File (under `public/images/`) | Register | Covers | Per 100 turns | Tier | Subject (paste after the event format block) |
 |---|---|---|---|---|---|
-| `events/foraging/african-elephant/acacia.webp` | pool `foraging` † | `elephant-acacia-browsing`, `elephant-bark-stripping`, `elephant-crop-raiding`, `elephant-marula-fruit` | 44 | 2 | An African savanna elephant cow pulling a thorny acacia branch down with her trunk and stripping the leaves into her mouth; dry grass around her feet. |
-| `events/social/african-elephant/family.webp` | pool `social` †; image on `elephant-calf-independence` | `elephant-adolescent-test`, `elephant-bull-greeting`, `elephant-calf-independence`, `elephant-calf-learning`, `elephant-elder-memory`, `elephant-greeting-herd`, `elephant-matriarch-guidance`, `elephant-new-matriarch`, `elephant-orphan-adoption`, `elephant-orphan-bond`, `elephant-play-behavior`, `elephant-teaching-young` | 40 | 2 | Two African elephant cows greeting, one placing the tip of her trunk at the other's mouth, ears half raised; a small calf stands between the legs of one of them. |
+| `events/foraging/african-elephant/acacia.webp` | pool `foraging` | `elephant-acacia-browsing`, `elephant-bark-stripping`, `elephant-crop-raiding`, `elephant-marula-fruit` | 44 | 2 | An African savanna elephant cow pulling a thorny acacia branch down with her trunk and stripping the leaves into her mouth; dry grass around her feet. |
+| `events/social/african-elephant/family.webp` | pool `social`; image on `elephant-calf-independence` | `elephant-adolescent-test`, `elephant-bull-greeting`, `elephant-calf-independence`, `elephant-calf-learning`, `elephant-elder-memory`, `elephant-greeting-herd`, `elephant-matriarch-guidance`, `elephant-new-matriarch`, `elephant-orphan-adoption`, `elephant-orphan-bond`, `elephant-play-behavior`, `elephant-teaching-young` | 40 | 2 | Two African elephant cows greeting, one placing the tip of her trunk at the other's mouth, ears half raised; a small calf stands between the legs of one of them. |
 | `events/foraging/african-elephant/waterhole.webp` | tag `water` | `elephant-crocodile-waterhole`, `elephant-digging-water`, `elephant-dry-water-search`, `elephant-muddy-waterhole`, `elephant-river-crossing`, `elephant-wet-mud-bath` | 36 | 2 | A shrinking, muddy waterhole in the dry season: one elephant drinks, curling water into its mouth with its trunk; another digs at the cracked edge with a forefoot as water seeps into the hole. |
-| `events/predator/african-elephant/lions.webp` | pool `predator` † | `elephant-cooperative-lion-defense`, `elephant-hyena-pack`, `elephant-lion-ambush`, `elephant-musth-male-calf-threat`, `elephant-predator-pride-learning` | 24 | 2 | A family of African elephants in a tight defensive ring, adults facing outward with ears spread and heads high, calves pressed in the middle. The threat is outside the picture, in the long grass. |
+| `events/predator/african-elephant/lions.webp` | pool `predator` | `elephant-cooperative-lion-defense`, `elephant-hyena-pack`, `elephant-lion-ambush`, `elephant-musth-male-calf-threat`, `elephant-predator-pride-learning` | 24 | 2 | A family of African elephants in a tight defensive ring, adults facing outward with ears spread and heads high, calves pressed in the middle. The threat is outside the picture, in the long grass. |
 | `events/predator/african-elephant/poachers.webp` | tag `poaching` | `elephant-matriarch-killed`, `elephant-poacher-ambush`, `elephant-poacher-encounter` | 19 | 2 | Evening at the edge of the bush: tyre tracks and boot prints pressed into the dust beside a game trail, a discarded tin can; an elephant with its trunk raised high, smelling the air. No people visible. |
 | `events/predator/african-elephant/snare.webp` | image on `elephant-snare-trap`; image on `elephant-snare-trauma` | `elephant-snare-trap`, `elephant-snare-trauma` | 10 | 2 | A loop of braided wire snare tied to a sapling and hanging across an elephant trail at ankle height, nearly invisible in the dry grass; huge round footprints lead toward it. |
 | `events/environmental/african-elephant/dust-bath.webp` | image on `elephant-dust-bath` | `elephant-dust-bath` | 10 | 2 | An African elephant throwing a trunkful of red dust over its back, the dust drifting in low afternoon sun. |
-| `events/migration/african-elephant/march.webp` | pool `migration` † | `elephant-long-march`, `elephant-lost-watering-hole`, `elephant-territory-boundary` | 17 | 3 | A herd of African elephants walking single file across an open plain toward distant hills, the matriarch leading, calves close behind adults. |
-| `events/environmental/african-elephant/storm-front.webp` | tag `weather` † | `elephant-thunderstorm`, `elephant-wet-season` | 16 | 3 | A dark wall of storm cloud over the savanna, the first heavy drops darkening the dust; elephants standing with ears spread toward the cool wind. |
+| `events/migration/african-elephant/march.webp` | pool `migration` | `elephant-long-march`, `elephant-lost-watering-hole`, `elephant-territory-boundary` | 17 | 3 | A herd of African elephants walking single file across an open plain toward distant hills, the matriarch leading, calves close behind adults. |
+| `events/environmental/african-elephant/storm-front.webp` | tag `weather` | `elephant-thunderstorm`, `elephant-wet-season` | 16 | 3 | A dark wall of storm cloud over the savanna, the first heavy drops darkening the dust; elephants standing with ears spread toward the cool wind. |
 | `events/foraging/african-elephant/salt-lick.webp` | tag `mineral` | `elephant-salt-lick`, `elephant-termite-mound` | 14 | 3 | An African elephant kneeling at a salt lick, loosening mineral earth with a tusk and gathering it with its trunk; a termite mound nearby. |
 | `events/environmental/african-elephant/drought.webp` | tag `drought` | `elephant-drought`, `elephant-drought-crisis` | 10 | 3 | Cracked dry mud where a river was, dead trees with bare branches, heat haze; a thin African elephant with prominent hips and shoulder blades. |
-| `events/environmental/african-elephant/burn.webp` | tag `fire` †; image on `elephant-brush-fire` | `elephant-brush-fire`, `elephant-grass-fire-aftermath` | 9 | 3 | Burned savanna: black ground and ash, thin smoke still rising, the first bright green shoots; elephants walking through the ash. |
+| `events/environmental/african-elephant/burn.webp` | tag `fire`; image on `elephant-brush-fire` | `elephant-brush-fire`, `elephant-grass-fire-aftermath` | 9 | 3 | Burned savanna: black ground and ash, thin smoke still rising, the first bright green shoots; elephants walking through the ash. |
 | `events/social/african-elephant/listening.webp` | tag `communication` | `elephant-infrasound-call` | 9 | 3 | An African elephant matriarch standing perfectly still, ears spread wide, one forefoot lifted slightly and trunk tip resting on the ground, listening through her feet. |
 | `events/social/african-elephant/bones.webp` | image on `elephant-herd-mourning`; image on `elephant-mourning-fallen` | `elephant-herd-mourning`, `elephant-mourning-fallen` | 8 | 3 | Elephants gathered around sun-bleached elephant bones in the grass, touching a skull and jawbone gently with the tips of their trunks and their feet. |
 | `events/predator/african-elephant/crop-boundary.webp` | image on `elephant-human-conflict` | `elephant-human-conflict` | 8 | 3 | Night at the edge of farmland: a thorn-branch fence with tin cans hung on a wire, maize stalks beyond, small torch lights far off; an elephant at the fence, ears out. |
 | `events/seasonal/african-elephant/dry-season.webp` | image on `elephant-dry-season` | `elephant-dry-season` | 8 | 3 | Dry season: a sand riverbed with no water, short grey grass, leafless trees, heat haze; elephants walking along the riverbed in dust. |
-| `events/reproduction/african-elephant/musth.webp` | pool `reproduction` †; image on `elephant-rival-musth-challenge` | `elephant-mating-acceptance`, `elephant-musth-competition`, `elephant-musth-onset`, `elephant-rival-musth-challenge` | 6 | 3 | An African bull elephant in musth: dark streaks running down from the swollen gland between eye and ear, head held high, ears raised, walking with a stiff, swinging gait. |
-| `events/health/african-elephant/thorn.webp` | pool `health` † | `elephant-thorn-foot` | 6 | 3 | An African elephant lifting one forefoot to show the round, cracked sole pad with a long acacia thorn driven into it. |
+| `events/reproduction/african-elephant/musth.webp` | pool `reproduction`; image on `elephant-rival-musth-challenge` | `elephant-mating-acceptance`, `elephant-musth-competition`, `elephant-musth-onset`, `elephant-rival-musth-challenge` | 6 | 3 | An African bull elephant in musth: dark streaks running down from the swollen gland between eye and ear, head held high, ears raised, walking with a stiff, swinging gait. |
+| `events/health/african-elephant/thorn.webp` | pool `health` | `elephant-thorn-foot` | 6 | 3 | An African elephant lifting one forefoot to show the round, cracked sole pad with a long acacia thorn driven into it. |
 
 Event `image:` lines go in `src/data/species/african-elephant/events.ts`.
 
@@ -883,15 +878,15 @@ Accent: cold slate teal. Tier 2 covers 82 percent; all rows, 94 percent. The bot
 
 | File (under `public/images/`) | Register | Covers | Per 100 turns | Tier | Subject (paste after the event format block) |
 |---|---|---|---|---|---|
-| `events/foraging/chinook-salmon/bait-ball.webp` | pool `foraging` † | `salmon-baitfish-school`, `salmon-current-ride`, `salmon-deep-dive`, `salmon-deep-dive-hunt`, `salmon-jellyfish-encounter`, `salmon-krill-feast`, `salmon-plankton-bloom`, `salmon-squid-hunt` | 136 | 2 | Open blue-green Pacific water: a chinook salmon slashing into a tight, glittering ball of herring, scales and bubbles scattering, faint shafts of light from above. |
-| `events/predator/chinook-salmon/attack-from-above.webp` | pool `predator` † | `salmon-bear-gauntlet`, `salmon-bear-shallows`, `salmon-eagle-attack`, `salmon-orca-pod`, `salmon-osprey-strike`, `salmon-sea-lion-chase`, `salmon-seabird-attack`, `salmon-seal-attack`, `salmon-tern-threat-estuary` | 46 | 2 | A school of chinook salmon scattering in a silver burst as a dark shape breaks the surface above them in a cloud of bubbles; the attacker is only a shadow. |
-| `events/environmental/chinook-salmon/murky-water.webp` | pool `environmental` † | `salmon-hatchery-runoff`, `salmon-jellyfish-bloom`, `salmon-pollution-plume`, `salmon-thermal-barrier`, `salmon-thermal-refuge`, `salmon-warm-water-stress` | 34 | 2 | Coastal water turning murky: a brownish plume spreading from a river mouth, drifting moon jellyfish, a chinook salmon turning away along the clearer edge. |
-| `events/health/chinook-salmon/ocean-growth.webp` | pool `health` † | `salmon-ocean-growth-spurt`, `salmon-smolt-transformation`, `salmon-spawning-readiness`, `salmon-temperature-shock`, `salmon-water-temperature` | 20 | 3 | A large chinook salmon cruising through cold open ocean in side view, body deep and thick, silver flanks catching the light. |
+| `events/foraging/chinook-salmon/bait-ball.webp` | pool `foraging` | `salmon-baitfish-school`, `salmon-current-ride`, `salmon-deep-dive`, `salmon-deep-dive-hunt`, `salmon-jellyfish-encounter`, `salmon-krill-feast`, `salmon-plankton-bloom`, `salmon-squid-hunt` | 136 | 2 | Open blue-green Pacific water: a chinook salmon slashing into a tight, glittering ball of herring, scales and bubbles scattering, faint shafts of light from above. |
+| `events/predator/chinook-salmon/attack-from-above.webp` | pool `predator` | `salmon-bear-gauntlet`, `salmon-bear-shallows`, `salmon-eagle-attack`, `salmon-orca-pod`, `salmon-osprey-strike`, `salmon-sea-lion-chase`, `salmon-seabird-attack`, `salmon-seal-attack`, `salmon-tern-threat-estuary` | 46 | 2 | A school of chinook salmon scattering in a silver burst as a dark shape breaks the surface above them in a cloud of bubbles; the attacker is only a shadow. |
+| `events/environmental/chinook-salmon/murky-water.webp` | pool `environmental` | `salmon-hatchery-runoff`, `salmon-jellyfish-bloom`, `salmon-pollution-plume`, `salmon-thermal-barrier`, `salmon-thermal-refuge`, `salmon-warm-water-stress` | 34 | 2 | Coastal water turning murky: a brownish plume spreading from a river mouth, drifting moon jellyfish, a chinook salmon turning away along the clearer edge. |
+| `events/health/chinook-salmon/ocean-growth.webp` | pool `health` | `salmon-ocean-growth-spurt`, `salmon-smolt-transformation`, `salmon-spawning-readiness`, `salmon-temperature-shock`, `salmon-water-temperature` | 20 | 3 | A large chinook salmon cruising through cold open ocean in side view, body deep and thick, silver flanks catching the light. |
 | `events/predator/chinook-salmon/net.webp` | image on `salmon-fishing-net`; image on `salmon-net-scar` | `salmon-fishing-net`, `salmon-net-scar` | 10 | 3 | A wall of fine green gillnet mesh hanging in the water; a chinook salmon has turned away just in front of it, body bent in a sharp curve. |
 | `events/predator/chinook-salmon/lamprey.webp` | image on `salmon-lamprey-attach` | `salmon-lamprey-attach` | 9 | 3 | A Pacific lamprey fixed to the flank of a chinook salmon by its round sucking mouth, its eel-like body trailing behind. |
-| `events/migration/chinook-salmon/falls.webp` | pool `migration` † | `salmon-gravel-bar-stranding`, `salmon-log-jam`, `salmon-migration-exhaustion`, `salmon-migration-trigger`, `salmon-other-salmon-dying`, `salmon-shallow-gravel-bar`, `salmon-upstream-rapids`, `salmon-warm-tributary`, `salmon-waterfall-cascade`, `salmon-waterfall-leap` | 6 | 3 | A chinook salmon leaping a waterfall step in a rocky river, body arched above white water, other salmon holding in the pool below. |
+| `events/migration/chinook-salmon/falls.webp` | pool `migration` | `salmon-gravel-bar-stranding`, `salmon-log-jam`, `salmon-migration-exhaustion`, `salmon-migration-trigger`, `salmon-other-salmon-dying`, `salmon-shallow-gravel-bar`, `salmon-upstream-rapids`, `salmon-warm-tributary`, `salmon-waterfall-cascade`, `salmon-waterfall-leap` | 6 | 3 | A chinook salmon leaping a waterfall step in a rocky river, body arched above white water, other salmon holding in the pool below. |
 | `events/health/chinook-salmon/sea-lice.webp` | image on `salmon-sea-lice` | `salmon-sea-lice` | 4 | 3 | Close view of a chinook salmon's head and shoulder with several small sea lice clinging to the skin, one trailing long egg strings. |
-| `events/reproduction/chinook-salmon/redd.webp` | pool `reproduction` † | `salmon-egg-laying`, `salmon-finding-redd`, `salmon-nest-site-selection`, `salmon-redd-defense`, `salmon-redd-fight`, `salmon-rival-redd-confrontation`, `salmon-rival-spawning-site`, `salmon-spawning-event` | 1 | 3 | A shallow, clear gravel stream: a female chinook on her side beating her tail to dig a nest hollow in the gravel, a dark hook-jawed male holding close beside her, both in olive and dark red spawning colours. |
+| `events/reproduction/chinook-salmon/redd.webp` | pool `reproduction` | `salmon-egg-laying`, `salmon-finding-redd`, `salmon-nest-site-selection`, `salmon-redd-defense`, `salmon-redd-fight`, `salmon-rival-redd-confrontation`, `salmon-rival-spawning-site`, `salmon-spawning-event` | 1 | 3 | A shallow, clear gravel stream: a female chinook on her side beating her tail to dig a nest hollow in the gravel, a dark hook-jawed male holding close beside her, both in olive and dark red spawning colours. |
 | `events/migration/chinook-salmon/dam.webp` | image on `salmon-dam-passage`; image on `salmon-dam-obstruction` | `salmon-dam-obstruction`, `salmon-dam-passage` | <1 | 3 | A concrete dam face with white water pouring from a spillway and a stepped fish ladder at one side; a salmon in the churning pool below. |
 | `events/health/chinook-salmon/spent.webp` | tag `spawning` | `salmon-post-spawn-death` | 0 | 3 | After spawning: a chinook salmon resting near the bottom of a clear gravel stream, skin pale and blotched, fins frayed white, fallen alder leaves around it. |
 
@@ -903,19 +898,19 @@ Accent: glacial ice blue. Tier 2 covers 87 percent; all rows, 94 percent.
 
 | File (under `public/images/`) | Register | Covers | Per 100 turns | Tier | Subject (paste after the event format block) |
 |---|---|---|---|---|---|
-| `events/environmental/polar-bear/ice-edge.webp` | pool `environmental` † | `pb-dispersal-territory-claim`, `pb-early-ice-melt`, `pb-extended-fast`, `pb-ice-breakup`, `pb-ice-breakup-swim`, `pb-late-ice-formation`, `pb-reduced-hunting-window`, `pb-sea-ice-formation`, `pb-summer-heat-stress`, `pb-thin-ice-danger` | 64 | 2 | The edge of broken sea ice: flat ice pans separated by leads of dark open water, a polar bear standing at the edge looking across. |
-| `events/foraging/polar-bear/breathing-hole.webp` | tag `hunting` † | `pb-beluga-hunt`, `pb-failed-hunt-thin-ice`, `pb-seal-breathing-hole`, `pb-seal-haul-out-raid` | 51 | 2 | A polar bear standing motionless on snow-covered sea ice beside a small round seal breathing hole, head lowered, waiting. |
-| `events/foraging/polar-bear/summer-shore.webp` | pool `foraging` † | `pb-arctic-tern-colony-raid`, `pb-garbage-dump`, `pb-kelp-foraging`, `pb-whale-carcass` | 36 | 2 | A thin polar bear on a rocky summer shoreline of Hudson Bay, pulling strands of kelp from the tide line; bare tundra behind. |
-| `events/social/polar-bear/scent-trail.webp` | pool `social` † | `pb-territorial-marking` | 21 | 2 | A polar bear rubbing its neck and shoulder against a snow ridge, its big paw prints leading away across the ice. |
+| `events/environmental/polar-bear/ice-edge.webp` | pool `environmental` | `pb-dispersal-territory-claim`, `pb-early-ice-melt`, `pb-extended-fast`, `pb-ice-breakup`, `pb-ice-breakup-swim`, `pb-late-ice-formation`, `pb-reduced-hunting-window`, `pb-sea-ice-formation`, `pb-summer-heat-stress`, `pb-thin-ice-danger` | 64 | 2 | The edge of broken sea ice: flat ice pans separated by leads of dark open water, a polar bear standing at the edge looking across. |
+| `events/foraging/polar-bear/breathing-hole.webp` | tag `hunting` | `pb-beluga-hunt`, `pb-failed-hunt-thin-ice`, `pb-seal-breathing-hole`, `pb-seal-haul-out-raid` | 51 | 2 | A polar bear standing motionless on snow-covered sea ice beside a small round seal breathing hole, head lowered, waiting. |
+| `events/foraging/polar-bear/summer-shore.webp` | pool `foraging` | `pb-arctic-tern-colony-raid`, `pb-garbage-dump`, `pb-kelp-foraging`, `pb-whale-carcass` | 36 | 2 | A thin polar bear on a rocky summer shoreline of Hudson Bay, pulling strands of kelp from the tide line; bare tundra behind. |
+| `events/social/polar-bear/scent-trail.webp` | pool `social` | `pb-territorial-marking` | 21 | 2 | A polar bear rubbing its neck and shoulder against a snow ridge, its big paw prints leading away across the ice. |
 | `events/social/polar-bear/sparring.webp` | tag `conflict` | `pb-breeding-fight`, `pb-rival-confrontation` | 17 | 2 | Two male polar bears standing upright on their hind legs, pushing against each other with forepaws on shoulders, jaws open, snow kicked up around them. |
-| `events/predator/polar-bear/snowmobile.webp` | pool `predator` † | `pb-subsistence-hunter` | 12 | 2 | A polar bear standing on its hind legs, nose raised to the wind; snowmobile tracks cross the snow in the foreground and a small dark human figure stands far off on the ice. |
+| `events/predator/polar-bear/snowmobile.webp` | pool `predator` | `pb-subsistence-hunter` | 12 | 2 | A polar bear standing on its hind legs, nose raised to the wind; snowmobile tracks cross the snow in the foreground and a small dark human figure stands far off on the ice. |
 | `events/environmental/polar-bear/swimming.webp` | tag `swimming`; image on `pb-dispersal-long-swim` | `pb-dispersal-long-swim`, `pb-swimming-between-floes` | 13 | 3 | A polar bear swimming between ice floes, only its head and the top of its back above dark water, a long wake behind. |
 | `events/seasonal/polar-bear/den.webp` | tag `denning`; tag `parenting`; image on `pb-male-infanticide-encounter`; image on `pb-mother-separation` | `pb-cub-independence`, `pb-cub-teaching-hunt`, `pb-den-competition`, `pb-den-construction`, `pb-denning-birth`, `pb-male-infanticide-encounter`, `pb-mother-cub-teaching`, `pb-mother-separation`, `pb-spring-emergence`, `pb-winter-denning` | 7 | 3 | A snow den dug into a drift on a slope: a mother polar bear emerging from the entrance with two small cubs behind her. |
 | `events/environmental/polar-bear/polar-night.webp` | image on `pb-polar-night` | `pb-polar-night` | 7 | 3 | Midwinter darkness on the sea ice: a polar bear walking under stars and a faint green aurora, the ice grey-blue in the dim light. |
 | `events/seasonal/polar-bear/land-fast.webp` | tag `fasting` | `pb-summer-land-fasting` | 6 | 3 | Summer tundra: a polar bear lying flat on a ridge among fireweed and lichen, flanks hollow, barely moving. |
-| `events/seasonal/polar-bear/freeze-up.webp` | pool `seasonal` † | `pb-autumn-freeze-up` | 6 | 3 | Late autumn on the Hudson Bay shore: slush ice forming along the water's edge, polar bears waiting on the rocks, looking out to sea. |
+| `events/seasonal/polar-bear/freeze-up.webp` | pool `seasonal` | `pb-autumn-freeze-up` | 6 | 3 | Late autumn on the Hudson Bay shore: slush ice forming along the water's edge, polar bears waiting on the rocks, looking out to sea. |
 | `events/environmental/polar-bear/midnight-sun.webp` | image on `pb-midnight-sun` | `pb-midnight-sun` | 5 | 3 | Summer midnight on melting sea ice: the low sun just above the horizon, long shadows and meltwater pools, a polar bear walking. |
-| `events/reproduction/polar-bear/courtship.webp` | pool `reproduction` † | `pb-courtship-on-ice`, `pb-mating-sow` | 5 | 3 | Spring sea ice: a male polar bear following a female at a short distance, nose low to her tracks. |
+| `events/reproduction/polar-bear/courtship.webp` | pool `reproduction` | `pb-courtship-on-ice`, `pb-mating-sow` | 5 | 3 | Spring sea ice: a male polar bear following a female at a short distance, nose low to her tracks. |
 
 Event `image:` lines go in `src/data/species/polar-bear/events.ts`.
 
@@ -925,15 +920,15 @@ Accent: shallow-water turquoise. Tier 2 covers 75 percent; all rows, 95 percent.
 
 | File (under `public/images/`) | Register | Covers | Per 100 turns | Tier | Subject (paste after the event format block) |
 |---|---|---|---|---|---|
-| `events/foraging/green-sea-turtle/reef-grazing.webp` | pool `foraging` † | `turtle-algae-reef-grazing`, `turtle-coral-reef-grazing`, `turtle-deep-dive-feeding`, `turtle-fish-seagrass-competition` | 81 | 2 | An adult green sea turtle grazing algae from a coral reef ledge with its serrated beak, small reef fish nearby, sunlight rippling over the reef. |
+| `events/foraging/green-sea-turtle/reef-grazing.webp` | pool `foraging` | `turtle-algae-reef-grazing`, `turtle-coral-reef-grazing`, `turtle-deep-dive-feeding`, `turtle-fish-seagrass-competition` | 81 | 2 | An adult green sea turtle grazing algae from a coral reef ledge with its serrated beak, small reef fish nearby, sunlight rippling over the reef. |
 | `events/predator/green-sea-turtle/trawl-net.webp` | tag `fishing`; image on `turtle-trawl-bycatch`; image on `turtle-longline-hook` | `turtle-fishing-net-entanglement`, `turtle-longline-hook`, `turtle-trawl-bycatch` | 36 | 2 | A green sea turtle caught against the mesh of a trawl net in murky water, one front flipper tangled, the net's mouth curving away into the gloom. |
 | `events/foraging/green-sea-turtle/seagrass.webp` | tag `seagrass` | `turtle-seagrass-meadow-feast` | 30 | 2 | An adult green sea turtle grazing a turtle-grass meadow in shallow sunlit water, cropping blades with its beak, a puff of sand rising. |
 | `events/foraging/green-sea-turtle/plastic-and-jellies.webp` | tag `plastic` | `turtle-jellyfish-plastic-confusion`, `turtle-plastic-ingestion` | 19 | 2 | Blue water with drifting moon jellyfish and, among them, a pale torn plastic bag of the same size and shape; a green sea turtle approaches it with its mouth just opening. |
 | `events/environmental/green-sea-turtle/boat-channel.webp` | tag `boat`; image on `turtle-boat-channel` | `turtle-boat-channel`, `turtle-boat-strike-event` | 18 | 2 | Seen from below: the hull and churning propeller wash of a boat passing overhead in a channel, a green sea turtle diving away beneath it. |
 | `events/foraging/green-sea-turtle/silted-bed.webp` | tag `degradation` | `turtle-degraded-seagrass-bed` | 18 | 3 | A degraded seagrass bed: sparse, silt-covered blades and bare sand in turbid water, a green sea turtle searching with its head low. |
-| `events/health/green-sea-turtle/leeches.webp` | pool `health` † | `turtle-contaminated-seagrass-grazing`, `turtle-fibropapilloma-exposure`, `turtle-seagrass-fluke-exposure`, `turtle-shallow-water-leeches` | 16 | 3 | A green sea turtle resting under a rocky ledge, small dark leeches attached to the soft skin of its neck and the base of a flipper. |
+| `events/health/green-sea-turtle/leeches.webp` | pool `health` | `turtle-contaminated-seagrass-grazing`, `turtle-fibropapilloma-exposure`, `turtle-seagrass-fluke-exposure`, `turtle-shallow-water-leeches` | 16 | 3 | A green sea turtle resting under a rocky ledge, small dark leeches attached to the soft skin of its neck and the base of a flipper. |
 | `events/environmental/green-sea-turtle/bleached-reef.webp` | tag `climate` | `turtle-coral-bleaching`, `turtle-water-temperature-shift` | 10 | 3 | A bleached coral reef, the coral gone white, warm hazy water, a green sea turtle swimming above it. |
-| `events/reproduction/green-sea-turtle/mating-pair.webp` | pool `reproduction` †; image on `turtle-mating-aggregation` | `turtle-mating-aggregation`, `turtle-mating-encounter` | 8 | 3 | A pair of green sea turtles mating at the surface, the male on top gripping the female's shell with the claws of his flippers; other turtles' heads at the surface nearby. |
+| `events/reproduction/green-sea-turtle/mating-pair.webp` | pool `reproduction`; image on `turtle-mating-aggregation` | `turtle-mating-aggregation`, `turtle-mating-encounter` | 8 | 3 | A pair of green sea turtles mating at the surface, the male on top gripping the female's shell with the claws of his flippers; other turtles' heads at the surface nearby. |
 | `events/social/green-sea-turtle/remoras.webp` | tag `symbiosis` | `turtle-remora-companions` | 7 | 3 | A green sea turtle swimming with two remoras clinging to the underside of its shell. |
 | `events/predator/green-sea-turtle/hatchling-run.webp` | tag `hatchling`; image on `turtle-hatchling-emergence`; image on `turtle-ghost-crab-hatchling` | `turtle-bird-attack-hatchling`, `turtle-ghost-crab-hatchling`, `turtle-hatchling-emergence` | 6 | 3 | Dusk on a sand beach: green turtle hatchlings scrambling from the nest toward the sea, a ghost crab at its burrow, a frigatebird overhead. |
 | `events/predator/green-sea-turtle/shark.webp` | tag `shark` | `turtle-bull-shark-encounter`, `turtle-tiger-shark-encounter` | 5 | 3 | Deep blue water: the dark shape of a tiger shark rising from below toward a green sea turtle swimming near the surface. |
@@ -947,17 +942,17 @@ Accent: goldenrod yellow (the monarch's own orange stays at full strength). Tier
 
 | File (under `public/images/`) | Register | Covers | Per 100 turns | Tier | Subject (paste after the event format block) |
 |---|---|---|---|---|---|
-| `events/foraging/monarch-butterfly/nectar.webp` | pool `foraging` † | `monarch-goldenrod-fuel`, `monarch-nectar-meadow` | 53 | 2 | A monarch butterfly feeding on a purple blazing-star spike in a summer meadow, proboscis uncoiled into the florets, wings half open. |
-| `events/predator/monarch-butterfly/pursuit.webp` | pool `predator` † | `monarch-dragonfly-pursuit`, `monarch-praying-mantis`, `monarch-robber-fly` | 37 | 2 | A monarch butterfly flying low and fast over meadow grass with a dragonfly close behind it. |
+| `events/foraging/monarch-butterfly/nectar.webp` | pool `foraging` | `monarch-goldenrod-fuel`, `monarch-nectar-meadow` | 53 | 2 | A monarch butterfly feeding on a purple blazing-star spike in a summer meadow, proboscis uncoiled into the florets, wings half open. |
+| `events/predator/monarch-butterfly/pursuit.webp` | pool `predator` | `monarch-dragonfly-pursuit`, `monarch-praying-mantis`, `monarch-robber-fly` | 37 | 2 | A monarch butterfly flying low and fast over meadow grass with a dragonfly close behind it. |
 | `events/foraging/monarch-butterfly/milkweed.webp` | tag `milkweed` | `monarch-milkweed-patch`, `monarch-milkweed-search` | 32 | 2 | A female monarch on a common milkweed plant, curling her abdomen under a leaf to lay a single pale egg. |
 | `events/foraging/monarch-butterfly/spray-drift.webp` | tag `pesticide` | `monarch-pesticide-drift`, `monarch-pesticide-milkweed` | 29 | 2 | The edge of a crop field: a faint mist drifting from spraying over the rows onto roadside milkweed, droplets on the leaves, a monarch resting on one. |
-| `events/predator/monarch-butterfly/bird.webp` | tag `bird` † | `monarch-bird-attack` | 29 | 2 | A monarch butterfly escaping a songbird's snapping beak, a V-shaped notch missing from its hindwing, a few loose scales in the air. |
-| `events/predator/monarch-butterfly/orb-web.webp` | tag `spider` † | `monarch-spider-web` | 28 | 2 | A monarch caught by one wing in an orb web strung between milkweed stems, a large yellow-and-black garden spider approaching along the threads. |
+| `events/predator/monarch-butterfly/bird.webp` | tag `bird` | `monarch-bird-attack` | 29 | 2 | A monarch butterfly escaping a songbird's snapping beak, a V-shaped notch missing from its hindwing, a few loose scales in the air. |
+| `events/predator/monarch-butterfly/orb-web.webp` | tag `spider` | `monarch-spider-web` | 28 | 2 | A monarch caught by one wing in an orb web strung between milkweed stems, a large yellow-and-black garden spider approaching along the threads. |
 | `events/environmental/monarch-butterfly/mowed-verge.webp` | tag `habitat-loss` | `monarch-degraded-habitat`, `monarch-habitat-destruction` | 23 | 3 | A freshly mowed roadside verge: milkweed cut to short stalks, bare soil, a monarch fluttering low over the stubble. |
-| `events/environmental/monarch-butterfly/cold-snap.webp` | pool `environmental` †; tag `cold` | `monarch-chrysalis-cold`, `monarch-cold-snap` | 6 | 3 | A monarch clinging to a dry goldenrod stem at dawn, frost on its wings. |
+| `events/environmental/monarch-butterfly/cold-snap.webp` | pool `environmental`; tag `cold` | `monarch-chrysalis-cold`, `monarch-cold-snap` | 6 | 3 | A monarch clinging to a dry goldenrod stem at dawn, frost on its wings. |
 | `events/social/monarch-butterfly/oyamel-cluster.webp` | tag `overwintering` | `monarch-logging-overwintering`, `monarch-mouse-attack`, `monarch-overwintering-cluster`, `monarch-oyamel-arrival` | 6 | 3 | Oyamel fir branches in a Mexican mountain forest bending under clusters of thousands of monarchs with wings closed, packed tight. |
-| `events/reproduction/monarch-butterfly/pairing.webp` | pool `reproduction` † | `monarch-mating-encounter` | 5 | 3 | A mating pair of monarchs joined end to end on a milkweed leaf, the male's small black scent spots visible on his hindwing veins. |
-| `events/migration/monarch-butterfly/tailwind.webp` | pool `migration` † | `monarch-gulf-states-crossing`, `monarch-magnetic-navigation`, `monarch-tailwind-bonus` | 3 | 3 | Monarchs drifting high and far apart over the Texas coastal plain on a strong tailwind, live oaks and grassland far below. |
+| `events/reproduction/monarch-butterfly/pairing.webp` | pool `reproduction` | `monarch-mating-encounter` | 5 | 3 | A mating pair of monarchs joined end to end on a milkweed leaf, the male's small black scent spots visible on his hindwing veins. |
+| `events/migration/monarch-butterfly/tailwind.webp` | pool `migration` | `monarch-gulf-states-crossing`, `monarch-magnetic-navigation`, `monarch-tailwind-bonus` | 3 | 3 | Monarchs drifting high and far apart over the Texas coastal plain on a strong tailwind, live oaks and grassland far below. |
 | `events/health/monarch-butterfly/chrysalis.webp` | tag `chrysalis`; tag `caterpillar` | `monarch-ant-attack-caterpillar`, `monarch-chrysalis-attachment`, `monarch-chrysalis-parasitoid`, `monarch-tachinid-fly`, `monarch-wasp-encounter` | 0 | 3 | A jade-green monarch chrysalis with a row of gold dots hanging under a milkweed leaf; beside it a caterpillar hanging in a J, about to pupate. |
 
 ##### Fig pollinator wasp
@@ -968,14 +963,14 @@ Accent: ripe-fig rose. Most scenes are at insect scale inside a fig. The headles
 |---|---|---|---|---|---|
 | `events/foraging/fig-wasp/gall-larva.webp` | image on `figwasp-gall-feeding`; image on `figwasp-gall-development`; image on `figwasp-pupation-begins`; image on `figwasp-nematode-in-gall`; image on `figwasp-parasitoid-fly` | `figwasp-gall-development`, `figwasp-gall-feeding`, `figwasp-nematode-in-gall`, `figwasp-parasitoid-fly`, `figwasp-pupation-begins` | n/a | 2 | Cut-away view inside a ripening fig at insect scale: the inner wall lined with rows of tiny rounded galls; one gall opened to show a pale, curled wasp larva inside. |
 | `events/health/fig-wasp/emergence.webp` | tag `emergence` | `figwasp-female-emergence`, `figwasp-male-emergence` | n/a | 2 | Inside the dark cavity of a ripe fig at insect scale: a winged female fig wasp chewing out of her gall through a small round hole, two pale wingless males with big jaws moving between the galls. |
-| `events/environmental/fig-wasp/fig-tree.webp` | pool `environmental` † | `figwasp-fig-ripening`, `figwasp-hurricane-damage` | n/a | 3 | A Florida strangler fig wrapping a cabbage palm in a tropical hammock, its branches studded with small figs, storm clouds building. |
+| `events/environmental/fig-wasp/fig-tree.webp` | pool `environmental` | `figwasp-fig-ripening`, `figwasp-hurricane-damage` | n/a | 3 | A Florida strangler fig wrapping a cabbage palm in a tropical hammock, its branches studded with small figs, storm clouds building. |
 | `events/migration/fig-wasp/exit-tunnel.webp` | tag `tunnel` | `figwasp-exit-through-tunnel`, `figwasp-male-tunnel-chewing` | n/a | 3 | The fig wall seen from inside: wingless males chewing an exit tunnel through the flesh, a winged female dusted with pollen waiting at the opening, daylight beyond. |
 | `events/migration/fig-wasp/ostiole.webp` | tag `ostiole`; tag `wrong-host` | `figwasp-ostiole-entry`, `figwasp-wrong-fig-species` | n/a | 3 | A female fig wasp forcing her way head first into the tight, scale-lined opening at the top of a fig, her wings torn off and left behind on the fig's skin. |
 | `events/foraging/fig-wasp/pollination.webp` | tag `pollination`; image on `figwasp-egg-laying` | `figwasp-egg-laying`, `figwasp-female-pollen-collection`, `figwasp-pollination` | n/a | 3 | Inside a receptive fig at insect scale: a female fig wasp among the tiny flowers, pushing pollen from the pockets on her chest onto the stigmas while her ovipositor probes down a flower style. |
 | `events/foraging/fig-wasp/on-the-wind.webp` | tag `scent`; tag `wind` | `figwasp-scent-detection`, `figwasp-wind-dispersal` | n/a | 3 | Above a Florida hammock canopy: a tiny fig wasp carried on warm rising air toward a distant fig tree heavy with small green figs. |
-| `events/predator/fig-wasp/ant-mandibles.webp` | pool `predator` † | `figwasp-ant-gauntlet`, `figwasp-bird-predation`, `figwasp-non-pollinator-rival`, `figwasp-spider-web-flight` | n/a | 3 | On the outside of a fig: an ant seizing a fig wasp in its mandibles as she tries to take off. |
-| `events/health/fig-wasp/spent-female.webp` | tag `death` † | `figwasp-female-death-in-fig`, `figwasp-male-death-in-fig` | n/a | 3 | Inside the fig: a female fig wasp lying still among the flowers after laying her eggs, wings gone, legs folded. |
-| `events/reproduction/fig-wasp/males-in-cavity.webp` | pool `reproduction` †; pool `social` † | `figwasp-female-mated-in-gall`, `figwasp-male-combat`, `figwasp-male-mating`, `figwasp-neighboring-gall` | n/a | 3 | Inside the fig cavity: a wingless male fig wasp pressing the tip of his abdomen into a gall to mate with the female still inside, while two other males grapple with their jaws nearby. |
+| `events/predator/fig-wasp/ant-mandibles.webp` | pool `predator` | `figwasp-ant-gauntlet`, `figwasp-bird-predation`, `figwasp-non-pollinator-rival`, `figwasp-spider-web-flight` | n/a | 3 | On the outside of a fig: an ant seizing a fig wasp in its mandibles as she tries to take off. |
+| `events/health/fig-wasp/spent-female.webp` | tag `death` | `figwasp-female-death-in-fig`, `figwasp-male-death-in-fig` | n/a | 3 | Inside the fig: a female fig wasp lying still among the flowers after laying her eggs, wings gone, legs folded. |
+| `events/reproduction/fig-wasp/males-in-cavity.webp` | pool `reproduction`; pool `social` | `figwasp-female-mated-in-gall`, `figwasp-male-combat`, `figwasp-male-mating`, `figwasp-neighboring-gall` | n/a | 3 | Inside the fig cavity: a wingless male fig wasp pressing the tip of his abdomen into a gall to mate with the female still inside, while two other males grapple with their jaws nearby. |
 
 Event `image:` lines go in `src/data/species/fig-wasp/events.ts`.
 
@@ -985,32 +980,32 @@ Accent: Mediterranean cobalt blue. The octopus's events carry no tags that set t
 
 | File (under `public/images/`) | Register | Covers | Per 100 turns | Tier | Subject (paste after the event format block) |
 |---|---|---|---|---|---|
-| `events/foraging/common-octopus/crab-hunt.webp` | pool `foraging` † | `octopus-crab-hunt`, `octopus-first-hunt`, `octopus-fish-ambush`, `octopus-mussel-feast`, `octopus-night-hunt`, `octopus-rock-tool` | 95 | 2 | Night on a Mediterranean rocky reef: a common octopus spreading its arms and web over a crevice with a shore crab pinned beneath, moonlight through the water. |
-| `events/predator/common-octopus/ink-escape.webp` | pool `predator` † | `octopus-conger-eel`, `octopus-dolphin-hunt`, `octopus-ink-pseudomorph`, `octopus-moray-encounter` | 58 | 2 | A common octopus jetting away backward, arms streaming, body pale, a dark cloud of ink blooming where it was; a moray eel's head emerging from a crack in the rocks. |
-| `events/environmental/common-octopus/camouflage.webp` | pool `environmental` † | `octopus-chromatophore-mastery`, `octopus-exploration`, `octopus-moray-den-contest`, `octopus-planktonic-drift`, `octopus-reef-settlement`, `octopus-storm-surge`, `octopus-warm-water`, `octopus-warm-water-bloom` | 57 | 2 | A common octopus flattened against an algae-covered rock, skin raised into small bumps and spikes and coloured to match the rock so closely that only the eye stands out. |
+| `events/foraging/common-octopus/crab-hunt.webp` | pool `foraging` | `octopus-crab-hunt`, `octopus-first-hunt`, `octopus-fish-ambush`, `octopus-mussel-feast`, `octopus-night-hunt`, `octopus-rock-tool` | 95 | 2 | Night on a Mediterranean rocky reef: a common octopus spreading its arms and web over a crevice with a shore crab pinned beneath, moonlight through the water. |
+| `events/predator/common-octopus/ink-escape.webp` | pool `predator` | `octopus-conger-eel`, `octopus-dolphin-hunt`, `octopus-ink-pseudomorph`, `octopus-moray-encounter` | 58 | 2 | A common octopus jetting away backward, arms streaming, body pale, a dark cloud of ink blooming where it was; a moray eel's head emerging from a crack in the rocks. |
+| `events/environmental/common-octopus/camouflage.webp` | pool `environmental` | `octopus-chromatophore-mastery`, `octopus-exploration`, `octopus-moray-den-contest`, `octopus-planktonic-drift`, `octopus-reef-settlement`, `octopus-storm-surge`, `octopus-warm-water`, `octopus-warm-water-bloom` | 57 | 2 | A common octopus flattened against an algae-covered rock, skin raised into small bumps and spikes and coloured to match the rock so closely that only the eye stands out. |
 | `events/environmental/common-octopus/den-shell.webp` | image on `octopus-den-construction`; image on `octopus-coconut-shell` | `octopus-coconut-shell`, `octopus-den-construction` | 13 | 3 | A common octopus carrying half a coconut shell under its arms across the sandy seafloor; nearby, a den mouth ringed with stones and shells. |
 | `events/predator/common-octopus/trap-net.webp` | image on `octopus-fishing-net` | `octopus-fishing-net` | 10 | 3 | Net mesh draped across a reef, a common octopus's arm reaching through a gap in it. |
-| `events/health/common-octopus/senescence.webp` | pool `health` † | `octopus-arm-autonomy`, `octopus-female-death`, `octopus-male-death`, `octopus-male-senescence`, `octopus-vibrio-exposure` | 10 | 3 | An old common octopus in an open den, skin pale and blotched with sores, arms limp and curling, eyes clouded. |
-| `events/social/common-octopus/arm-wrestle.webp` | pool `social` † | `octopus-male-contest`, `octopus-rival-encounter` | 7 | 3 | Two male common octopuses grappling with their arms on a rocky reef, skin dark and mottled. |
-| `events/reproduction/common-octopus/mating-reach.webp` | pool `reproduction` † | `octopus-female-mating`, `octopus-mating-display` | 4 | 3 | A male common octopus at the mouth of a female's den, reaching one long arm toward her while keeping his body at a distance; both mottled and pale. |
+| `events/health/common-octopus/senescence.webp` | pool `health` | `octopus-arm-autonomy`, `octopus-female-death`, `octopus-male-death`, `octopus-male-senescence`, `octopus-vibrio-exposure` | 10 | 3 | An old common octopus in an open den, skin pale and blotched with sores, arms limp and curling, eyes clouded. |
+| `events/social/common-octopus/arm-wrestle.webp` | pool `social` | `octopus-male-contest`, `octopus-rival-encounter` | 7 | 3 | Two male common octopuses grappling with their arms on a rocky reef, skin dark and mottled. |
+| `events/reproduction/common-octopus/mating-reach.webp` | pool `reproduction` | `octopus-female-mating`, `octopus-mating-display` | 4 | 3 | A male common octopus at the mouth of a female's den, reaching one long arm toward her while keeping his body at a distance; both mottled and pale. |
 | `events/reproduction/common-octopus/brooding.webp` | image on `octopus-brooding-den`; image on `octopus-eggs-hatching`; image on `octopus-female-brooding-vigil`; image on `octopus-den-competition` | `octopus-brooding-den`, `octopus-den-competition`, `octopus-eggs-hatching`, `octopus-female-brooding-vigil` | 2 | 3 | A female common octopus in a rocky den tending long strings of tiny white eggs hanging from the ceiling, touching them with her suckers. |
 
 Event `image:` lines go in `src/data/species/common-octopus/events.ts`.
 
 ##### Honeybee worker
 
-Accent: honey amber. Summer workers in the game never reach the age for their first flight (Data note 14), so in-hive pictures come first and outdoor ones are Tier 3. Tier 2 covers 94 percent.
+Accent: honey amber. Frequencies were measured again after workers began ageing by the day (Data note 14): about 70 percent of summer workers now live to forage, from about day 21. Tier 2 covers about 90 percent.
 
 | File (under `public/images/`) | Register | Covers | Per 100 turns | Tier | Subject (paste after the event format block) |
 |---|---|---|---|---|---|
-| `events/foraging/honeybee-worker/brood-comb.webp` | pool `foraging` † | `bee-brood-feeding`, `bee-cell-cleaning` | 125 | 2 | Inside the hive on brood comb: a young worker head first inside an empty hexagonal cell, cleaning it, and a second worker leaning into a neighbouring cell to feed a curled white larva; capped cells around them. |
-| `events/health/honeybee-worker/varroa-grooming.webp` | pool `health` † | `bee-aging-forager`, `bee-nosema-infection`, `bee-varroa-grooming`, `bee-varroa-mite` | 19 | 2 | A worker honeybee on comb, combing over her thorax with her legs; a reddish-brown oval varroa mite clings between the plates of her abdomen. |
-| `events/social/honeybee-worker/queen-retinue.webp` | pool `social` † | `bee-queen-attendance`, `bee-swarm-decision`, `bee-waggle-dance` | 15 | 2 | The queen honeybee, longer than her workers, walking across comb; a ring of workers faces her, touching her with antennae and tongues. |
-| `events/environmental/honeybee-worker/wax-chain.webp` | pool `environmental` † | `bee-comb-building`, `bee-first-flight`, `bee-scouting-mission` | 3 | 3 | Worker honeybees hanging in a chain from a wooden frame, linked leg to leg, building fresh white comb below them. |
-| `events/seasonal/honeybee-worker/winter-cluster.webp` | pool `seasonal` † | `bee-winter-cluster` | 0 | 3 | A winter cluster of honeybees packed tightly on the comb inside the hive, the outer bees with heads turned inward. |
-| `events/predator/honeybee-worker/entrance-guard.webp` | pool `predator` † | `bee-bear-attack`, `bee-bird-predation`, `bee-hive-defense`, `bee-robbing-raid` | 0 | 3 | The hive entrance: guard bees facing outward with mandibles open as a wasp hovers close. |
-| `events/foraging/honeybee-worker/nectar-flower.webp` | image on `bee-nectar-foraging`; image on `bee-pollen-collection` | `bee-nectar-foraging`, `bee-pollen-collection` | 0 | 3 | A forager honeybee on a purple coneflower in tallgrass prairie, tongue in the florets, full orange pollen baskets on her hind legs. |
-| `events/health/honeybee-worker/fallen-forager.webp` | image on `bee-death-foraging`; image on `bee-pesticide-exposure` | `bee-death-foraging`, `bee-pesticide-exposure` | 0 | 3 | A worker honeybee lying on her back on a leaf, legs curled, wings frayed at the edges. |
+| `events/foraging/honeybee-worker/brood-comb.webp` | pool `foraging` | `bee-brood-feeding`, `bee-cell-cleaning` | 37 | 2 | Inside the hive on brood comb: a young worker head first inside an empty hexagonal cell, cleaning it, and a second worker leaning into a neighbouring cell to feed a curled white larva; capped cells around them. |
+| `events/predator/honeybee-worker/entrance-guard.webp` | pool `predator` | `bee-bear-attack`, `bee-bird-predation`, `bee-hive-defense`, `bee-robbing-raid` | 25 | 2 | The hive entrance: guard bees facing outward with mandibles open as a wasp hovers close. |
+| `events/social/honeybee-worker/queen-retinue.webp` | pool `social` | `bee-queen-attendance`, `bee-swarm-decision`, `bee-waggle-dance` | 23 | 2 | The queen honeybee, longer than her workers, walking across comb; a ring of workers faces her, touching her with antennae and tongues. |
+| `events/health/honeybee-worker/varroa-grooming.webp` | pool `health` | `bee-aging-forager`, `bee-nosema-infection`, `bee-varroa-grooming`, `bee-varroa-mite` | 21 | 2 | A worker honeybee on comb, combing over her thorax with her legs; a reddish-brown oval varroa mite clings between the plates of her abdomen. |
+| `events/foraging/honeybee-worker/nectar-flower.webp` | image on `bee-nectar-foraging`; image on `bee-pollen-collection` | `bee-nectar-foraging`, `bee-pollen-collection` | 15 | 2 | A forager honeybee on a purple coneflower in tallgrass prairie, tongue in the florets, full orange pollen baskets on her hind legs. |
+| `events/environmental/honeybee-worker/wax-chain.webp` | pool `environmental` | `bee-comb-building`, `bee-first-flight`, `bee-scouting-mission` | 8 | 3 | Worker honeybees hanging in a chain from a wooden frame, linked leg to leg, building fresh white comb below them. |
+| `events/health/honeybee-worker/fallen-forager.webp` | image on `bee-death-foraging`; image on `bee-pesticide-exposure` | `bee-death-foraging`, `bee-pesticide-exposure` | 3 | 3 | A worker honeybee lying on her back on a leaf, legs curled, wings frayed at the edges. |
+| `events/seasonal/honeybee-worker/winter-cluster.webp` | pool `seasonal` | `bee-winter-cluster` | 0 | 3 | A winter cluster of honeybees packed tightly on the comb inside the hive, the outer bees with heads turned inward. |
 
 Event `image:` lines go in `src/data/species/honeybee-worker/events.ts`.
 
@@ -1020,16 +1015,16 @@ Accent: North Atlantic grey-blue. Tier 2 covers 82 percent; all rows, 95 percent
 
 | File (under `public/images/`) | Register | Covers | Per 100 turns | Tier | Subject (paste after the event format block) |
 |---|---|---|---|---|---|
-| `events/foraging/arctic-tern/plunge-dive.webp` | pool `foraging` † | `tern-colony-feeding`, `tern-colony-foraging-info`, `tern-fishing-boat`, `tern-ice-edge-feeding`, `tern-krill-swarm`, `tern-plunge-dive`, `tern-salmon-smolt-forage`, `tern-tidal-pool-foraging` | 109 | 2 | An arctic tern plunging into choppy grey water, wings folded back, just before it hits the surface; a small silver fish below. |
-| `events/predator/arctic-tern/falcon-stoop.webp` | pool `predator` † | `tern-gull-predation`, `tern-peregrine-encounter`, `tern-polar-bear-colony-raid`, `tern-raptor-migration-attack` | 31 | 2 | An arctic tern twisting sharply in flight as a peregrine falcon stoops from above with wings half closed. |
-| `events/environmental/arctic-tern/lean-ice.webp` | pool `environmental` † | `tern-aurora-borealis`, `tern-mid-atlantic-storm`, `tern-midnight-sun`, `tern-ocean-storm-death`, `tern-starvation-lean-period` | 29 | 2 | An arctic tern sitting hunched on a small drifting ice floe under a pale grey sky, feathers ruffled by the wind. |
+| `events/foraging/arctic-tern/plunge-dive.webp` | pool `foraging` | `tern-colony-feeding`, `tern-colony-foraging-info`, `tern-fishing-boat`, `tern-ice-edge-feeding`, `tern-krill-swarm`, `tern-plunge-dive`, `tern-salmon-smolt-forage`, `tern-tidal-pool-foraging` | 109 | 2 | An arctic tern plunging into choppy grey water, wings folded back, just before it hits the surface; a small silver fish below. |
+| `events/predator/arctic-tern/falcon-stoop.webp` | pool `predator` | `tern-gull-predation`, `tern-peregrine-encounter`, `tern-polar-bear-colony-raid`, `tern-raptor-migration-attack` | 31 | 2 | An arctic tern twisting sharply in flight as a peregrine falcon stoops from above with wings half closed. |
+| `events/environmental/arctic-tern/lean-ice.webp` | pool `environmental` | `tern-aurora-borealis`, `tern-mid-atlantic-storm`, `tern-midnight-sun`, `tern-ocean-storm-death`, `tern-starvation-lean-period` | 29 | 2 | An arctic tern sitting hunched on a small drifting ice floe under a pale grey sky, feathers ruffled by the wind. |
 | `events/predator/arctic-tern/skua-chase.webp` | tag `skua` | `tern-skua-ambush` | 19 | 2 | A dark great skua chasing an arctic tern low over the sea; the tern, a small fish in its bill, twists away. |
-| `events/environmental/arctic-tern/oil-sheen.webp` | tag `pollution` † | `tern-oil-slick` | 11 | 2 | An arctic tern standing at the water's edge where a rainbow oil sheen marks the surface, its white belly feathers matted and darkened. |
+| `events/environmental/arctic-tern/oil-sheen.webp` | tag `pollution` | `tern-oil-slick` | 11 | 2 | An arctic tern standing at the water's edge where a rainbow oil sheen marks the surface, its white belly feathers matted and darkened. |
 | `events/reproduction/arctic-tern/colony.webp` | tag `colony` | `tern-colony-nest-fight`, `tern-nest-scrape`, `tern-skua-attack` | 17 | 3 | A dense arctic tern colony on a gravel spit: birds sitting on shallow scrapes, others hovering and calling, speckled eggs in an empty scrape. |
-| `events/migration/arctic-tern/southbound.webp` | pool `migration` † | `tern-arrival-south`, `tern-departure-north`, `tern-departure-south`, `tern-rest-on-water`, `tern-wind-pattern` | 11 | 3 | Arctic terns streaming south in a loose line over long Atlantic swells, far from land. |
-| `events/social/arctic-tern/display.webp` | pool `social` † | `tern-flock-navigation`, `tern-territorial-display` | 7 | 3 | Two arctic terns on the ground facing each other in aggressive display: bills pointed up, wings drooped, tails raised. |
+| `events/migration/arctic-tern/southbound.webp` | pool `migration` | `tern-arrival-south`, `tern-departure-north`, `tern-departure-south`, `tern-rest-on-water`, `tern-wind-pattern` | 11 | 3 | Arctic terns streaming south in a loose line over long Atlantic swells, far from land. |
+| `events/social/arctic-tern/display.webp` | pool `social` | `tern-flock-navigation`, `tern-territorial-display` | 7 | 3 | Two arctic terns on the ground facing each other in aggressive display: bills pointed up, wings drooped, tails raised. |
 | `events/predator/arctic-tern/fox-in-colony.webp` | tag `fox` | `tern-fox-nest-raid` | 6 | 3 | An arctic fox trotting through a tern colony while terns dive at its head. |
-| `events/reproduction/arctic-tern/fish-gift.webp` | pool `reproduction` † | `tern-chick-feeding`, `tern-courtship-fish`, `tern-mating-encounter` | 3 | 3 | A male arctic tern landing beside a female on the colony shingle, a small silver fish held in his bill as an offering. |
+| `events/reproduction/arctic-tern/fish-gift.webp` | pool `reproduction` | `tern-chick-feeding`, `tern-courtship-fish`, `tern-mating-encounter` | 3 | 3 | A male arctic tern landing beside a female on the colony shingle, a small silver fish held in his bill as an offering. |
 
 ##### Strawberry poison dart frog
 
@@ -1037,13 +1032,13 @@ Accent: rainforest emerald (the frog's red stays at full strength). No distincti
 
 | File (under `public/images/`) | Register | Covers | Per 100 turns | Tier | Subject (paste after the event format block) |
 |---|---|---|---|---|---|
-| `events/foraging/poison-dart-frog/ant-strike.webp` | pool `foraging` † | `frog-ant-foraging`, `frog-fruit-fly-feast`, `frog-mite-hunt`, `frog-mother-feeds-egg` | 95 | 2 | A strawberry poison frog on wet leaf litter, seen at frog height, tongue flicking out at a tiny ant on the edge of a leaf. |
-| `events/predator/poison-dart-frog/snake.webp` | pool `predator` † | `frog-bird-attack`, `frog-crab-encounter`, `frog-snake-encounter`, `frog-spider-attack` | 61 | 2 | A strawberry poison frog frozen on a buttress root while the head of a slender cat-eyed snake rises from the leaf litter, tongue out, testing the air. |
-| `events/social/poison-dart-frog/calling-male.webp` | pool `social` † | `frog-nightfall-chorus`, `frog-territory-calling` | 29 | 2 | A male strawberry poison frog calling from the top of a mossy log at dusk, his throat sac inflated. |
-| `events/environmental/poison-dart-frog/trunk-climb.webp` | pool `environmental` † | `frog-bromeliad-pool-life`, `frog-canopy-exploration`, `frog-rain-event` | 21 | 2 | A strawberry poison frog climbing a rain-wet tree trunk toward a bromeliad higher up, water droplets on the bark. |
+| `events/foraging/poison-dart-frog/ant-strike.webp` | pool `foraging` | `frog-ant-foraging`, `frog-fruit-fly-feast`, `frog-mite-hunt`, `frog-mother-feeds-egg` | 95 | 2 | A strawberry poison frog on wet leaf litter, seen at frog height, tongue flicking out at a tiny ant on the edge of a leaf. |
+| `events/predator/poison-dart-frog/snake.webp` | pool `predator` | `frog-bird-attack`, `frog-crab-encounter`, `frog-snake-encounter`, `frog-spider-attack` | 61 | 2 | A strawberry poison frog frozen on a buttress root while the head of a slender cat-eyed snake rises from the leaf litter, tongue out, testing the air. |
+| `events/social/poison-dart-frog/calling-male.webp` | pool `social` | `frog-nightfall-chorus`, `frog-territory-calling` | 29 | 2 | A male strawberry poison frog calling from the top of a mossy log at dusk, his throat sac inflated. |
+| `events/environmental/poison-dart-frog/trunk-climb.webp` | pool `environmental` | `frog-bromeliad-pool-life`, `frog-canopy-exploration`, `frog-rain-event` | 21 | 2 | A strawberry poison frog climbing a rain-wet tree trunk toward a bromeliad higher up, water droplets on the bark. |
 | `events/social/poison-dart-frog/wrestling.webp` | image on `frog-wrestling-match` | `frog-wrestling-match` | 8 | 3 | Two male strawberry poison frogs wrestling on a leaf, upright and clasping each other belly to belly. |
 | `events/environmental/poison-dart-frog/dry-leaf.webp` | image on `frog-desiccation-crisis`; image on `frog-dry-spell` | `frog-desiccation-crisis`, `frog-dry-spell` | 7 | 3 | A dry-season forest floor of curled brown leaves; a strawberry poison frog pressed into the damp fold of a leaf, its skin dull. |
-| `events/reproduction/poison-dart-frog/tadpole-ride.webp` | pool `reproduction` † | `frog-courtship-display`, `frog-egg-feeding`, `frog-tadpole-transport` | 3 | 3 | A female strawberry poison frog climbing a trunk with a tadpole on her back, heading for the water held in a bromeliad's leaf base. |
+| `events/reproduction/poison-dart-frog/tadpole-ride.webp` | pool `reproduction` | `frog-courtship-display`, `frog-egg-feeding`, `frog-tadpole-transport` | 3 | 3 | A female strawberry poison frog climbing a trunk with a tadpole on her back, heading for the water held in a bromeliad's leaf base. |
 
 Event `image:` lines go in `src/data/species/poison-dart-frog/events.ts`.
 
@@ -1053,14 +1048,14 @@ Accent: industrial safety yellow; flat fluorescent light (2.4). Registered by ta
 
 | File (under `public/images/`) | Register | Covers | Per 100 turns | Tier | Subject (paste after the event format block) |
 |---|---|---|---|---|---|
-| `events/foraging/chicken/feeder-line.webp` | tag `feeding` † | `chicken-industrial-feeding` | 37 | 2 | Inside a broiler shed at chicken height: white broilers crowded shoulder to shoulder around round pan feeders on a long feeder line, the litter floor hidden by birds, flat fluorescent light. |
+| `events/foraging/chicken/feeder-line.webp` | tag `feeding` | `chicken-industrial-feeding` | 37 | 2 | Inside a broiler shed at chicken height: white broilers crowded shoulder to shoulder around round pan feeders on a long feeder line, the litter floor hidden by birds, flat fluorescent light. |
 | `events/psychological/chicken/no-perch.webp` | image on `chicken-frustrated-perching` | `chicken-frustrated-perching` | 16 | 2 | A white broiler stretching its neck up toward the feeder line as if to hop onto it, wings half lifted, other birds all around; nothing to perch on anywhere. |
 | `events/psychological/chicken/dustbathing-litter.webp` | image on `chicken-frustrated-dustbathing` | `chicken-frustrated-dustbathing` | 15 | 2 | A white broiler crouched in dark, caked, damp litter, making the motions of a dust bath with one wing spread; no loose dust, only matted shavings. |
 | `events/environmental/chicken/ammonia-haze.webp` | image on `chicken-ammonia-burn` | `chicken-ammonia-burn` | 13 | 2 | Close to the floor of a broiler shed: dark, wet, caked litter and a faint haze in the air; a bird with its eyes half closed and reddened at the rims. |
-| `events/health/chicken/heavy-sitting.webp` | tag `growth` † | `chicken-lameness`, `chicken-rapid-growth-strain` | 9 | 2 | A heavy white broiler sitting on the litter with its legs splayed out to the sides and its breast resting on the floor, other birds standing around it. |
+| `events/health/chicken/heavy-sitting.webp` | tag `growth` | `chicken-lameness`, `chicken-rapid-growth-strain` | 9 | 2 | A heavy white broiler sitting on the litter with its legs splayed out to the sides and its breast resting on the floor, other birds standing around it. |
 | `events/environmental/chicken/hatchery-belt.webp` | tag `hatchery` | `chicken-hatchery` | <1 | 2 | In a hatchery, seen at chick height: newly hatched yellow chicks carried along a moving conveyor belt, more tumbling onto it from a chute; stainless steel and bright light. |
 | `events/social/chicken/pecked-back.webp` | image on `chicken-feather-pecking` | `chicken-feather-pecking` | 6 | 3 | A white broiler with a bare, pecked patch on its back where feathers are missing, another bird's beak reaching toward it. No blood. |
-| `events/health/chicken/trimmed-beak.webp` | tag `pain` † | `chicken-beak-trimming` | 0 | 3 | Close view of a hen's head showing the blunt, squared-off tip of a trimmed beak. |
+| `events/health/chicken/trimmed-beak.webp` | tag `pain` | `chicken-beak-trimming` | 0 | 3 | Close view of a hen's head showing the blunt, squared-off tip of a trimmed beak. |
 
 Event `image:` lines go in `src/data/species/farm-animals/chicken/events.ts`.
 
@@ -1070,11 +1065,11 @@ Accent: industrial safety yellow. Registered by tag and `image:` only, so slaugh
 
 | File (under `public/images/`) | Register | Covers | Per 100 turns | Tier | Subject (paste after the event format block) |
 |---|---|---|---|---|---|
-| `events/foraging/pig/feeder.webp` | tag `feeding` † | `pig-feed-competition`, `pig-growth-promoters`, `pig-industrial-feeding` | 60 | 2 | Grower pigs packed around a steel feeder on a slatted concrete floor, heads down and shoulders pressing, yellow tags in their ears. |
+| `events/foraging/pig/feeder.webp` | tag `feeding` | `pig-feed-competition`, `pig-growth-promoters`, `pig-industrial-feeding` | 60 | 2 | Grower pigs packed around a steel feeder on a slatted concrete floor, heads down and shoulders pressing, yellow tags in their ears. |
 | `events/psychological/pig/bar-biting.webp` | image on `pig-bar-biting` | `pig-bar-biting` | 20 | 2 | A sow in a stall with her mouth closed around a steel bar, chewing it over and over, bars close on either side of her. |
-| `events/psychological/pig/rooting-concrete.webp` | tag `instinct` † | `pig-frustrated-nesting`, `pig-frustrated-rooting` | 17 | 2 | A pig pressing its snout against bare slatted concrete, rooting at nothing, the slats worn smooth. |
+| `events/psychological/pig/rooting-concrete.webp` | tag `instinct` | `pig-frustrated-nesting`, `pig-frustrated-rooting` | 17 | 2 | A pig pressing its snout against bare slatted concrete, rooting at nothing, the slats worn smooth. |
 | `events/health/pig/dusty-air.webp` | image on `pig-respiratory-distress` | `pig-respiratory-distress` | 3 | 3 | Inside a crowded pen, dust hanging in the light from the fans; a pig standing with its head low and flanks heaving. |
-| `events/health/pig/docked-tails.webp` | tag `pain` † | `pig-tail-docking` | <1 | 3 | Piglets in a pen seen from behind and slightly above, their tails docked to short stumps, small notches in their ears. |
+| `events/health/pig/docked-tails.webp` | tag `pain` | `pig-tail-docking` | <1 | 3 | Piglets in a pen seen from behind and slightly above, their tails docked to short stumps, small notches in their ears. |
 | `events/environmental/pig/gestation-crate.webp` | tag `confinement` | `pig-gestation-crate` | 0 | 3 | A sow lying in a gestation crate, steel bars close on both sides, the crate barely longer than her body. |
 | `events/social/pig/empty-creep.webp` | image on `pig-piglet-removal` | `pig-piglet-removal` | 0 | 3 | A farrowing crate: the sow lying behind the bars and, beside her, the piglet area under the warming lamp, empty. |
 
@@ -1115,23 +1110,23 @@ There is no slot for these yet. If the UI gains one (for example a `REGION_HEADE
 |---|---|---|
 | 1 | Species portraits, all 14 species | 14 |
 | 1 | Deer parasite icons | 9 |
-| 1 | Deer injury icons | 10 |
+| 1 | Deer injury icons, including the nine harm-simulation wounds | 19 |
 | 1 | Deer body-condition silhouettes, scores 1 to 5 | 5 |
 | 1 | Deer event illustrations | 12 |
-| | **Tier 1 total** | **50** |
+| | **Tier 1 total** | **59** |
 | 2 | Parasite icons for other species, that the game can add | 22 |
 | 2 | Injury icons for other species, that the game can add | 30 |
-| 2 | Event illustrations: deer 9, other species 60 | 69 |
-| | **Tier 2 total** | **121** |
+| 2 | Event illustrations: deer 9, other species 62 | 71 |
+| | **Tier 2 total** | **123** |
 | 3 | Parasite icons that nothing adds yet | 18 |
 | 3 | Injury icons that nothing adds yet | 19 |
-| 3 | Event illustrations, the long tail | 81 |
-| 3 | Body condition for 12 other species, scores 1, 3 and 5 (shown only once a species reports a score) | 36 |
-| | **Tier 3 total** | **154** |
+| 3 | Event illustrations, the long tail | 79 |
+| 3 | Body condition for 12 other species, scores 1, 3 and 5 | 36 |
+| | **Tier 3 total** | **152** |
 | Optional | Body condition scores 2 and 4 for those 12 species | 24 |
 | Optional | Biome headers for 20 regions (needs a UI slot) | 20 |
 
-Planned: 325 files, plus 44 optional.
+Planned: 334 files, plus 44 optional.
 
 Event illustrations per species:
 
@@ -1146,18 +1141,18 @@ Event illustrations per species:
 | `monarch-butterfly` | 0 | 6 | 6 | 12 |
 | `fig-wasp` | 0 | 2 | 8 | 10 |
 | `common-octopus` | 0 | 3 | 6 | 9 |
-| `honeybee-worker` | 0 | 3 | 5 | 8 |
+| `honeybee-worker` | 0 | 5 | 3 | 8 |
 | `arctic-tern` | 0 | 5 | 5 | 10 |
 | `poison-dart-frog` | 0 | 4 | 3 | 7 |
 | `chicken` | 0 | 6 | 2 | 8 |
 | `pig` | 0 | 3 | 4 | 7 |
-| **All** | **12** | **69** | **81** | **162** |
+| **All** | **12** | **71** | **79** | **162** |
 
-Tier 1 ships first: it makes the start screen and a full deer game look finished. Within Tier 1, go by how often a player sees each picture: the anchors (2.8), the other portraits, the deer events in table order, the deer silhouettes, then the deer icons in the order of their Status column (Shown, Hidden, then Unused).
+Tier 1 ships first: it makes the start screen and a full deer game look finished. Within Tier 1, go by how often a player sees each picture: the anchors (2.8), the other portraits, the deer events in table order, the deer silhouettes, then the deer icons in the order of their Status column (Shown, then Unused).
 
-Tier 2 brings every other species' most frequent scenes and every icon the game can actually produce (the parasite icons appear only once the panel fix in Data note 5 lands). Do the species-aware picker change (4.5.2) before registering Tier 2 pool pictures.
+Tier 2 brings every other species' most frequent scenes and every icon the game can actually produce.
 
-Tier 3 is the long tail: rarer events, icons for parasites and injuries the game does not add yet, and body condition for species that do not report it yet.
+Tier 3 is the long tail: rarer events, icons for parasites and injuries the game does not add yet, and body-condition silhouettes for the other species.
 
 ---
 
@@ -1245,21 +1240,21 @@ Performance:
 
 ## 8. Data notes
 
-Inconsistencies found while planning, noted rather than guessed around. None blocks the art itself; 1, 2, 5 and 16 affect how it is wired.
+Inconsistencies found while planning. Notes marked **Fixed** were corrected in the code after the plan was first written; they are kept so the history of the tables makes sense.
 
-1. Shared illustration pools. `ILLUSTRATION_POOLS` and `TAG_ILLUSTRATIONS` have no species dimension and `pickIllustration()` is not told the species, so any pool picture appears for every species' events of that category or tag. Fix in 4.5.2 before registering pools.
-2. Picking uses the game RNG. `pickIllustration()` calls `rng.pick()` on the seeded game RNG whenever a pool is non-empty, so registering the first pictures changes every later random draw in a seeded game (the tests in `src/api/__tests__` and `src/engine/__tests__` start deer games from fixed seeds). The sketch in 4.5.2 chooses by event id instead.
+1. **Fixed.** Shared illustration pools. The picker now only uses pictures in the playing species' folder (4.5.2).
+2. **Fixed.** Picking used the game RNG. The picker now chooses by event id, so registering art never changes a seeded game.
 3. Simulation events carry template tags only. Deer simulation events are tagged with their template's tags: foraging `foraging, food`; predator `predator, danger` (plus `human` for hunters); hazard `danger, environmental`; social `social`; reproduction `mating`; health `health`; seasonal `seasonal`; migration `migration, travel`; impairment `health, impairment`; physiology `danger`; rehabilitation `milestone, narrative`. The situation configs' own tags (for example `winter`, `water`) are not passed on, and predator profiles add no species tag, so a wolf pack and a cougar ambush get the same picture.
-4. Storyline events never get a picture: `TurnPipeline` appends them after the picker has run.
-5. The parasite panel reads the shared registry. `ParasiticInfections` looks definitions up in `src/data/parasites/index.ts` (the five shared deer parasites) instead of the species bundle, so no card, and so no icon, is shown for any other parasite, including the deer's own `winter-tick` and `deer-tick`, which the simulation does add.
-6. What the deer can actually get in simulation mode. Parasites: `liver-fluke`, `winter-tick` and `meningeal-worm` (sim parasite exposure) and `deer-tick` (sim insect harassment). Injuries: only `antler-wound` and `leg-fracture`, because `convertHarmToLegacy()` maps laceration, contusion, puncture, burn, frostbite and hemorrhage to `antler-wound` and fracture, sprain and dislocation to `leg-fracture`, and the rut loss injury is `antler-wound`. The other deer parasites and injuries are added only by legacy events marked `simulated: true` (skipped in simulation mode) or by nothing.
-7. Body condition only exists for species with a `metabolismId`, which today is only `white-tailed-deer`; `BODY_CONDITION_ART` entries for other species will not display.
+4. **Fixed.** Storyline events now go through the picker like every other event.
+5. **Fixed.** The Parasitic Infections and Health Complications panels read the species' own lists, so every parasite a species can catch shows its card and icon.
+6. **Changed.** What the deer gets in simulation mode. Parasites: `liver-fluke`, `winter-tick` and `meningeal-worm` (sim parasite exposure) and `deer-tick` (sim insect harassment). Injuries: the harm simulation's conditions now map to nine generic wounds named for what happened (`laceration`, `puncture-wound`, `bleeding-wound`, `bruising`, `burn`, `frostbite`, `sprain`, `dislocation`, `fracture`, in `src/data/injuries/index.ts`), instead of every bite, burn and frostbite becoming `antler-wound`. A lost rut fight still gives `antler-wound`. The other deer parasites and injuries are added only by legacy events marked `simulated: true` (skipped in simulation mode) or by nothing.
+7. **Fixed.** Every species now shows the body-condition gauge (4.4), so `BODY_CONDITION_ART` entries for any species display.
 8. `beak-damage` is defined by both `common-octopus` and `arctic-tern`, for two very different beaks, and `INJURY_ICONS` is keyed by id alone. The plan draws a generic beak; renaming one id (for example the tern's to `bill-damage`) would allow two specific icons. `leg-fracture` also has two definitions (shared and elephant); one generic bone icon fits both.
-9. The gray wolf's bundle spreads in the five shared deer parasites and `antler-wound` and `leg-fracture`; no wolf event adds any of them. `sarcoptic-mange` (wolf) and `mange-mites` (polar bear) are the same organism.
-10. Defined but never added by anything (Tier 3 icons): parasites `gi-roundworm`, `lone-star-tick`, `nasal-bot-fly`, `chronic-wasting-disease`, `epizootic-hemorrhagic-disease` (deer, in simulation mode), `sarcoptic-mange`, `canine-distemper`, `rabies`, `parvovirus`, `trypanosomiasis`, `ich-white-spot`, `bacterial-kidney-disease`, `mange-mites`, `morbillivirus`, `barnacle-overload`, `oe-protozoan`, `fungal-infection`, `dicyemid-parasite`, `aggregata-coccidian`, `deformed-wing-virus`, `avian-cholera`, `cestode-tapeworm`, `myxosporidian`; injuries `barbed-wire-wound`, `arrow-wound`, `antler-break`, `rut-puncture-wound`, `rut-eye-injury`, `rut-laceration`, `doe-foreleg-strike`, `coyote-bite` (deer, in simulation mode), `gunshot-wound`, `bear-claw-wound`, `thin-ice-fall`, `rival-bear-wound`, `wing-tear`, `mandible-damage`, `beak-damage`, `mantle-puncture`, `wing-damage`, `leg-loss`, `wing-strain`, `talon-strike`, `eye-injury`, `leg-damage`, `skin-abrasion`, `pecking-wound`, `fox-bite`, `tusk-scrape`, `snout-abrasion`.
-11. Region `parasitePrevalence` is not read anywhere. It names `lung-fluke`, which no file defines (no icon is planned for it), and lists `gi-roundworm` for `east-african-savanna` and `farmstead`, whose species do not define it.
-12. Undefined regions. `salmon-tern-threat-estuary` and `tern-salmon-smolt-forage` require region `pacific-northwest-river`, which is not in `REGION_DEFINITIONS`, so they can never fire (no picture is planned for them alone). `src/data/ecosystem.ts` and `src/data/ambientText.ts` also name regions that are not defined (`amboseli-basin`, `appalachian-forest`, `arctic-sea-ice`, `atlantic-coast`, `caribbean-reef`, `great-lakes-forest`, `hawaiian-reef`, `hudson-bay-coast`, `northern-forest`).
-13. The `farmstead` region is named "The Old Farmstead" and lists fox, coyote, hawk and raccoon as predators, but both farm species describe their setting as an intensive confinement facility; this plan illustrates the facility. (The chicken's `fox-bite` is never added.)
-14. Honeybee flight. `bee-first-flight` requires an age of 3 to 4 (months), but species with day-long turns age one month per 28 game days, so in 30 headless summer-brood games no worker ever flew, and the flight-gated events (nectar and pollen foraging, waggle dance, scouting, pesticide exposure, dying while foraging) never fired. If 3 to 4 weeks was meant, the outdoor bee pictures should move up a tier.
-15. Fig wasp games in the headless `GameAPI` harness (seeds 7000 to 7029) all ended on their first turn, so the fig wasp's priorities follow its life cycle rather than measured frequency; worth checking in the browser.
-16. The event card currently renders `<img src={image}>` as it comes. With paths relative to `public/images/`, the card has to resolve them with `artUrl()`; `image:` lines on events arrive in the same field and need the same treatment.
+9. The gray wolf's bundle spreads in the five shared deer parasites and the shared injuries; no wolf event adds the deer ones. `sarcoptic-mange` (wolf) and `mange-mites` (polar bear) are the same organism.
+10. Defined but never added by anything (Tier 3 icons): parasites `gi-roundworm`, `lone-star-tick`, `nasal-bot-fly`, `chronic-wasting-disease`, `epizootic-hemorrhagic-disease` (deer, in simulation mode), `sarcoptic-mange`, `canine-distemper`, `rabies`, `parvovirus`, `trypanosomiasis`, `ich-white-spot`, `bacterial-kidney-disease`, `mange-mites`, `morbillivirus`, `barnacle-overload`, `oe-protozoan`, `fungal-infection`, `dicyemid-parasite`, `aggregata-coccidian`, `deformed-wing-virus`, `avian-cholera`, `cestode-tapeworm`, `myxosporidian`; and the injuries marked Unused in 4.3.
+11. Region `parasitePrevalence` is not read anywhere. It names `lung-fluke`, which no file defines (no icon is planned for it).
+12. Undefined regions. `salmon-tern-threat-estuary` and `tern-salmon-smolt-forage` require region `pacific-northwest-river`, which is not in `REGION_DEFINITIONS`, so they can never fire (no picture is planned for them alone). `src/data/ecosystem.ts` also names regions that are not defined (`amboseli-basin`, `appalachian-forest`, `arctic-sea-ice`, `atlantic-coast`, `caribbean-reef`, `great-lakes-forest`, `hudson-bay-coast`, `northern-forest`). The ambient text now uses real region ids.
+13. **Fixed.** The `farmstead` region is now the "Intensive Livestock Facility", with formulated feed, rats, flies and litter beetles, matching what both farm species describe. (The chicken's `fox-bite` is never added.)
+14. **Fixed.** Honeybee ageing. Species with 6-hour turns used to age only at the month boundary, so a worker was "0 months" old for its whole life and never reached the 3-to-4 age gate for `bee-first-flight`. They now age a day at a time, the bee's events use ages in months (first flight from day 21), and about 70 percent of summer workers live to forage. The outdoor pictures moved up to Tier 2.
+15. Fig wasp games in the headless `GameAPI` harness (seeds 7000 to 7029) all ended on their first turn when the plan was written, so the fig wasp's priorities follow its life cycle rather than measured frequency; worth measuring again after the fig wasp's calibration.
+16. **Fixed.** The event card resolves `image` paths with `artUrl()`, so picked pictures and `image:` lines on events take the same path relative to `public/images/`.
