@@ -3,10 +3,14 @@
 Biological targets for each playable species. Used to calibrate survival duration,
 body weight, reproductive output, and death cause distribution.
 
-The core calibration constraint: **mean lifetime fitness = 2** (demographic replacement
-rate for a stable population). For K-selected species this means most playthroughs
-produce 1-4 surviving offspring; for r-selected species it means high variance with
-many zeros and occasional very high values.
+The core calibration constraint: **among animals that reach breeding age, mean lifetime
+fitness = 2 for each sex** (demographic replacement for a stable population: every
+offspring has two parents). Across all lives the mean is 2 × the real share of animals
+that reach breeding age from the game's starting age, so for most species most lives
+score 0. Survival to adulthood, lifespans and causes of death are calibrated to field
+data; the grade follows from them. For K-selected species most breeders raise 1-4
+surviving offspring; for r-selected species fitness is highly variable, with many
+zeros and occasional very high values.
 
 ## Wild Animals
 
@@ -135,9 +139,10 @@ Survival benchmarks are run via the headless `GameAPI` with 100 automated playth
 per species using the safe-choice strategy (prefer non-danger options). Key metrics:
 
 - **Lifespan ratio**: game median / real median. Target: 0.5x-1.5x.
-- **Mean fitness**: average offspring surviving to reproductive maturity. Target: 2.0.
+- **Mean fitness among breeders**: average offspring surviving to reproductive maturity, for animals that reached breeding age, by sex. Target: about 2.0.
+- **Survival to breeding age**: share of lives that reach it from the game's starting age. Target: the real figure for the species.
 - **Peak weight**: should fall within the species' real adult weight range.
 - **Death cause diversity**: no single cause should dominate >80% unless biologically justified
   (e.g., slaughter for farm animals, post-spawning death for semelparous species).
 
-Run benchmarks: `npx tsx playtests/comprehensive-benchmark.ts`
+Run benchmarks: `npx tsx scripts/simulate-all-species.ts` (100 headless lives per wild species).
