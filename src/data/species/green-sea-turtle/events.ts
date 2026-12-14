@@ -31,6 +31,41 @@ const turtleEvents: GameEvent[] = [
     weight: 16,
     cooldown: 3,
     tags: ['foraging', 'food', 'seagrass'],
+    choices: [
+      {
+        id: 'turtle-meadow-deep-edge',
+        label: 'Keep to the deep edge of the meadow',
+        description: 'The blades out here are long and tough. Nothing churns the water this deep.',
+        narrativeResult:
+          'You stay where the grass grows long and stringy at the deep edge of the meadow. Crop, chew, swallow. The water above you stays quiet.',
+        statEffects: [],
+        consequences: [
+          { type: 'modify_weight', amount: -1 },
+        ],
+        revocable: false,
+        style: 'default',
+      },
+      {
+        id: 'turtle-meadow-shallows',
+        label: 'Follow the meadow up into the shallows',
+        description: 'Young, soft blades grow thick where light reaches the bottom. A deep thrumming passes over the shallows again and again.',
+        narrativeResult:
+          'You follow the meadow up the slope until light flickers on the sand. The young blades are soft and you crop them fast. Every few breaths a deep thrum rolls over you and the water shakes.',
+        statEffects: [
+          { stat: StatId.NOV, amount: 3, label: '+NOV' },
+        ],
+        consequences: [
+          { type: 'modify_weight', amount: 2 },
+        ],
+        revocable: false,
+        style: 'danger',
+        deathChance: {
+          probability: 0.003,
+          cause: 'The thrumming came down on you as you rose to breathe. Something hard and spinning split your shell.',
+          statModifiers: [{ stat: StatId.HEA, factor: -0.00002 }],
+        },
+      },
+    ],
   },
 
   {
@@ -57,6 +92,43 @@ const turtleEvents: GameEvent[] = [
     weight: 14,
     cooldown: 3,
     tags: ['foraging', 'food', 'algae'],
+    choices: [
+      {
+        id: 'turtle-algae-ledge-early',
+        label: 'Swim to your ledge before the light goes',
+        description: 'Going early leaves food on the rock. Big shapes come up the reef edge after dark.',
+        narrativeResult:
+          'You stop scraping while the water is still bright and swim for the overhang you know. You wedge your shell under the coral lip and go still.',
+        statEffects: [
+          { stat: StatId.HOM, amount: -2, duration: 2, label: '-HOM' },
+        ],
+        consequences: [
+          { type: 'modify_weight', amount: -1 },
+        ],
+        revocable: false,
+        style: 'default',
+      },
+      {
+        id: 'turtle-algae-graze-dusk',
+        label: 'Keep scraping as the light fails',
+        description: 'The growth is thick and you are still hungry. Big shapes cruise the drop-off in the dark.',
+        narrativeResult:
+          'You keep working the coral heads as the water turns grey, then black. Below you, something long and slow turns along the drop-off.',
+        statEffects: [
+          { stat: StatId.ADV, amount: 3, label: '+ADV' },
+        ],
+        consequences: [
+          { type: 'modify_weight', amount: 2 },
+        ],
+        revocable: false,
+        style: 'danger',
+        deathChance: {
+          probability: 0.003,
+          cause: 'A shark came up the reef edge in the dark and took you from below.',
+          statModifiers: [{ stat: StatId.HEA, factor: -0.00002 }],
+        },
+      },
+    ],
   },
 
   {
@@ -131,6 +203,39 @@ const turtleEvents: GameEvent[] = [
     weight: 10,
     cooldown: 4,
     tags: ['foraging', 'food', 'deep-dive'],
+    choices: [
+      {
+        id: 'turtle-deep-short-bouts',
+        label: 'Feed in short dives',
+        description: 'Rise each time your chest tightens. Less food, but the cold never gets deep into you.',
+        narrativeResult:
+          'You crop the shelf in short bouts, rising to the warm surface water each time your chest tightens. The cold stays below you.',
+        statEffects: [
+          { stat: StatId.CLI, amount: -2, duration: 2, label: '-CLI' },
+        ],
+        consequences: [
+          { type: 'modify_weight', amount: -1 },
+        ],
+        revocable: false,
+        style: 'default',
+      },
+      {
+        id: 'turtle-deep-stay-down',
+        label: 'Stay down and strip the shelf',
+        description: 'The shelf is thick with growth. Each long dive pushes the cold deeper into your muscles.',
+        narrativeResult:
+          'You stay on the shelf until your chest burns, scraping, then rise slowly through the cold layer. Your flippers are stiff when you reach the light.',
+        statEffects: [
+          { stat: StatId.CLI, amount: 3, duration: 3, label: '+CLI' },
+          { stat: StatId.HOM, amount: 3, duration: 2, label: '+HOM' },
+        ],
+        consequences: [
+          { type: 'modify_weight', amount: 2 },
+        ],
+        revocable: false,
+        style: 'default',
+      },
+    ],
   },
 
   {
@@ -185,6 +290,42 @@ const turtleEvents: GameEvent[] = [
     weight: 12,
     cooldown: 3,
     tags: ['foraging', 'food', 'reef'],
+    choices: [
+      {
+        id: 'turtle-reef-keep-grazing',
+        label: 'Keep grazing',
+        description: 'There is turf to crop here. The barnacles and leeches stay on you.',
+        narrativeResult:
+          'You swing your head and the wrasse darts off. You keep scraping turf from between the coral heads.',
+        statEffects: [],
+        consequences: [
+          { type: 'modify_weight', amount: 1 },
+        ],
+        revocable: false,
+        style: 'default',
+      },
+      {
+        id: 'turtle-reef-get-cleaned',
+        label: 'Follow the other turtles to be picked clean',
+        description: 'Small fish pick your shell and skin clean. You hang still and open in the water while they work, and you do not feed.',
+        narrativeResult:
+          'You follow two other turtles down the slope to a coral head swarming with small fish. You hang still, flippers spread. Mouths pick at your shell, your neck, the soft skin behind your flippers.',
+        statEffects: [
+          { stat: StatId.IMM, amount: -4, duration: 4, label: '-IMM' },
+          { stat: StatId.HOM, amount: -2, duration: 2, label: '-HOM' },
+        ],
+        consequences: [
+          { type: 'modify_weight', amount: -1 },
+        ],
+        revocable: false,
+        style: 'danger',
+        deathChance: {
+          probability: 0.002,
+          cause: 'You hung still with your flippers spread while the small fish worked. A shark came out of the blue water and took you.',
+          statModifiers: [{ stat: StatId.HEA, factor: -0.00002 }],
+        },
+      },
+    ],
   },
 
   // ══════════════════════════════════════════════
@@ -1208,6 +1349,62 @@ const turtleEvents: GameEvent[] = [
     cooldown: 8,
     tags: ['environmental', 'danger', 'human'],
     footnote: 'Boat strikes are a leading cause of sea turtle mortality in coastal waters. Turtles surface to breathe and are vulnerable to fast-moving vessels.',
+  },
+
+  // ══════════════════════════════════════════════
+  //  DRIFTING RAFTS
+  // ══════════════════════════════════════════════
+
+  {
+    id: 'turtle-drifting-raft',
+    type: 'active',
+    category: 'foraging',
+    narrativeText:
+      'You rise to breathe beside a drifting raft of matted weed. Shade beneath it, and small crabs clinging in the fronds. Hard, bright pieces are caught in the mat, and some of the strands trailing below are stiff and pale and do not sway like weed.',
+    statEffects: [],
+    conditions: [
+      { type: 'species', speciesIds: ['green-sea-turtle'] },
+    ],
+    weight: 6,
+    cooldown: 6,
+    tags: ['foraging', 'food', 'plastic', 'danger'],
+    footnote: 'Floating mats of sargassum weed gather along ocean fronts, and so do plastic and lost fishing gear. Sea turtles shelter and feed in the mats, and are entangled in the netting and line caught up in them.',
+    choices: [
+      {
+        id: 'turtle-raft-open-water',
+        label: 'Breathe and move off into open water',
+        description: 'No shade out there and nothing to eat, but nothing to tangle in.',
+        narrativeResult:
+          'You fill your lungs and swim away from the raft into open blue. The sun is hot on your shell each time you rise.',
+        statEffects: [
+          { stat: StatId.CLI, amount: 2, duration: 2, label: '+CLI' },
+        ],
+        consequences: [],
+        revocable: false,
+        style: 'default',
+      },
+      {
+        id: 'turtle-raft-shelter',
+        label: 'Rest in the shade and pick at the raft',
+        description: 'Shade and easy food. Some of the strands are not weed, and some of what drifts in it is not food.',
+        narrativeResult:
+          'You slide under the raft into green shade and crop the weed, crabs and all. Stiff strands brush your flippers. Some of what you swallow is hard and has no taste.',
+        statEffects: [
+          { stat: StatId.HOM, amount: -3, duration: 2, label: '-HOM' },
+          { stat: StatId.IMM, amount: 2, label: '+IMM' },
+        ],
+        consequences: [
+          { type: 'modify_weight', amount: 2 },
+        ],
+        revocable: false,
+        style: 'danger',
+        deathChance: {
+          probability: 0.004,
+          cause: 'A stiff strand in the drifting raft wrapped your flipper and neck. You could not rise to breathe.',
+          statModifiers: [{ stat: StatId.HEA, factor: -0.00002 }],
+        },
+      },
+    ],
   },
 ];
 
