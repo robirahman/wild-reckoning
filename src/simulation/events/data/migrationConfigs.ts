@@ -179,12 +179,12 @@ export const TRAVEL_HAZARDS_CONFIG: MigrationTriggerConfig = {
       ],
       consequences: [],
       narrativeText: isNight
-        ? 'The road appears suddenly. You smell asphalt, rubber, exhaust. Headlights sweep through the trees at irregular intervals. The other side is twenty meters away.'
+        ? 'The road appears suddenly. You smell asphalt, rubber, exhaust. Headlights sweep through the trees at irregular intervals. The other side is one open dash away.'
         : 'You smell the cedars from here, past the road. Machines, small and huge. The ground shakes when the big ones pass. The gaps between them are short.',
       emotionalTone: 'fear',
       eventType: 'travel-hazard-road',
       actionNarrative: isNight
-        ? 'The road appears suddenly. Headlights sweep through the trees. The other side is twenty meters away.'
+        ? 'The road appears suddenly. Headlights sweep through the trees. The other side is one open dash away.'
         : 'The road smells of asphalt and exhaust. The gap between vehicles is short.',
       clinicalDetail: `Road crossing hazard during ${ctx.animal.flags.has('scouting-winter-yard') ? 'migration' : 'dispersal'}. ${isNight ? 'Night crossing — headlight disorientation risk.' : 'Daytime — heavy traffic volume.'}`,
       urgency: 'high',

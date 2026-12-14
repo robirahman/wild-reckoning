@@ -268,7 +268,7 @@ describe('in-character text', () => {
     String.raw`\bwithin yards\b`, String.raw`\b\d[\d,.]*\s*(km|cm|mm|kg|lbs?|ft|mph)\b`, '°',
   ].join('|'), 'i');
   // Being reworked separately (deer hunting, road crossings, wolf encounters): remove an id once its rework lands
-  const REWORK_PENDING = new Set(['deer-hunting-season', 'deer-bow-season', 'predator-wolf-pack', 'wolf-highway-crossing']);
+  const REWORK_PENDING = new Set<string>([]);
   const eventId = (where: string) => where.split('/')[1];
 
   it('names no regions or places', () => {

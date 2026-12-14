@@ -1041,7 +1041,7 @@ const wolfEvents: GameEvent[] = [
     type: 'active',
     category: 'environmental',
     narrativeText:
-      'Four lanes of asphalt cut through the forest. The smell is acrid: rubber, exhaust, heated metal. Headlights sweep past. You stand in the ditch at the tree line. The deer are on the far side. A dead wolf lies stiff on the shoulder a quarter mile north.',
+      'Four lanes of asphalt cut through the forest. The smell is acrid: rubber, exhaust, heated metal. Headlights sweep past. You stand in the ditch at the tree line. The deer are on the far side. Further along the edge, a dead wolf lies stiff on the gravel.',
     statEffects: [
       { stat: StatId.TRA, amount: 8, label: '+TRA' },
       { stat: StatId.NOV, amount: 6, label: '+NOV' },

@@ -229,7 +229,7 @@ export const HUNTER_ENCOUNTER_NARRATIVES: ContextualFragment[] = [
   // Bow variant
   {
     season: 'autumn',
-    text: 'The arrow makes almost no sound, a brief fibrous whisper, and buries itself in the trunk beside you with a solid thunk. No thunder this time. You see the human perched in the tree stand barely twenty yards away, already nocking another shaft.',
+    text: 'The arrow makes almost no sound, a brief fibrous whisper, and buries itself in the trunk beside you with a solid thunk. No thunder this time. You see the human perched in the tree above the trail, close, already reaching for another.',
   },
   // Summer / non-hunting encounter
   {
@@ -238,7 +238,7 @@ export const HUNTER_ENCOUNTER_NARRATIVES: ContextualFragment[] = [
   },
   // Generic
   {
-    text: 'The two-legged shape appears on the ridge, silhouetted against the sky, and every deer for a hundred yards freezes in place. It carries something long and angular. You lower your profile, ease backward step by careful step, and hold still.',
+    text: 'The two-legged shape appears on the ridge, silhouetted against the sky, and every deer in sight freezes in place. It carries something long and angular. You lower your profile, ease backward step by careful step, and hold still.',
   },
 ];
 

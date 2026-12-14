@@ -210,7 +210,7 @@ export const allEvents: GameEvent[] = [
         id: 'freeze-wolves',
         label: 'Freeze and hope they pass',
         description: 'Risky if they catch your scent',
-        narrativeResult: 'You lock every muscle and stop breathing. The wolves pass within yards of you, their noses working the air. They move on. Your heart hammers in your skull long after they are gone.',
+        narrativeResult: 'You lock every muscle and stop breathing. The wolves pass close enough that you hear them breathing, their noses working the air. They move on. Your heart hammers in your skull long after they are gone.',
         statEffects: [
           { stat: StatId.TRA, amount: 5, label: '+TRA' },
         ],

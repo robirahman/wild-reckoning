@@ -6,7 +6,7 @@ import { starvationDebuffThreshold } from '../simulation/physiology/helpers';
 
 /**
  * Death causes are prose written for the death screen ("An arrow through the
- * lungs. You ran a hundred yards…"). For statistics and calibration they are
+ * lungs. You ran as far as the creek bottom…"). For statistics and calibration they are
  * grouped into categories here, so the prose can stay free.
  */
 export type DeathCategory =

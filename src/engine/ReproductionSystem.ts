@@ -185,9 +185,9 @@ export function tickReproduction(
         ? reproConfig.offspringLabelSingle 
         : (count === 2 ? reproConfig.offspringLabelTwin : reproConfig.offspringLabelTriple);
         
+      const born = `${label.charAt(0).toUpperCase()}${label.slice(1)} ${count === 1 ? 'is' : 'are'} born`;
       narratives.push(
-        `The time has come. ${label} have been born. They are small, weak, and utterly ` +
-        `dependent on you for warmth and nutrition. Your life is no longer just your own.`,
+        `${born}: small, wet and weak, close against you.`,
       );
     } else {
       updated = {

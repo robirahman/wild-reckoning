@@ -515,7 +515,7 @@ export const HUMAN_ENCOUNTER_EVENTS: GameEvent[] = [
         id: 'freeze-hide',
         label: 'Freeze and hide',
         description: 'Drop into cover and stay absolutely still.',
-        narrativeResult: 'You drop behind a deadfall. Your heart hammers. Boots pass within yards. The orange shapes move on.',
+        narrativeResult: 'You drop behind a deadfall. Your heart hammers. Boots pass close enough to smell the leather. The orange shapes move on.',
         statEffects: [
           { stat: StatId.TRA, amount: -5, label: '-TRA' },
           { stat: StatId.WIS, amount: 3, label: '+WIS' },
@@ -542,7 +542,7 @@ export const HUMAN_ENCOUNTER_EVENTS: GameEvent[] = [
         style: 'danger',
         deathChance: {
           probability: 0.10,
-          cause: 'A rifle shot. The round struck behind the shoulder. You ran fifty yards before your legs folded.',
+          cause: 'A rifle shot. The round struck behind the shoulder. You ran, and then your legs folded under you.',
           statModifiers: [{ stat: StatId.HEA, factor: -0.001 }],
         },
       },
@@ -592,7 +592,7 @@ export const HUMAN_ENCOUNTER_EVENTS: GameEvent[] = [
         style: 'danger',
         deathChance: {
           probability: 0.05,
-          cause: 'An arrow through the lungs. You ran a hundred yards before collapsing in the creek bottom.',
+          cause: 'An arrow through the lungs. You ran as far as the creek bottom before your legs gave out.',
           statModifiers: [{ stat: StatId.WIS, factor: -0.0005 }],
           // Bowhunters sit over trails and open feeding spots; thick cover spoils the shot
           cover: { open: 1.4, dense: 0.5 },
