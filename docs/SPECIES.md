@@ -84,9 +84,12 @@ year). Males mate in the breeding shallows (`turtle-male-courtship`).
 ### Monarch Butterfly (*Danaus plexippus*)
 | Parameter | Target | Notes |
 |-----------|--------|-------|
-| Lifespan | 2-8 months | Migratory generation ~8mo, summer ~2-6wk |
+| Lifespan | Adults: summer generations 2-6 weeks, migratory generation up to ~8 months | Most lives end as caterpillars |
+| Survival to adulthood | 2-10% of hatchlings eclose (game start: hatchling, age 0) | 1.4% of eggs reach pupation (Grant et al. 2020, Ecosphere, 18 sites in Iowa and Ontario); citizen-science rearing gives ~7-10% egg to 5th instar |
+| Stages | Caterpillar month 0, chrysalis month 1, butterfly from month 2 | Events are gated by these ages (config agePhases) |
+| Fecundity | 300-500 eggs carried, ~300-350 laid; ~1% of eggs reach adulthood | 3-4 adult offspring per spawning, for either sex; breeders average ~2 because not all live to spawn |
 | Adult weight | 0.27-0.75g | |
-| r/K type | r-selected (semelparous) | ~400 eggs, ~2% survival |
+| r/K type | r-selected (semelparous) | |
 | Turn unit | week | Lineage mode (multi-generational) |
 
 ### Fig Pollinator Wasp (*Pegoscapus mexicanus*)

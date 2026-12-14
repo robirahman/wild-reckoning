@@ -46,7 +46,9 @@ export const MONARCH_BUTTERFLY_CONFIG: SpeciesConfig = {
   },
 
   diseaseDeathChanceAtCritical: 0.15,
-  naturalHealingRate: 2,  // Weekly turns; fragile but recovers between events
+  // Weekly turns; fragile but recovers between events. A caterpillar that
+  // survives its first weeks reaches the wing about as sound as it started.
+  naturalHealingRate: 4,
   attentionBudget: 12,
   // Busy and quiet months: the spring and autumn migrations; clustered and still through the winter
   activityByMonth: { March: 'busy', April: 'busy', September: 'busy', October: 'busy', December: 'quiet', January: 'quiet', February: 'quiet' },
@@ -71,12 +73,15 @@ export const MONARCH_BUTTERFLY_CONFIG: SpeciesConfig = {
     heaPenalty: -10,
   },
 
+  // Weekly drift in lb for a ~0.0009 lb (~0.4 g) butterfly: a few percent a
+  // week while feeding, autumn fattening for the migration, a slow loss in
+  // the winter cluster. Gains taper toward the maximum.
   seasonalWeight: {
-    spring: 0.00003,
-    summer: 0.00004,
+    spring: 0.00001,
+    summer: 0.000015,
     autumn: 0.00002,
-    winter: -0.00001,
-    foragingBonus: 0.00001,
+    winter: -0.000005,
+    foragingBonus: 0.000005,
   },
 
   agePhases: [
@@ -127,10 +132,14 @@ export const MONARCH_BUTTERFLY_CONFIG: SpeciesConfig = {
     type: 'semelparous',
     spawningMinAge: 2,
     spawningSeasons: ['spring', 'summer'],
-    baseEggCount: 400,
-    eggCountHeaFactor: 3,
+    // A healthy female lays 300-400 eggs. About 1% of eggs live to fly (1.4%
+    // reach pupation, Grant et al. 2020), so each spawning leaves three or
+    // four adult offspring. The same count scores a male by the eggs he
+    // fertilizes. Not every butterfly lives to breed, so breeders average ~2.
+    baseEggCount: 200,
+    eggCountHeaFactor: 1,
     eggCountWeightFactor: 100000,
-    eggSurvivalBase: 0.02,
+    eggSurvivalBase: 0.0065,
     eggSurvivalWisFactor: 0.0001,
     spawningMigrationFlag: 'milkweed-found',
     spawningGroundsFlag: 'eggs-laid',

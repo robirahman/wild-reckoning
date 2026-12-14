@@ -1,6 +1,14 @@
 import type { GameEvent } from '../../../types/events';
 import { StatId } from '../../../types/stats';
 
+// Life stages follow age, as the config's agePhases do: a caterpillar in its
+// first month, a chrysalis in its second, a butterfly from two months. Most
+// hatchlings never get that far: in the field 1-2% of eggs reach pupation
+// (1.4%, 18 sites in Iowa and Ontario, Grant et al. 2020 Ecosphere) and a few
+// percent of caterpillars become adults; here about 5% of hatchlings eclose.
+// Weight effects (modify_weight) are in lb per 100 lb of body weight: the
+// engine scales them by weight / 100, so 2 is 2% of body mass (about 9 mg).
+
 export const MONARCH_BUTTERFLY_EVENTS: GameEvent[] = [
   // ══════════════════════════════════════════════
   //  FORAGING EVENTS
@@ -22,15 +30,27 @@ export const MONARCH_BUTTERFLY_EVENTS: GameEvent[] = [
       { stat: StatId.IMM, amount: -3, label: '-IMM' },
     ],
     consequences: [
-      { type: 'modify_weight', amount: 0.00008 },
+      { type: 'modify_weight', amount: 3 },
     ],
     conditions: [
       { type: 'species', speciesIds: ['monarch-butterfly'] },
+      { type: 'age_range', max: 0 },  // Caterpillar
       { type: 'season', seasons: ['spring', 'summer'] },
     ],
     weight: 18,
     cooldown: 2,
     tags: ['foraging', 'food', 'milkweed'],
+    // Tachinid flies search milkweed for caterpillars; one in six or seven
+    // caterpillars is parasitized (the fly then lays its egg, below)
+    subEvents: [
+      {
+        eventId: 'monarch-tachinid-nearby',
+        chance: 0.10,
+        narrativeText: 'A gray fly settles on the next leaf. It stays, turning, as you feed.',
+        statEffects: [],
+        consequences: [{ type: 'set_flag', flag: 'tachinid-nearby' }],
+      },
+    ],
     footnote: 'Monarchs are obligate milkweed specialists as larvae. The cardiac glycosides (cardenolides) they sequester from milkweed make them unpalatable to most bird predators, a defense that persists through metamorphosis into adulthood.',
   },
 
@@ -49,12 +69,12 @@ export const MONARCH_BUTTERFLY_EVENTS: GameEvent[] = [
       { stat: StatId.ADV, amount: -3, label: '-ADV' },
     ],
     consequences: [
-      { type: 'modify_weight', amount: 0.00005 },
+      { type: 'modify_weight', amount: 2 },
     ],
     conditions: [
       { type: 'species', speciesIds: ['monarch-butterfly'] },
       { type: 'season', seasons: ['summer', 'autumn'] },
-      { type: 'no_flag', flag: 'is-caterpillar' },
+      { type: 'age_range', min: 2 },  // Adult butterfly
     ],
     weight: 15,
     cooldown: 2,
@@ -80,7 +100,7 @@ export const MONARCH_BUTTERFLY_EVENTS: GameEvent[] = [
           { stat: StatId.WIS, amount: -5, label: '-WIS' },
         ],
         consequences: [
-          { type: 'modify_weight', amount: 0.00004 },
+          { type: 'modify_weight', amount: 1 },
         ],
         revocable: false,
         style: 'danger',
@@ -106,6 +126,7 @@ export const MONARCH_BUTTERFLY_EVENTS: GameEvent[] = [
     ],
     conditions: [
       { type: 'species', speciesIds: ['monarch-butterfly'] },
+      { type: 'age_range', max: 0 },  // Caterpillar
       { type: 'season', seasons: ['spring', 'summer'] },
     ],
     weight: 10,
@@ -125,10 +146,11 @@ export const MONARCH_BUTTERFLY_EVENTS: GameEvent[] = [
       { stat: StatId.NOV, amount: 5, label: '+NOV' },
     ],
     consequences: [
-      { type: 'modify_weight', amount: -0.00003 },
+      { type: 'modify_weight', amount: -2 },
     ],
     conditions: [
       { type: 'species', speciesIds: ['monarch-butterfly'] },
+      { type: 'age_range', min: 2 },  // Adult butterfly
       { type: 'season', seasons: ['spring', 'summer'] },
     ],
     weight: 12,
@@ -148,12 +170,12 @@ export const MONARCH_BUTTERFLY_EVENTS: GameEvent[] = [
       { stat: StatId.ADV, amount: -5, label: '-ADV' },
     ],
     consequences: [
-      { type: 'modify_weight', amount: 0.00010 },
+      { type: 'modify_weight', amount: 4 },
     ],
     conditions: [
       { type: 'species', speciesIds: ['monarch-butterfly'] },
       { type: 'season', seasons: ['autumn'] },
-      { type: 'no_flag', flag: 'is-caterpillar' },
+      { type: 'age_range', min: 2 },  // Adult butterfly
     ],
     weight: 16,
     cooldown: 2,
@@ -208,7 +230,7 @@ export const MONARCH_BUTTERFLY_EVENTS: GameEvent[] = [
           { stat: StatId.WIS, amount: 2, label: '+WIS' },
         ],
         consequences: [
-          { type: 'modify_weight', amount: -0.00002 },
+          { type: 'modify_weight', amount: -1 },
         ],
         revocable: false,
         style: 'default',
@@ -216,8 +238,7 @@ export const MONARCH_BUTTERFLY_EVENTS: GameEvent[] = [
     ],
     conditions: [
       { type: 'species', speciesIds: ['monarch-butterfly'] },
-      { type: 'no_flag', flag: 'is-caterpillar' },
-      { type: 'no_flag', flag: 'is-chrysalis' },
+      { type: 'age_range', min: 2 },  // Adult butterfly
     ],
     weight: 10,
     cooldown: 3,
@@ -248,7 +269,7 @@ export const MONARCH_BUTTERFLY_EVENTS: GameEvent[] = [
           { stat: StatId.WIS, amount: 2, label: '+WIS' },
         ],
         consequences: [
-          { type: 'modify_weight', amount: -0.00001 },
+          { type: 'modify_weight', amount: -0.5 },
         ],
         revocable: false,
         style: 'default',
@@ -268,8 +289,7 @@ export const MONARCH_BUTTERFLY_EVENTS: GameEvent[] = [
     ],
     conditions: [
       { type: 'species', speciesIds: ['monarch-butterfly'] },
-      { type: 'no_flag', flag: 'is-caterpillar' },
-      { type: 'no_flag', flag: 'is-chrysalis' },
+      { type: 'age_range', min: 2 },  // Adult butterfly
     ],
     weight: 10,
     cooldown: 3,
@@ -288,8 +308,7 @@ export const MONARCH_BUTTERFLY_EVENTS: GameEvent[] = [
     consequences: [],
     conditions: [
       { type: 'species', speciesIds: ['monarch-butterfly'] },
-      { type: 'no_flag', flag: 'is-caterpillar' },
-      { type: 'no_flag', flag: 'is-chrysalis' },
+      { type: 'age_range', min: 2 },  // Adult butterfly
       { type: 'season', seasons: ['summer', 'autumn'] },
     ],
     weight: 5,
@@ -322,16 +341,16 @@ export const MONARCH_BUTTERFLY_EVENTS: GameEvent[] = [
     consequences: [],
     conditions: [
       { type: 'species', speciesIds: ['monarch-butterfly'] },
-      { type: 'has_flag', flag: 'is-caterpillar' },
-      { type: 'season', seasons: ['spring', 'summer'] },
+      { type: 'age_range', max: 0 },  // Caterpillar
+      { type: 'season', seasons: ['spring', 'summer', 'autumn'] },
     ],
-    weight: 9,
-    cooldown: 3,
+    weight: 20,
+    cooldown: 1,
     tags: ['predator', 'wasp', 'caterpillar'],
     subEvents: [
       {
         eventId: 'monarch-wasp-kill',
-        chance: 0.18,
+        chance: 0.45,
         narrativeText: 'The wasp seizes you in its mandibles. You thrash, releasing milkweed sap, but the wasp chews through your body and carries the pieces away.',
         statEffects: [],
         consequences: [
@@ -386,8 +405,7 @@ export const MONARCH_BUTTERFLY_EVENTS: GameEvent[] = [
     consequences: [],
     conditions: [
       { type: 'species', speciesIds: ['monarch-butterfly'] },
-      { type: 'no_flag', flag: 'is-caterpillar' },
-      { type: 'no_flag', flag: 'is-chrysalis' },
+      { type: 'age_range', min: 2 },  // Adult butterfly
       { type: 'season', seasons: ['summer', 'autumn'] },
     ],
     weight: 7,
@@ -414,21 +432,21 @@ export const MONARCH_BUTTERFLY_EVENTS: GameEvent[] = [
     narrativeText: 'Fire ants swarm up the milkweed stem. Dozens reach your body simultaneously. Their mandibles cut into your soft skin and their stingers inject venom.',
     statEffects: [
       { stat: StatId.TRA, amount: 12, label: '+TRA' },
-      { stat: StatId.HEA, amount: -8, label: '-HEA' },
+      { stat: StatId.HEA, amount: -4, label: '-HEA' },
     ],
     consequences: [],
     conditions: [
       { type: 'species', speciesIds: ['monarch-butterfly'] },
-      { type: 'has_flag', flag: 'is-caterpillar' },
-      { type: 'season', seasons: ['spring', 'summer'] },
+      { type: 'age_range', max: 0 },  // Caterpillar
+      { type: 'season', seasons: ['spring', 'summer', 'autumn'] },
     ],
-    weight: 8,
-    cooldown: 4,
+    weight: 20,
+    cooldown: 1,
     tags: ['predator', 'ant', 'caterpillar'],
     subEvents: [
       {
         eventId: 'monarch-ant-kill',
-        chance: 0.18,
+        chance: 0.45,
         narrativeText: 'The ants overwhelmed you. They dismembered your body and carried the pieces back to the colony.',
         statEffects: [],
         consequences: [
@@ -451,8 +469,7 @@ export const MONARCH_BUTTERFLY_EVENTS: GameEvent[] = [
     consequences: [],
     conditions: [
       { type: 'species', speciesIds: ['monarch-butterfly'] },
-      { type: 'no_flag', flag: 'is-caterpillar' },
-      { type: 'no_flag', flag: 'is-chrysalis' },
+      { type: 'age_range', min: 2 },  // Adult butterfly
       { type: 'season', seasons: ['summer', 'autumn'] },
     ],
     weight: 6,
@@ -486,11 +503,12 @@ export const MONARCH_BUTTERFLY_EVENTS: GameEvent[] = [
     ],
     conditions: [
       { type: 'species', speciesIds: ['monarch-butterfly'] },
-      { type: 'has_flag', flag: 'is-caterpillar' },
+      { type: 'age_range', max: 0 },  // Caterpillar
       { type: 'no_parasite', parasiteId: 'tachinid-parasitoid' },
+      { type: 'has_flag', flag: 'tachinid-nearby' },
     ],
-    weight: 8,
-    cooldown: 6,
+    weight: 20,
+    cooldown: 99,
     tags: ['predator', 'parasitoid', 'caterpillar'],
     footnote: 'Lespesia archippivora is a specialist parasitoid of monarch caterpillars. Parasitoid rates can exceed 30% in some populations, making it one of the leading causes of monarch larval mortality.',
   },
@@ -518,8 +536,7 @@ export const MONARCH_BUTTERFLY_EVENTS: GameEvent[] = [
           { stat: StatId.IMM, amount: 3, label: '+IMM' },
         ],
         consequences: [
-          { type: 'set_flag', flag: 'is-chrysalis' },
-          { type: 'remove_flag', flag: 'is-caterpillar' },
+          { type: 'set_flag', flag: 'chrysalis-sheltered' },
         ],
         revocable: false,
         style: 'default',
@@ -534,8 +551,7 @@ export const MONARCH_BUTTERFLY_EVENTS: GameEvent[] = [
           { stat: StatId.TRA, amount: 3, label: '+TRA' },
         ],
         consequences: [
-          { type: 'set_flag', flag: 'is-chrysalis' },
-          { type: 'remove_flag', flag: 'is-caterpillar' },
+          { type: 'set_flag', flag: 'chrysalis-exposed' },
         ],
         revocable: false,
         style: 'default',
@@ -543,8 +559,7 @@ export const MONARCH_BUTTERFLY_EVENTS: GameEvent[] = [
     ],
     conditions: [
       { type: 'species', speciesIds: ['monarch-butterfly'] },
-      { type: 'has_flag', flag: 'is-caterpillar' },
-      { type: 'age_range', min: 1 },
+      { type: 'age_range', min: 1, max: 1 },  // Turning into a chrysalis
     ],
     weight: 25,
     cooldown: 99,
@@ -564,7 +579,7 @@ export const MONARCH_BUTTERFLY_EVENTS: GameEvent[] = [
     consequences: [],
     conditions: [
       { type: 'species', speciesIds: ['monarch-butterfly'] },
-      { type: 'has_flag', flag: 'is-chrysalis' },
+      { type: 'age_range', min: 1, max: 1 },  // Chrysalis
       { type: 'season', seasons: ['autumn', 'spring'] },
     ],
     weight: 10,
@@ -586,15 +601,15 @@ export const MONARCH_BUTTERFLY_EVENTS: GameEvent[] = [
     consequences: [],
     conditions: [
       { type: 'species', speciesIds: ['monarch-butterfly'] },
-      { type: 'has_flag', flag: 'is-chrysalis' },
+      { type: 'age_range', min: 1, max: 1 },  // Chrysalis
     ],
-    weight: 7,
+    weight: 14,
     cooldown: 99,
     tags: ['metamorphosis', 'parasitoid', 'chrysalis'],
     subEvents: [
       {
         eventId: 'monarch-chrysalis-parasitoid-death',
-        chance: 0.30,
+        chance: 0.12,
         narrativeText: 'The wasp larvae have consumed you. When the chrysalis splits, tiny wasps emerge. No butterfly.',
         statEffects: [],
         consequences: [
@@ -603,6 +618,45 @@ export const MONARCH_BUTTERFLY_EVENTS: GameEvent[] = [
       },
     ],
     footnote: 'Pteromalid and chalcid wasps are common parasitoids of monarch chrysalises. Parasitoid rates of 5-15% have been documented in wild populations.',
+  },
+
+  {
+    id: 'monarch-chrysalis-hanging',
+    type: 'passive',
+    category: 'health',
+    narrativeText: 'You hang still inside the hard shell. Things land on the branch, walk over you and move on.',
+    statEffects: [],
+    consequences: [],
+    conditions: [
+      { type: 'species', speciesIds: ['monarch-butterfly'] },
+      { type: 'age_range', min: 1, max: 1 },  // Chrysalis
+    ],
+    weight: 20,
+    cooldown: 2,
+    tags: ['metamorphosis', 'chrysalis'],
+    // Where the caterpillar hung decides what finds the chrysalis
+    subEvents: [
+      {
+        eventId: 'monarch-chrysalis-eaten',
+        chance: 0.08,
+        conditions: [{ type: 'has_flag', flag: 'chrysalis-exposed' }],
+        narrativeText: 'A sharp blow against the shell. Another. The casing splits and cold air pours in.',
+        statEffects: [],
+        consequences: [
+          { type: 'death', cause: 'A bird pecked open your chrysalis where it hung in the open.' },
+        ],
+      },
+      {
+        eventId: 'monarch-chrysalis-mold',
+        chance: 0.03,
+        conditions: [{ type: 'has_flag', flag: 'chrysalis-sheltered' }],
+        narrativeText: 'The air under the leaf never dries. A soft growth spreads over the shell and into it.',
+        statEffects: [],
+        consequences: [
+          { type: 'death', cause: 'A fungal rot spread through your chrysalis in the wet shade. You never emerged.' },
+        ],
+      },
+    ],
   },
 
   // ══════════════════════════════════════════════
@@ -625,8 +679,7 @@ export const MONARCH_BUTTERFLY_EVENTS: GameEvent[] = [
       { type: 'species', speciesIds: ['monarch-butterfly'] },
       { type: 'season', seasons: ['autumn'] },
       { type: 'no_flag', flag: 'southward-migration-begun' },
-      { type: 'no_flag', flag: 'is-caterpillar' },
-      { type: 'no_flag', flag: 'is-chrysalis' },
+      { type: 'age_range', min: 2 },  // Adult butterfly
     ],
     weight: 25,
     cooldown: 99,
@@ -668,7 +721,7 @@ export const MONARCH_BUTTERFLY_EVENTS: GameEvent[] = [
     ],
     consequences: [
       { type: 'change_region', regionId: 'texas-gulf-coast-stopover' },
-      { type: 'modify_weight', amount: 0.00004 },
+      { type: 'modify_weight', amount: 2 },
     ],
     conditions: [
       { type: 'species', speciesIds: ['monarch-butterfly'] },
@@ -726,6 +779,7 @@ export const MONARCH_BUTTERFLY_EVENTS: GameEvent[] = [
     consequences: [],
     conditions: [
       { type: 'species', speciesIds: ['monarch-butterfly'] },
+      { type: 'age_range', min: 2 },  // Adult butterfly
       { type: 'season', seasons: ['spring', 'autumn'] },
     ],
     weight: 10,
@@ -759,6 +813,7 @@ export const MONARCH_BUTTERFLY_EVENTS: GameEvent[] = [
     conditions: [
       { type: 'species', speciesIds: ['monarch-butterfly'] },
       { type: 'season', seasons: ['spring', 'summer'] },
+      { type: 'age_range', min: 2 },  // Adult butterfly
       { type: 'region', regionIds: ['great-lakes-milkweed'] },
     ],
     weight: 8,
@@ -789,10 +844,11 @@ export const MONARCH_BUTTERFLY_EVENTS: GameEvent[] = [
       { stat: StatId.HOM, amount: 8, label: '+HOM' },
     ],
     consequences: [
-      { type: 'modify_weight', amount: -0.00005 },
+      { type: 'modify_weight', amount: -2 },
     ],
     conditions: [
       { type: 'species', speciesIds: ['monarch-butterfly'] },
+      { type: 'age_range', min: 2 },  // Adult butterfly
       { type: 'region', regionIds: ['great-lakes-milkweed'] },
     ],
     weight: 7,
@@ -843,8 +899,7 @@ export const MONARCH_BUTTERFLY_EVENTS: GameEvent[] = [
     conditions: [
       { type: 'species', speciesIds: ['monarch-butterfly'] },
       { type: 'no_flag', flag: 'citizen-science-tagged' },
-      { type: 'no_flag', flag: 'is-caterpillar' },
-      { type: 'no_flag', flag: 'is-chrysalis' },
+      { type: 'age_range', min: 2 },  // Adult butterfly
     ],
     weight: 6,
     cooldown: 99,
@@ -891,15 +946,67 @@ export const MONARCH_BUTTERFLY_EVENTS: GameEvent[] = [
     ],
     conditions: [
       { type: 'species', speciesIds: ['monarch-butterfly'] },
-      { type: 'no_flag', flag: 'is-caterpillar' },
-      { type: 'no_flag', flag: 'is-chrysalis' },
+      { type: 'sex', sex: 'female' },
       { type: 'no_flag', flag: 'mated' },
       { type: 'season', seasons: ['spring', 'summer'] },
       { type: 'age_range', min: 2 },
     ],
-    weight: 14,
-    cooldown: 4,
+    weight: 80,
+    cooldown: 1,  // A female that turns one male away meets another soon
     tags: ['reproduction', 'mating'],
+  },
+
+  {
+    id: 'monarch-male-courtship',
+    type: 'active',
+    category: 'reproduction',
+    narrativeText: 'A female drifts past low over the flowers, the same orange and black as you. You turn and follow.',
+    statEffects: [
+      { stat: StatId.HOM, amount: 5, label: '+HOM' },
+    ],
+    choices: [
+      {
+        id: 'pursue-female',
+        label: 'Chase her down',
+        description: 'Knock her out of the air and hold on.',
+        narrativeResult: 'You strike her in flight and tumble with her into the grass. You grip the tip of her body with yours and lift off with her hanging beneath you. You stay joined until the light goes.',
+        statEffects: [
+          { stat: StatId.WIS, amount: 3, label: '+WIS' },
+          { stat: StatId.HOM, amount: 5, label: '+HOM' },
+        ],
+        // A male's part in the next generation, scored like hers by the
+        // eggs he fertilizes and the share of them that live to fly
+        consequences: [
+          { type: 'set_flag', flag: 'mated' },
+          { type: 'spawn' },
+        ],
+        revocable: false,
+        style: 'default',
+      },
+      {
+        id: 'let-her-go',
+        label: 'Let her go',
+        description: 'Keep feeding.',
+        narrativeResult: 'She drifts out of reach. You turn back to the flowers.',
+        statEffects: [
+          { stat: StatId.ADV, amount: 2, label: '+ADV' },
+        ],
+        consequences: [],
+        revocable: false,
+        style: 'default',
+      },
+    ],
+    conditions: [
+      { type: 'species', speciesIds: ['monarch-butterfly'] },
+      { type: 'sex', sex: 'male' },
+      { type: 'no_flag', flag: 'mated' },
+      { type: 'season', seasons: ['spring', 'summer'] },
+      { type: 'age_range', min: 2 },
+    ],
+    weight: 7,
+    cooldown: 2,
+    tags: ['reproduction', 'mating'],
+    footnote: 'Male monarchs mate by aerial takedown: a male strikes a female in flight, forces her to the ground and flies off with her attached. Pairs often stay coupled until the next morning.',
   },
 
   {
@@ -960,7 +1067,7 @@ export const MONARCH_BUTTERFLY_EVENTS: GameEvent[] = [
           { stat: StatId.ADV, amount: 5, label: '+ADV' },
         ],
         consequences: [
-          { type: 'modify_weight', amount: -0.00003 },
+          { type: 'modify_weight', amount: -2 },
         ],
         revocable: false,
         style: 'default',
@@ -971,12 +1078,10 @@ export const MONARCH_BUTTERFLY_EVENTS: GameEvent[] = [
       { type: 'sex', sex: 'female' },
       { type: 'has_flag', flag: 'mated' },
       { type: 'no_flag', flag: 'eggs-laid' },
-      { type: 'no_flag', flag: 'is-caterpillar' },
-      { type: 'no_flag', flag: 'is-chrysalis' },
       { type: 'season', seasons: ['spring', 'summer'] },
     ],
-    weight: 20,
-    cooldown: 99,
+    weight: 80,
+    cooldown: 1,  // Keep searching means search again, not give up for the season
     tags: ['reproduction', 'milkweed', 'egg-laying'],
     footnote: 'Female monarchs taste milkweed with chemoreceptors on their feet to assess plant quality before ovipositing. They lay an average of 300-500 eggs over their lifetime, typically one per milkweed plant. Only about 2-5% of eggs survive to adulthood in the wild.',
   },

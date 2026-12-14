@@ -68,6 +68,9 @@ export const MONARCH_BUTTERFLY_PARASITES: Record<string, ParasiteDefinition> = {
     description: 'A parasitoid fly that lays its eggs on or near monarch caterpillars. The fly larva burrows into the caterpillar and feeds on its internal tissues from the inside, eventually killing its host as it emerges to pupate. One of the most common causes of death in monarch caterpillars.',
     transmissionMethod: 'Direct egg deposition on caterpillar skin by adult tachinid fly',
     affectedSpecies: ['monarch-butterfly'],
+    // The fly larva leaves its host as a late caterpillar or pupa and the host
+    // dies: a parasitized caterpillar almost never becomes a butterfly
+    deathChanceAtCritical: 0.6,
     stages: [
       {
         severity: 'minor',
@@ -77,8 +80,8 @@ export const MONARCH_BUTTERFLY_PARASITES: Record<string, ParasiteDefinition> = {
           { stat: StatId.HOM, amount: 10 },
         ],
         secondaryEffects: [],
-        turnDuration: { min: 2, max: 5 },
-        progressionChance: 0.35,
+        turnDuration: { min: 1, max: 3 },
+        progressionChance: 0.6,
         remissionChance: 0.05,
       },
       {
@@ -90,8 +93,8 @@ export const MONARCH_BUTTERFLY_PARASITES: Record<string, ParasiteDefinition> = {
           { stat: StatId.ADV, amount: 15 },
         ],
         secondaryEffects: ['internal tissue damage', 'progressive weakening'],
-        turnDuration: { min: 2, max: 4 },
-        progressionChance: 0.40,
+        turnDuration: { min: 1, max: 3 },
+        progressionChance: 0.6,
         remissionChance: 0.01,
       },
       {
