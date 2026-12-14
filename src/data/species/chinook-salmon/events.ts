@@ -1050,7 +1050,7 @@ export const CHINOOK_SALMON_EVENTS: GameEvent[] = [
     id: 'salmon-spawning-readiness',
     type: 'passive',
     category: 'health',
-    narrativeText: "Your jaw is elongating, curving into a hook. Your skin thickens, darkening from silver to deep crimson. Teeth are growing where there were none. The ocean no longer tastes right. A river\'s chemical trace pulls at you.",
+    narrativeText: "Your jaw is elongating, curving into a hook. Your skin thickens, darkening from silver to deep crimson. Teeth are growing where there were none. The ocean no longer tastes right. A river's chemical trace pulls at you.",
     statEffects: [
       { stat: StatId.NOV, amount: 10, label: '+NOV' },
       { stat: StatId.HEA, amount: -6, label: '-HEA' },
