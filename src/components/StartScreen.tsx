@@ -17,6 +17,7 @@ import { isCaptive } from '../engine/captivity';
 import { SCENARIOS } from '../data/scenarios';
 import { ThemeToggle } from './ThemeToggle';
 import { SPECIES_PORTRAITS, artUrl } from '../data/artManifest';
+import { speciesAccentStyle } from '../data/speciesAccents';
 import styles from '../styles/startscreen.module.css';
 
 export function StartScreen() {
@@ -139,6 +140,7 @@ export function StartScreen() {
                 onClick={() => handleSpeciesChange(bundle)}
                 aria-pressed={isSelected}
                 className={`${styles.speciesButton} ${isSelected ? styles.selected : ''}${portrait ? ` ${styles.withPortrait}` : ''}`}
+                style={speciesAccentStyle(bundle.config.id)}
               >
                 {portrait && <img src={artUrl(portrait)} alt="" className={styles.speciesPortrait} />}
                 <div>

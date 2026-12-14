@@ -18,6 +18,7 @@ import headerStyles from '../../styles/header.module.css';
 
 import { MapPanel } from '../MapPanel';
 import { GameControls } from '../header/GameControls';
+import { speciesAccentStyle } from '../../data/speciesAccents';
 
 export function GameLayout() {
   const { startTurn, showingResults } = useGameEngine();
@@ -26,6 +27,7 @@ export function GameLayout() {
   const tutorialStep = useGameStore((s) => s.tutorialStep);
   const advanceTutorial = useGameStore((s) => s.advanceTutorial);
   const skipTutorial = useGameStore((s) => s.skipTutorial);
+  const speciesId = useGameStore((s) => s.speciesBundle.config.id);
   const [showHistory, setShowHistory] = useState(false);
   const [showJournal, setShowJournal] = useState(false);
   useAudio();
@@ -44,7 +46,7 @@ export function GameLayout() {
   }, [phase, turnPhase, startTurn]);
 
   return (
-    <div className={styles.gameLayout}>
+    <div className={styles.gameLayout} style={speciesAccentStyle(speciesId)}>
       <header className={styles.header}>
         <div className={headerStyles.headerBar}>
           <TurnHeader onToggleHistory={() => setShowHistory((h) => !h)} />

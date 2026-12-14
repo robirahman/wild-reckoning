@@ -134,9 +134,19 @@
   cursor: pointer;
 }
 
+/* Each card carries its species' accent (speciesAccents.ts); the chosen one shows it */
+.speciesButton {
+  --species-accent: var(--species-accent-light, var(--color-text));
+}
+
+[data-theme="dark"] .speciesButton {
+  --species-accent: var(--species-accent-dark, var(--color-text));
+}
+
 .speciesButton.selected {
-  border-color: var(--color-text);
+  border-color: var(--species-accent);
   background: var(--color-bar-bg);
+  box-shadow: inset 4px 0 0 var(--species-accent);
 }
 
 /* With a portrait (only when the art manifest has one) */

@@ -9,6 +9,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  column-gap: var(--space-md);
   font-family: var(--font-ui);
 }
 
