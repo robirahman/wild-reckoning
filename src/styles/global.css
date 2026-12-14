@@ -95,3 +95,8 @@ img {
   max-width: 100%;
   height: auto;
 }
+
+/* The hidden attribute wins over any display set by a class */
+[hidden] {
+  display: none !important;
+}

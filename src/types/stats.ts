@@ -61,6 +61,32 @@ export const STAT_DESCRIPTIONS: Record<StatId, string> = {
   [StatId.STR]: 'All your strains and stresses combined. Lower is better.',
 };
 
+/**
+ * What each stat actually does in play, one line each for the stats panel.
+ * Every claim here must match the code; update this when a mechanic changes.
+ *   IMM: contextMultiplier (EventGenerator), critical-parasite death roll (TurnPipeline)
+ *   CLI: contextMultiplier, environmental and seasonal events
+ *   HOM: no engine reads it; one deer rut sub-event needs it above 60
+ *   TRA: contextMultiplier, psychological events; above 60, HEA and WIS penalties (PhysiologySystem)
+ *   ADV: contextMultiplier, predator events; predator death chance (TurnProcessor); above 60, +HOM (PhysiologySystem)
+ *   NOV: contextMultiplier, migration events; above 70, TRA rises (PhysiologySystem)
+ *   WIS: deathChance statModifiers in event data; offspring and egg survival (ReproductionSystem, turnSlice)
+ *   HEA: death at zero (TurnPipeline); deathChance statModifiers; litter and egg counts, mating contests, fights
+ *   STR: lowers immune capacity (simulation/physiology/engine); raises the mating-contest win chance
+ *        (computeBuckWinProbability) and lowers death chance in four arctic tern events
+ */
+export const STAT_IN_PLAY: Record<StatId, string> = {
+  [StatId.IMM]: 'Makes health events more likely, and raises the chance that a parasite in its final stage kills you.',
+  [StatId.CLI]: 'Makes environmental and seasonal events more likely.',
+  [StatId.HOM]: 'Almost nothing checks it directly; read it as a gauge of hunger, thirst and exertion.',
+  [StatId.TRA]: 'Makes episodes of fear and distress more likely; above 60 it lowers Health and Wisdom every turn.',
+  [StatId.ADV]: 'Draws more predator encounters and makes them slightly deadlier; above 60 it also raises HOM.',
+  [StatId.NOV]: 'Makes migration events more likely; above 70 it slowly raises Trauma.',
+  [StatId.WIS]: 'Lowers the risk of dying in some dangerous encounters and slightly improves your young\'s survival.',
+  [StatId.HEA]: 'At zero you die. Higher Health makes dangerous encounters less deadly and helps you breed and win fights.',
+  [StatId.STR]: 'A deer\'s immune defences weaken as it rises, but mating contests and a few arctic tern dangers count a high value in your favour.',
+};
+
 /** Display level derived from numeric value (0-100) */
 export type StatLevel = 'Very low' | 'Low' | 'Moderate' | 'High' | 'Very high' | 'Extreme';
 

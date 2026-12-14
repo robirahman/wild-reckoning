@@ -15,14 +15,11 @@ export function AnimalIdentity() {
     ? reproduction.pregnancy.turnsRemaining
     : null;
 
-  // Short-term stamina vs. long-term fat reserves: two different things, shown as words
+  // Short-term stamina, in words. Long-term fat reserves have their own gauge below.
   const stamina = animal.energy >= 70 ? 'Rested'
     : animal.energy >= 35 ? 'Tired'
     : animal.energy >= 10 ? 'Worn out'
     : 'Exhausted';
-  const bodyCondition = animal.physiologyState
-    ? ['Emaciated', 'Thin', 'Good', 'Well fed', 'Fat'][animal.physiologyState.bodyConditionScore - 1]
-    : null;
 
   const dependentYoung = reproduction.type === 'iteroparous'
     ? reproduction.offspring.filter((o) => o.alive && !o.independent).length
@@ -58,12 +55,6 @@ export function AnimalIdentity() {
       </div>
       <div className={styles.conditionNote}>
         <span title="Short-term energy for moving and acting. It comes back with rest.">Stamina: {stamina}</span>
-        {bodyCondition && (
-          <>
-            <span className={styles.separator}>|</span>
-            <span title="Fat reserves built up over weeks of eating well, or burned by going hungry.">Body condition: {bodyCondition}</span>
-          </>
-        )}
       </div>
       {/* Who the animal is. A count of months "since" reads wrong for labels
           like "Pack-Raised", and the age above already shows time passing. */}
