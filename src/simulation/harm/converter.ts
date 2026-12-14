@@ -94,21 +94,21 @@ export function convertHarmToLegacy(result: HarmResult): {
 }
 
 /**
- * Map a simulation ConditionType to the closest existing legacy injury ID.
- * Returns undefined if there's no good match (the condition exists only
- * in the new system).
+ * Map a simulation ConditionType to its injury definition
+ * (genericInjuryDefinitions in data/injuries). Returns undefined for
+ * conditions that exist only in the new system (infection).
  */
 function mapConditionToLegacyInjury(conditionType: ConditionType): string | undefined {
   const mapping: Partial<Record<ConditionType, string>> = {
-    fracture: 'leg-fracture',
-    laceration: 'antler-wound', // closest match to a cut/tear
-    contusion: 'antler-wound', // bruise, mapped to generic wound
-    puncture: 'antler-wound',
-    burn: 'antler-wound',
-    frostbite: 'antler-wound',
-    sprain: 'leg-fracture',
-    dislocation: 'leg-fracture',
-    hemorrhage: 'antler-wound',
+    fracture: 'fracture',
+    laceration: 'laceration',
+    contusion: 'bruising',
+    puncture: 'puncture-wound',
+    burn: 'burn',
+    frostbite: 'frostbite',
+    sprain: 'sprain',
+    dislocation: 'dislocation',
+    hemorrhage: 'bleeding-wound',
   };
 
   return mapping[conditionType];
