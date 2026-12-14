@@ -215,8 +215,10 @@ export function describeSurroundings(
   const baseDesc = locationPool[rng.int(0, locationPool.length - 1)];
 
   const parts = [baseDesc];
-  if (wisdom > 25) parts.push(foodCue(currentNode.resources.food));
-  if (wisdom > 35) parts.push(coverCue(currentNode.resources.cover));
+  // Whether there's food here is something any animal can smell and see;
+  // judging cover against what hunts you is learned
+  parts.push(foodCue(currentNode.resources.food));
+  if (wisdom > 15) parts.push(coverCue(currentNode.resources.cover));
 
   // Weather overlay
   if (weather) {
