@@ -118,6 +118,18 @@ function contextFor(bundle: SpeciesDataBundle, sex: 'male' | 'female', withNPCs:
   };
 }
 
+describe('event structure', () => {
+  it('gives choices only to active events, which the event list shows with buttons', () => {
+    // A passive event is listed without buttons, but its choice would still
+    // be pending, so the turn could never end
+    const passiveWithChoices = getAllSpeciesBundles().flatMap((b) =>
+      b.events
+        .filter((e) => e.type === 'passive' && (e.choices?.length ?? 0) > 0)
+        .map((e) => `${b.config.id}: ${e.id}`));
+    expect(passiveWithChoices).toEqual([]);
+  });
+});
+
 describe('authored text', () => {
   it('only uses template variables the resolver supports', () => {
     const unknown = sources.flatMap((src) =>

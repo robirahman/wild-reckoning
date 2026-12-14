@@ -407,7 +407,7 @@ export const POLAR_BEAR_EVENTS: GameEvent[] = [
 
   {
     id: 'pb-thin-ice-danger',
-    type: 'passive',
+    type: 'active',
     category: 'environmental',
     narrativeText:
       'The ice groans and flexes beneath you. Cracks radiate outward from your weight. You freeze, then move slowly toward thicker ice. The cracks follow, branching and splitting.',
