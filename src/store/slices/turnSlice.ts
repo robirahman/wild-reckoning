@@ -549,13 +549,11 @@ export const createTurnSlice: GameSlice<TurnSlice> = (set, get) => ({
       } else if (turnUnit === 'week') {
         if (newTime.week === 1) ageIncrement = 1;
       } else if (turnUnit === 'day') {
-        // Increment once when the month changes (dayInMonth wraps back to 1)
-        const prevDay = currentAnimal.age === 0 && newTime.turn <= 1
-          ? 1  // Don't increment on very first turn
-          : (currentTime.dayInMonth ?? 1);
-        if (newTime.dayInMonth === 1 && prevDay !== 1) ageIncrement = 1;
+        // Day-turn species live days or weeks, so they age a day at a time
+        // (1/28 of the game's 28-day month) at each new dawn
+        if ((newTime.dayInMonth ?? 1) !== (currentTime.dayInMonth ?? 1)) ageIncrement = 1 / 28;
       }
-      const newAge = currentAnimal.age + ageIncrement;
+      const newAge = Math.round((currentAnimal.age + ageIncrement) * 10000) / 10000;
 
       // ── TRA / ADV / NOV natural decay ──
       // These stats heal over time toward baseline. Decay is proportional to

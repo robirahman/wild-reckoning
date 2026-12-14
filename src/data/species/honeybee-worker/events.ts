@@ -46,7 +46,7 @@ export const HONEYBEE_WORKER_EVENTS: GameEvent[] = [
     ],
     conditions: [
       { type: 'species', speciesIds: ['honeybee-worker'] },
-      { type: 'age_range', max: 1 },
+      { type: 'age_range', max: 0.15 }, // first ~4 days
     ],
     weight: 20,
     tags: ['foraging'],
@@ -94,7 +94,7 @@ export const HONEYBEE_WORKER_EVENTS: GameEvent[] = [
     ],
     conditions: [
       { type: 'species', speciesIds: ['honeybee-worker'] },
-      { type: 'age_range', max: 1 },
+      { type: 'age_range', min: 0.1, max: 0.45 }, // nurse, days 3-12
     ],
     weight: 18,
     cooldown: 2,
@@ -116,7 +116,7 @@ export const HONEYBEE_WORKER_EVENTS: GameEvent[] = [
     ],
     conditions: [
       { type: 'species', speciesIds: ['honeybee-worker'] },
-      { type: 'age_range', max: 2 },
+      { type: 'age_range', max: 0.5 }, // first two weeks
     ],
     weight: 12,
     cooldown: 6,
@@ -163,7 +163,7 @@ export const HONEYBEE_WORKER_EVENTS: GameEvent[] = [
     ],
     conditions: [
       { type: 'species', speciesIds: ['honeybee-worker'] },
-      { type: 'age_range', min: 1, max: 3 },
+      { type: 'age_range', min: 0.4, max: 0.7 }, // wax glands peak, days 12-18
     ],
     weight: 14,
     cooldown: 4,
@@ -212,7 +212,7 @@ export const HONEYBEE_WORKER_EVENTS: GameEvent[] = [
     ],
     conditions: [
       { type: 'species', speciesIds: ['honeybee-worker'] },
-      { type: 'age_range', min: 2, max: 4 },
+      { type: 'age_range', min: 0.5, max: 1 }, // guard, weeks 2-4
     ],
     weight: 14,
     cooldown: 4,
@@ -266,7 +266,7 @@ export const HONEYBEE_WORKER_EVENTS: GameEvent[] = [
     ],
     conditions: [
       { type: 'species', speciesIds: ['honeybee-worker'] },
-      { type: 'age_range', min: 2 },
+      { type: 'age_range', min: 0.5 },
     ],
     weight: 6,
     cooldown: 12,
@@ -292,7 +292,7 @@ export const HONEYBEE_WORKER_EVENTS: GameEvent[] = [
     ],
     conditions: [
       { type: 'species', speciesIds: ['honeybee-worker'] },
-      { type: 'age_range', min: 3, max: 4 },
+      { type: 'age_range', min: 0.75 }, // foraging starts at about three weeks, later in some bees
       { type: 'no_flag', flag: 'first-flight-complete' },
     ],
     weight: 30,
@@ -474,7 +474,7 @@ export const HONEYBEE_WORKER_EVENTS: GameEvent[] = [
     id: 'bee-bird-predation',
     type: 'passive',
     category: 'predator',
-    narrativeText: 'A bird with bright plumage swoops through the air near the hive. You see it snatch a sister mid-flight, beat her against a branch, and swallow her. It circles back.',
+    narrativeText: 'A dark-backed bird waits on a fence post near the hive. It launches, snaps a sister out of the air, and flies back to its post to beat her against the wood before swallowing her. It watches for the next one.',
     statEffects: [
       { stat: StatId.ADV, amount: 6, label: '+ADV' },
       { stat: StatId.TRA, amount: 4, label: '+TRA' },
@@ -483,10 +483,10 @@ export const HONEYBEE_WORKER_EVENTS: GameEvent[] = [
       {
         eventId: 'bee-caught-by-bird',
         chance: 0.08,
-        narrativeText: 'It catches you in its beak. The impact against the branch is crushing.',
+        narrativeText: 'It catches you in its bill. The blow against the post is crushing.',
         statEffects: [],
         consequences: [
-          { type: 'death', cause: 'Caught by a bee-eater. Beaten against a branch and swallowed.' },
+          { type: 'death', cause: 'Caught by a kingbird. Beaten against a fence post and swallowed.' },
         ],
       },
     ],
@@ -546,7 +546,7 @@ export const HONEYBEE_WORKER_EVENTS: GameEvent[] = [
     ],
     conditions: [
       { type: 'species', speciesIds: ['honeybee-worker'] },
-      { type: 'age_range', min: 5 },
+      { type: 'age_range', min: 1.25 },
       { type: 'has_flag', flag: 'first-flight-complete' },
     ],
     weight: 16,
@@ -591,7 +591,7 @@ export const HONEYBEE_WORKER_EVENTS: GameEvent[] = [
     ],
     conditions: [
       { type: 'species', speciesIds: ['honeybee-worker'] },
-      { type: 'age_range', min: 4 },
+      { type: 'age_range', min: 1 },
       { type: 'season', seasons: ['spring', 'summer'] },
     ],
     weight: 8,
@@ -665,7 +665,7 @@ export const HONEYBEE_WORKER_EVENTS: GameEvent[] = [
     ],
     conditions: [
       { type: 'species', speciesIds: ['honeybee-worker'] },
-      { type: 'age_range', min: 2 },
+      { type: 'age_range', min: 0.5 },
       { type: 'season', seasons: ['summer', 'autumn'] },
     ],
     weight: 10,
@@ -729,7 +729,7 @@ export const HONEYBEE_WORKER_EVENTS: GameEvent[] = [
     ],
     conditions: [
       { type: 'species', speciesIds: ['honeybee-worker'] },
-      { type: 'age_range', min: 5 },
+      { type: 'age_range', min: 1.25 },
     ],
     weight: 14,
     cooldown: 4,
@@ -747,7 +747,7 @@ export const HONEYBEE_WORKER_EVENTS: GameEvent[] = [
     ],
     conditions: [
       { type: 'species', speciesIds: ['honeybee-worker'] },
-      { type: 'age_range', min: 6 },
+      { type: 'age_range', min: 1.5 },
       { type: 'stat_below', stat: StatId.HEA, threshold: 25 },
     ],
     weight: 30,

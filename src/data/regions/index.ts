@@ -263,7 +263,7 @@ export const REGION_DEFINITIONS: Record<string, RegionDefinition> = {
       { id: 'alfalfa', name: 'Alfalfa', availableSeasons: ['spring', 'summer'], nutritiveValue: 75, abundanceByMonth: [0, 0, 0.1, 0.4, 0.8, 1.0, 1.0, 0.8, 0.5, 0.2, 0, 0] },
     ],
     fauna: ['honeybee', 'bumblebee', 'monarch-butterfly', 'meadowlark', 'grasshopper'],
-    predators: ['bee-eater', 'spider', 'dragonfly', 'robber-fly'],
+    predators: ['kingbird', 'crab-spider', 'dragonfly', 'robber-fly'],
     parasitePrevalence: [
       { parasiteId: 'varroa-mite', baseChance: 0.10, seasonalModifier: { spring: 0.8, summer: 1.5, autumn: 1.3, winter: 0.4 } },
       { parasiteId: 'nosema-ceranae', baseChance: 0.06, seasonalModifier: { spring: 1.3, summer: 0.8, autumn: 0.9, winter: 1.5 } },

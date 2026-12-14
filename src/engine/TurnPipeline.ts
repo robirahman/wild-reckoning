@@ -24,6 +24,7 @@ import { generateTurnEvents, resolveTurn, buildSimulationContext } from './TurnP
 import { planTurnBudget, countScheduled, recentEventCounts, noveltyWindow } from './EventBudget';
 import { starvationThreshold } from '../simulation/physiology/helpers';
 import { healthFailureCause } from './DeathCauses';
+import { formatAge } from '../utils/timeSpan';
 import { introduceNPC, introduceAllOfType, incrementEncounter, progressRelationship } from './NPCSystem';
 import { tickStorylines } from './StorylineSystem';
 import { generateAmbientText, synthesizeJournalEntry } from './AmbientTextGenerator';
@@ -480,7 +481,7 @@ export function checkDeathConditions(store: GameStore): void {
     const ageDeathChance = config.age.oldAgeBaseChance * Math.pow(config.age.oldAgeEscalation, yearsOver);
     if (state.rng.chance(Math.min(ageDeathChance, config.age.maxOldAgeChance))) {
       state.killAnimal(
-        `Died of old age at ${Math.floor(animal.age / 12)} years. ` +
+        `Died of old age at ${formatAge(animal.age, state.time.turn, config.turnUnit)}. ` +
         `Your body, worn by seasons of survival, finally gave out.`
       );
       return;
