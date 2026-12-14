@@ -117,10 +117,10 @@ export const AMBIENT_TEXTS: AmbientTextEntry[] = [
   { id: 'savanna-summer-1', text: 'Tall mounds of baked earth rising from the ground. Insects moving on the surfaces.', regionIds: ['east-african-savanna'], seasons: ['summer'] },
 
   // ── Marine/Reef regions ──
-  { id: 'reef-1', text: 'Small soft things extending from the hard surfaces, swaying in the current. Food particles drifting past.', regionIds: ['mediterranean-reef', 'hawaiian-reef'] },
+  { id: 'reef-1', text: 'Small soft things extending from the hard surfaces, swaying in the current. Food particles drifting past.', regionIds: ['mediterranean-reef', 'caribbean-sea'] },
 
   // ── Arctic/Polar regions ──
-  { id: 'arctic-1', text: 'White ground meeting white sky. No edge between them. Wind.', regionIds: ['hudson-bay-coast', 'arctic-breeding-colony', 'antarctic-pack-ice-edge'] },
+  { id: 'arctic-1', text: 'White ground meeting white sky. No edge between them. Wind.', regionIds: ['western-hudson-bay', 'arctic-breeding-colony', 'antarctic-pack-ice-edge'], seasons: ['winter', 'spring'] },
 
   // ── General (no conditions — fill gaps) ──
   { id: 'general-1', text: 'A sound you do not recognize, distant. Then gone.', weight: 0.5 },
