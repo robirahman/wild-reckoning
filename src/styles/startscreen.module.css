@@ -83,6 +83,24 @@
   margin: 8px 0 6px;
 }
 
+.checkboxLabel {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 8px 0 12px;
+  cursor: pointer;
+}
+
+.checkboxLabel input {
+  margin-top: 3px;
+}
+
+.checkboxHint {
+  display: block;
+  color: var(--color-text-muted);
+  font-size: 0.8rem;
+}
+
 /* ── Section layout ── */
 
 .section {

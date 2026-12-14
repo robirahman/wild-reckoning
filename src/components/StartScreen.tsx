@@ -25,8 +25,8 @@ export function StartScreen() {
   const saveExists = hasSaveGame();
   const [subScreen, setSubScreen] = useState<'none' | 'scenarios' | 'encyclopedia' | 'comparison'>('none');
   const [resumeFailed, setResumeFailed] = useState(false);
-  const debugAllUnlocked = useAchievementStore((s) => s.debugAllUnlocked);
-  const toggleDebugAllUnlocked = useAchievementStore((s) => s.toggleDebugAllUnlocked);
+  const allSpeciesUnlocked = useAchievementStore((s) => s.allSpeciesUnlocked);
+  const setAllSpeciesUnlocked = useAchievementStore((s) => s.setAllSpeciesUnlocked);
 
   const [mode, setMode] = useState<'wild' | 'farm'>('wild');
 
@@ -36,7 +36,11 @@ export function StartScreen() {
   const unlockedBundles = filteredBundles.filter((b) => isSpeciesUnlocked(b.config.id));
   const lockedBundles = filteredBundles.filter((b) => !isSpeciesUnlocked(b.config.id));
 
-  const [selectedSpeciesId, setSelectedSpeciesId] = useState((unlockedBundles[0] ?? filteredBundles[0]).config.id);
+  const [chosenSpeciesId, setSelectedSpeciesId] = useState((unlockedBundles[0] ?? filteredBundles[0]).config.id);
+  // A species can lock again (the "All species" option turned off): fall back to a playable one
+  const selectedSpeciesId = isSpeciesUnlocked(chosenSpeciesId)
+    ? chosenSpeciesId
+    : (unlockedBundles[0] ?? filteredBundles[0]).config.id;
   const selectedBundle = allBundles.find((b) => b.config.id === selectedSpeciesId)!;
 
   const [selectedBackstoryType, setSelectedBackstoryType] = useState(selectedBundle.backstories[0].type);
@@ -94,19 +98,7 @@ export function StartScreen() {
       <div style={{ display: 'flex', justifyContent: 'flex-end', marginBottom: 8 }}>
         <ThemeToggle />
       </div>
-      <h1 
-        className={styles.title}
-        onClick={(e) => {
-          // Trigger on every 3rd click (3, 6, 9...) to be more reliable
-          if (e.detail > 0 && e.detail % 3 === 0) {
-            const nextState = !debugAllUnlocked;
-            toggleDebugAllUnlocked();
-            console.log('Debug mode set to:', nextState);
-            alert(`Debug Mode: ${nextState ? 'All Species Unlocked' : 'Standard Progression'}`);
-          }
-        }}
-        style={{ cursor: 'default', userSelect: 'none' }}
-      >
+      <h1 className={styles.title}>
         Wild Reckoning
       </h1>
       <p className={styles.subtitle}>
@@ -192,7 +184,7 @@ export function StartScreen() {
             <button
               key={option.type}
               onClick={() => setSelectedBackstoryType(option.type)}
-              className={`${styles.backstoryButton} ${selectedBackstoryType === option.type ? styles.selected : ''}`}
+              className={`${styles.backstoryButton} ${backstory.type === option.type ? styles.selected : ''}`}
             >
               <div className={styles.backstoryLabel}>
                 {option.label}
@@ -246,6 +238,19 @@ export function StartScreen() {
 
       <details className={styles.disclosure}>
         <summary>Advanced options</summary>
+        <label className={styles.checkboxLabel}>
+          <input
+            type="checkbox"
+            checked={allSpeciesUnlocked}
+            onChange={(e) => setAllSpeciesUnlocked(e.target.checked)}
+          />
+          <span>
+            All species
+            <span className={styles.checkboxHint}>
+              Play any species without completing lives to unlock it. Also applies to Challenge Mode.
+            </span>
+          </span>
+        </label>
         <label className={styles.seedLabel} htmlFor="world-seed">World seed (optional)</label>
         <input
           id="world-seed"

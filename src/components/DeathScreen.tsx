@@ -12,9 +12,8 @@ import { isCaptive } from '../engine/captivity';
 import type { Offspring } from '../types/reproduction';
 import type { SpeciesConfig } from '../types/speciesConfig';
 import { useAchievementStore } from '../store/achievementStore';
-import { SPECIES_UNLOCKS } from '../data/speciesUnlocks';
-import { ACHIEVEMENTS } from '../data/achievements';
-import { getAllSpeciesBundles } from '../data/species';
+import { findSpeciesBundle } from '../data/species';
+import { lifeIdOf } from '../engine/lifeProgress';
 import styles from '../styles/deathscreen.module.css';
 
 const SPECIES_AVG_FITNESS: Record<string, number> = {
@@ -87,22 +86,13 @@ export function DeathScreen() {
   const avgFitness = SPECIES_AVG_FITNESS[config.id] ?? 2;
   const fitnessColorClass = reproduction.totalFitness > avgFitness ? styles.goodPerformance : (reproduction.totalFitness < avgFitness * 0.5 ? styles.poorPerformance : '');
 
-  // Find species unlocked by achievements from the current species
-  const unlockedAchievements = useAchievementStore((s) => s.unlockedIds);
-  const allBundles = getAllSpeciesBundles();
-  const speciesUnlockedThisRun = SPECIES_UNLOCKS.filter((u) => {
-    if (u.requirement.type !== 'achievement') return false;
-    const req = u.requirement;
-    if (!unlockedAchievements.has(req.achievementId)) return false;
-    // Only show unlock for achievements tied to the current species
-    const achDef = ACHIEVEMENTS.find((a) => a.id === req.achievementId);
-    if (!achDef?.species) return false;
-    const speciesList = Array.isArray(achDef.species) ? achDef.species : [achDef.species];
-    return speciesList.includes(config.id);
-  }).map((u) => {
-    const bundle = allBundles.find((b) => b.config.id === u.speciesId);
-    return bundle ? bundle.config.name : u.speciesId;
-  });
+  // Species this life unlocked (completing a life as a species opens its children)
+  const seed = useGameStore((s) => s.seed);
+  const generation = useGameStore((s) => s.evolution.generationCount);
+  const lastLifeUnlocks = useAchievementStore((s) => s.lastLifeUnlocks);
+  const speciesUnlockedThisRun = lastLifeUnlocks?.lifeId === lifeIdOf(animal.speciesId, seed, generation)
+    ? lastLifeUnlocks.speciesIds.map((id) => findSpeciesBundle(id)?.config.name ?? id)
+    : [];
 
   // Top food source: the food label the animal ate most often, shown as written
   const topFoodEntry = Object.entries(animal.lifetimeStats.foodSources ?? {}).sort((a, b) => b[1] - a[1])[0];

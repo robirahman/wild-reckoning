@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { findSpeciesBundle, getAllSpeciesIds } from '../species';
 import { SCENARIOS } from '../scenarios';
-import { SPECIES_UNLOCKS } from '../speciesUnlocks';
+import { SPECIES_UNLOCKS, LEGACY_MILESTONE_UNLOCKS } from '../speciesUnlocks';
 import { ENCYCLOPEDIA_ENTRIES } from '../encyclopedia';
 import { ACHIEVEMENTS } from '../achievements';
 import { getRegionDefinition } from '../regions';
@@ -13,7 +13,8 @@ describe('species registry integrity', () => {
     const referenced = new Set<string>([
       ...SCENARIOS.map((s) => s.speciesId),
       ...SPECIES_UNLOCKS.map((u) => u.speciesId),
-      ...SPECIES_UNLOCKS.flatMap((u) => (u.requirement.type === 'species_played' ? [u.requirement.speciesId] : [])),
+      ...SPECIES_UNLOCKS.flatMap((u) => (u.requirement.type === 'life_completed' ? [u.requirement.parentSpeciesId] : [])),
+      ...Object.keys(LEGACY_MILESTONE_UNLOCKS),
       ...ENCYCLOPEDIA_ENTRIES.flatMap((e) => (e.unlockCondition.type === 'species_played' ? [e.unlockCondition.speciesId] : [])),
       ...ACHIEVEMENTS.flatMap((a) => (a.species === undefined ? [] : Array.isArray(a.species) ? a.species : [a.species])),
     ]);
@@ -26,9 +27,9 @@ describe('species registry integrity', () => {
     expect(getAllSpeciesIds().filter((id) => !withRules.has(id))).toEqual([]);
   });
 
-  it('only unlocks species through achievements that exist', () => {
+  it('only refers to achievements that exist, including the old species milestones', () => {
     const unknown = [
-      ...SPECIES_UNLOCKS.flatMap((u) => (u.requirement.type === 'achievement' ? [u.requirement.achievementId] : [])),
+      ...Object.values(LEGACY_MILESTONE_UNLOCKS),
       ...ENCYCLOPEDIA_ENTRIES.flatMap((e) => (e.unlockCondition.type === 'achievement' ? [e.unlockCondition.achievementId] : [])),
     ].filter((id) => !achievementIds.has(id));
     expect(unknown).toEqual([]);
