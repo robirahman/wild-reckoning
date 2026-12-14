@@ -192,9 +192,11 @@ export function resolveTurn(state: GameState): {
             prob += (predVuln.underweightThreshold - state.animal.weight) * predVuln.underweightFactor;
           }
 
-          // High adversity slightly increases predator danger
+          // High adversity makes danger up to 30% deadlier. Proportional, so a
+          // long-lived species' small risks stay small (an additive 3% used to
+          // swamp a turtle's 0.4%)
           const adv = computeEffectiveValue(state.animal.stats[StatId.ADV]);
-          prob += (adv / 100) * 0.03;
+          prob *= 1 + (adv / 100) * 0.3;
 
           // Where the animal stands: thick cover hides it, open ground exposes it
           if (dc.cover) {
