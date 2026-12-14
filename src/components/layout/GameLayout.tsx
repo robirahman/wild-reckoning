@@ -31,6 +31,11 @@ export function GameLayout() {
   const [showJournal, setShowJournal] = useState(false);
   useAudio();
 
+  // The start screen is long; a new game should open at its first event, not mid-page
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
+
   // Start a turn whenever one is due: a new game, a new generation, or a
   // resumed save from between turns. The pipeline ignores repeat calls.
   useEffect(() => {
