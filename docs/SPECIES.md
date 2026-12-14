@@ -127,10 +127,14 @@ year). Males mate in the breeding shallows (`turtle-male-courtship`).
 ### Poison Dart Frog (*Oophaga pumilio*)
 | Parameter | Target | Notes |
 |-----------|--------|-------|
-| Lifespan | 5-10 years (median ~8y) | |
-| Adult weight | ~2g | |
-| r/K type | K/intermediate | 3-5 tadpoles, devoted parental care |
-| Tadpole survival | ~58% to maturity | Mother feeds each tadpole individually |
+| Maturity | ~10 months | Animal Diversity Web |
+| Survival to maturity | ~25% from the game start (froglet, 3 months) to 10 months | **Assumed**: no field estimate found. Post-metamorphic survival of small frogs is typically low; this species' chemical defence may raise it |
+| Adult survival | ~0.4-0.5 a year | **Assumed**: no wild estimate found (Animal Diversity Web: lifespan data are rare). The 17 years often quoted is a related species in captivity |
+| Lifespan | Adults: median ~1.5-2 years; a few 5-6 | Follows from the assumed adult survival; senescence from 6 |
+| Reproduction | 3-5 eggs a clutch, only 5-12% become tadpoles (Pröhl & Hödl 1999); the female feeds 4-6 tadpoles at a time for 6-8 weeks until metamorphosis (Haase & Pröhl 2002) | The male guards and wets the eggs; the female carries and feeds the tadpoles |
+| Offspring survival | **Assumed** ~12% of tadpoles reach adulthood | About half reach metamorphosis, a quarter of froglets mature |
+| Adult weight | ~1-2g (17.5-22 mm long) | **Assumed** ~1g; no field mass found |
+| r/K type | K/intermediate | Devoted parental care |
 | Turn unit | week | |
 
 ## Farm Animals

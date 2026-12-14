@@ -1,6 +1,16 @@
 import type { GameEvent } from '../../../types/events';
 import { StatId } from '../../../types/stats';
 
+// Weight effects (modify_weight) are in lb per 100 lb of body weight: for a
+// species without a massType the engine multiplies them by weight / 100, so
+// an amount of 2 is 2% of the frog's body mass.
+// Death odds are literal (see predationVulnerability in config.ts); a frog's
+// IMM offsets part of the toxin-reliant choices' risk, and the engine makes
+// a frog under adversity up to 30% easier to kill. Froglets
+// die far more often than adults; the hazards marked "young" below carry that
+// extra risk until maturity at 10 months. No field estimate of froglet
+// survival was found: assumed about a quarter of froglets reach maturity.
+
 export const POISON_DART_FROG_EVENTS: GameEvent[] = [
   // ══════════════════════════════════════════════
   //  TADPOLE / METAMORPH PHASE (age 0-6)
@@ -33,7 +43,7 @@ export const POISON_DART_FROG_EVENTS: GameEvent[] = [
       { stat: StatId.HOM, amount: -5, label: '-HOM' },
     ],
     consequences: [
-      { type: 'modify_weight', amount: 0.0000005 },
+      { type: 'modify_weight', amount: 3 },
     ],
     conditions: [
       { type: 'age_range', max: 3 },
@@ -91,7 +101,7 @@ export const POISON_DART_FROG_EVENTS: GameEvent[] = [
           { stat: StatId.IMM, amount: -5, label: '-IMM (toxin boost)' },
         ],
         consequences: [
-          { type: 'modify_weight', amount: 0.0000008 },
+          { type: 'modify_weight', amount: 3 },
           { type: 'set_flag', flag: 'toxin-level-high' },
         ],
         revocable: false,
@@ -104,7 +114,7 @@ export const POISON_DART_FROG_EVENTS: GameEvent[] = [
         narrativeResult: 'You pick off a few of the largest ones and hop away. The tingling in your skin holds steady.',
         statEffects: [],
         consequences: [
-          { type: 'modify_weight', amount: 0.0000004 },
+          { type: 'modify_weight', amount: 1.5 },
         ],
         revocable: false,
         style: 'default',
@@ -132,7 +142,7 @@ export const POISON_DART_FROG_EVENTS: GameEvent[] = [
       { stat: StatId.HOM, amount: -3, label: '-HOM' },
     ],
     consequences: [
-      { type: 'modify_weight', amount: 0.0000006 },
+      { type: 'modify_weight', amount: 2 },
     ],
     conditions: [
       { type: 'age_range', min: 3 },
@@ -156,7 +166,7 @@ export const POISON_DART_FROG_EVENTS: GameEvent[] = [
       { stat: StatId.TRA, amount: -3, label: '-TRA' },
     ],
     consequences: [
-      { type: 'modify_weight', amount: 0.0000004 },
+      { type: 'modify_weight', amount: 1.5 },
     ],
     conditions: [
       { type: 'age_range', min: 3 },
@@ -205,7 +215,7 @@ export const POISON_DART_FROG_EVENTS: GameEvent[] = [
     ],
     conditions: [
       { type: 'sex', sex: 'male' },
-      { type: 'age_range', min: 6 },
+      { type: 'age_range', min: 10 },
     ],
     weight: 12,
     cooldown: 3,
@@ -231,7 +241,7 @@ export const POISON_DART_FROG_EVENTS: GameEvent[] = [
           { stat: StatId.ADV, amount: -8, label: '-ADV' },
         ],
         consequences: [
-          { type: 'modify_weight', amount: -0.0000003 },
+          { type: 'modify_weight', amount: -1 },
         ],
         revocable: false,
         style: 'default',
@@ -262,7 +272,7 @@ export const POISON_DART_FROG_EVENTS: GameEvent[] = [
           { stat: StatId.STR, amount: -5, label: '-STR' },
         ],
         consequences: [
-          { type: 'modify_weight', amount: -0.0000005 },
+          { type: 'modify_weight', amount: -2 },
         ],
       },
       {
@@ -282,7 +292,7 @@ export const POISON_DART_FROG_EVENTS: GameEvent[] = [
     ],
     conditions: [
       { type: 'sex', sex: 'male' },
-      { type: 'age_range', min: 6 },
+      { type: 'age_range', min: 10 },
     ],
     weight: 10,
     cooldown: 5,
@@ -319,7 +329,7 @@ export const POISON_DART_FROG_EVENTS: GameEvent[] = [
         revocable: false,
         style: 'default',
         deathChance: {
-          probability: 0.06,
+          probability: 0.028,
           cause: 'The snake was resistant to your skin compounds. It swallowed you.',
           statModifiers: [{ stat: StatId.IMM, factor: -0.0003 }],
         },
@@ -371,7 +381,7 @@ export const POISON_DART_FROG_EVENTS: GameEvent[] = [
         consequences: [],
         revocable: false,
         style: 'default',
-        deathChance: { probability: 0.03, cause: 'The spider was faster than your legs.' },
+        deathChance: { probability: 0.008, cause: 'The spider was faster than your legs.' },
       },
       {
         id: 'toxic-defense',
@@ -385,7 +395,7 @@ export const POISON_DART_FROG_EVENTS: GameEvent[] = [
         revocable: false,
         style: 'default',
         deathChance: {
-          probability: 0.08,
+          probability: 0.04,
           cause: 'Toxin reserves depleted. The spider bit and did not let go.',
           statModifiers: [{ stat: StatId.IMM, factor: -0.0005 }],
         },
@@ -411,13 +421,24 @@ export const POISON_DART_FROG_EVENTS: GameEvent[] = [
     subEvents: [
       {
         eventId: 'frog-bird-kill',
-        chance: 0.06,
+        chance: 0.03,
         conditions: [],
         narrativeText: 'The beak closed around your body before you could leap.',
         footnote: '(Killed by bird)',
         statEffects: [],
         consequences: [
           { type: 'death', cause: 'Snatched by a bird. Your colors meant nothing to this one.' },
+        ],
+      },
+      {
+        eventId: 'frog-bird-kill-young',  // Young: small and slow off the leaf
+        chance: 0.11,
+        conditions: [{ type: 'age_range', max: 9 }],
+        narrativeText: 'You are small and slow off the leaf. The beak takes you mid-hop.',
+        footnote: '(Killed by bird)',
+        statEffects: [],
+        consequences: [
+          { type: 'death', cause: 'Snatched by a bird while you were still small.' },
         ],
       },
     ],
@@ -440,13 +461,24 @@ export const POISON_DART_FROG_EVENTS: GameEvent[] = [
     subEvents: [
       {
         eventId: 'frog-crab-kill',
-        chance: 0.04,
+        chance: 0.015,
         conditions: [],
         narrativeText: 'The pincer held. You were dragged into the burrow.',
         footnote: '(Killed by land crab)',
         statEffects: [],
         consequences: [
           { type: 'death', cause: 'Dragged into a crab burrow. The toxins in your skin could not save you.' },
+        ],
+      },
+      {
+        eventId: 'frog-crab-kill-young',  // Young: too small to pull free
+        chance: 0.09,
+        conditions: [{ type: 'age_range', max: 9 }],
+        narrativeText: 'The pincer closes across your whole body. You are too small to pull free.',
+        footnote: '(Killed by land crab)',
+        statEffects: [],
+        consequences: [
+          { type: 'death', cause: 'Dragged into a crab burrow while you were still small.' },
         ],
       },
     ],
@@ -469,13 +501,24 @@ export const POISON_DART_FROG_EVENTS: GameEvent[] = [
     subEvents: [
       {
         eventId: 'frog-desiccation-death',
-        chance: 0.05,
+        chance: 0.04,
         conditions: [],
         narrativeText: 'Your skin has dried to paper. You cannot move. The sun finds you.',
         footnote: '(Desiccation)',
         statEffects: [],
         consequences: [
           { type: 'death', cause: 'Desiccation. The dry spell lasted too long.' },
+        ],
+      },
+      {
+        eventId: 'frog-desiccation-death-young',  // Young: a small body holds little water
+        chance: 0.10,
+        conditions: [{ type: 'age_range', max: 9 }],
+        narrativeText: 'Your small body dries faster than the ground can wet it.',
+        footnote: '(Desiccation)',
+        statEffects: [],
+        consequences: [
+          { type: 'death', cause: 'Desiccation. Too small to hold enough water through the dry spell.' },
         ],
       },
     ],
@@ -531,11 +574,64 @@ export const POISON_DART_FROG_EVENTS: GameEvent[] = [
     ],
     conditions: [
       { type: 'sex', sex: 'male' },
-      { type: 'age_range', min: 8 },
-      { type: 'no_flag', flag: 'mating-complete' },
+      { type: 'age_range', min: 10 },
+      // A male guards and wets one clutch at a time, and can court again once
+      // it hatches. (It used to wait for a flag that clears only in January.)
+      { type: 'no_flag', flag: 'carrying-eggs' },
     ],
-    weight: 12,
+    weight: 9,
     cooldown: 4,
+    tags: ['reproduction', 'mate'],
+  },
+
+  {
+    id: 'frog-female-courtship',
+    type: 'active',
+    category: 'reproduction',
+    narrativeText: 'A male calls from a low leaf, a fast buzzing chirp you feel through the stem. He hops a short way, stops and calls again.',
+    statEffects: [
+      { stat: StatId.HOM, amount: 5, label: '+HOM' },
+    ],
+    choices: [
+      {
+        id: 'follow-male',
+        label: 'Follow him',
+        description: 'Lay your eggs where he leads you.',
+        narrativeResult: 'You follow him to a damp leaf in the shade and lay your eggs on the wet surface. He stays with them.',
+        statEffects: [
+          { stat: StatId.WIS, amount: 2, label: '+WIS' },
+        ],
+        consequences: [
+          { type: 'start_pregnancy', offspringCount: 0 },
+        ],
+        revocable: false,
+        style: 'default',
+      },
+      {
+        id: 'stay-feeding',
+        label: 'Stay where you are',
+        description: 'Keep feeding.',
+        narrativeResult: 'You turn back to the ants. His calls go on behind you.',
+        statEffects: [
+          { stat: StatId.ADV, amount: 2, label: '+ADV' },
+        ],
+        consequences: [],
+        revocable: false,
+        style: 'default',
+      },
+    ],
+    // A female lays again once her last tadpoles no longer need her eggs.
+    // (Without this she could breed only through the engine's once-a-year
+    // automatic mating.)
+    conditions: [
+      { type: 'species', speciesIds: ['poison-dart-frog'] },
+      { type: 'sex', sex: 'female' },
+      { type: 'age_range', min: 10 },
+      { type: 'no_flag', flag: 'carrying-eggs' },
+      { type: 'no_flag', flag: 'carrying-tadpoles' },
+    ],
+    weight: 10,
+    cooldown: 2,
     tags: ['reproduction', 'mate'],
   },
 
@@ -579,8 +675,10 @@ export const POISON_DART_FROG_EVENTS: GameEvent[] = [
       },
     ],
     conditions: [
-      { type: 'sex', sex: 'male' },
-      { type: 'has_flag', flag: 'carrying-eggs' },
+      // In Oophaga pumilio the mother carries the hatched tadpoles up to the
+      // pools, one or two at a time (the father guards and wets the eggs)
+      { type: 'sex', sex: 'female' },
+      { type: 'has_flag', flag: 'carrying-tadpoles' },
     ],
     weight: 18,
     cooldown: 6,
@@ -597,11 +695,11 @@ export const POISON_DART_FROG_EVENTS: GameEvent[] = [
       { stat: StatId.STR, amount: -2, label: '-STR' },
     ],
     consequences: [
-      { type: 'modify_weight', amount: -0.0000003 },
+      { type: 'modify_weight', amount: -2 },
     ],
     conditions: [
       { type: 'sex', sex: 'female' },
-      { type: 'has_flag', flag: 'chicks-dependent' },
+      { type: 'has_flag', flag: 'carrying-tadpoles' },  // Her tadpoles, in their pools (was another species' flag)
     ],
     weight: 14,
     cooldown: 2,
@@ -666,7 +764,7 @@ export const POISON_DART_FROG_EVENTS: GameEvent[] = [
           { stat: StatId.WIS, amount: 3, label: '+WIS' },
         ],
         consequences: [
-          { type: 'modify_weight', amount: 0.0000003 },
+          { type: 'modify_weight', amount: 1 },
         ],
         revocable: false,
         style: 'default',
