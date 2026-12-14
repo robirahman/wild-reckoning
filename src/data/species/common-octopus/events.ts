@@ -60,9 +60,9 @@ export const COMMON_OCTOPUS_EVENTS: GameEvent[] = [
         revocable: false,
         style: 'danger',
         deathChance: {
-          probability: 0.06,
+          probability: 0.25,
           cause: 'Carried past the last reef. Open water, no bottom.',
-          statModifiers: [{ stat: StatId.HEA, factor: -0.02 }],
+          statModifiers: [{ stat: StatId.HEA, factor: -0.0005 }],
         },
       },
     ],
@@ -309,9 +309,9 @@ export const COMMON_OCTOPUS_EVENTS: GameEvent[] = [
         revocable: false,
         style: 'default',
         deathChance: {
-          probability: 0.02,
+          probability: 0.08,
           cause: 'Caught in the open by a predator while stalking prey.',
-          statModifiers: [{ stat: StatId.HEA, factor: -0.01 }],
+          statModifiers: [{ stat: StatId.HEA, factor: -0.0005 }],
         },
       },
     ],
@@ -479,11 +479,11 @@ export const COMMON_OCTOPUS_EVENTS: GameEvent[] = [
         revocable: false,
         style: 'default',
         deathChance: {
-          probability: 0.08,
+          probability: 0.24,
           cause: 'The moray detected you through the camouflage. Its jaws closed on your mantle.',
           statModifiers: [
-            { stat: StatId.WIS, factor: -0.03 },
-            { stat: StatId.HEA, factor: -0.02 },
+            { stat: StatId.WIS, factor: -0.0005 },
+            { stat: StatId.HEA, factor: -0.0005 },
           ],
         },
       },
@@ -532,9 +532,9 @@ export const COMMON_OCTOPUS_EVENTS: GameEvent[] = [
         revocable: false,
         style: 'default',
         deathChance: {
-          probability: 0.05,
+          probability: 0.10,
           cause: 'A dolphin reached into the den with its rostrum and pulled you out.',
-          statModifiers: [{ stat: StatId.HEA, factor: -0.02 }],
+          statModifiers: [{ stat: StatId.HEA, factor: -0.0005 }],
         },
       },
       {
@@ -550,9 +550,9 @@ export const COMMON_OCTOPUS_EVENTS: GameEvent[] = [
         revocable: false,
         style: 'danger',
         deathChance: {
-          probability: 0.10,
+          probability: 0.20,
           cause: 'A dolphin followed your ink trail across the open sand.',
-          statModifiers: [{ stat: StatId.HEA, factor: -0.03 }],
+          statModifiers: [{ stat: StatId.HEA, factor: -0.0005 }],
         },
       },
     ],
@@ -620,18 +620,20 @@ export const COMMON_OCTOPUS_EVENTS: GameEvent[] = [
         revocable: false,
         style: 'default',
         deathChance: {
-          probability: 0.06,
+          probability: 0.30,
           cause: 'The grouper was faster. Its mouth engulfed you mid-jet.',
-          statModifiers: [{ stat: StatId.HEA, factor: -0.02 }],
+          statModifiers: [{ stat: StatId.HEA, factor: -0.0005 }],
         },
       },
     ],
     conditions: [
       { type: 'species', speciesIds: ['common-octopus'] },
-      { type: 'has_flag', flag: 'first-hunt-success' },
+      // Groupers and other reef fish take small octopuses from the day they settle
+      { type: 'has_flag', flag: 'settled-on-reef' },
+      { type: 'age_range', max: 6 },
     ],
-    weight: 11,
-    cooldown: 5,
+    weight: 20,
+    cooldown: 3,
     tags: ['danger'],
     footnote: 'Octopuses can create "pseudomorphs," ink decoys that maintain their shape in the water due to a mucus binder. Predators attack the decoy while the octopus escapes, often turning white to maximize the contrast.',
   },
@@ -755,7 +757,7 @@ export const COMMON_OCTOPUS_EVENTS: GameEvent[] = [
       { type: 'species', speciesIds: ['common-octopus'] },
       { type: 'sex', sex: 'male' },
       { type: 'season', seasons: ['spring', 'summer'] },
-      { type: 'age_range', min: 8 },
+      { type: 'age_range', min: 12 },
     ],
     weight: 10,
     cooldown: 3,
@@ -791,7 +793,7 @@ export const COMMON_OCTOPUS_EVENTS: GameEvent[] = [
         deathChance: {
           probability: 0.08,
           cause: 'A larger rival attacked during the approach. His beak found your mantle.',
-          statModifiers: [{ stat: StatId.HEA, factor: -0.03 }],
+          statModifiers: [{ stat: StatId.HEA, factor: -0.0005 }],
         },
       },
       {
@@ -805,6 +807,8 @@ export const COMMON_OCTOPUS_EVENTS: GameEvent[] = [
         ],
         consequences: [
           { type: 'set_flag', flag: 'mating-complete' },
+          // A hurried sneaker mating fertilizes fewer of her eggs
+          { type: 'set_flag', flag: 'nest-quality-poor' },
           { type: 'spawn' },
         ],
         revocable: false,
@@ -814,7 +818,9 @@ export const COMMON_OCTOPUS_EVENTS: GameEvent[] = [
     conditions: [
       { type: 'species', speciesIds: ['common-octopus'] },
       { type: 'sex', sex: 'male' },
-      { type: 'age_range', min: 8 },
+      // Mature in their second spring; Mediterranean spawning runs spring to summer
+      { type: 'age_range', min: 12 },
+      { type: 'season', seasons: ['spring', 'summer'] },
       { type: 'no_flag', flag: 'mating-complete' },
     ],
     weight: 22,
@@ -860,7 +866,8 @@ export const COMMON_OCTOPUS_EVENTS: GameEvent[] = [
     conditions: [
       { type: 'species', speciesIds: ['common-octopus'] },
       { type: 'sex', sex: 'female' },
-      { type: 'age_range', min: 8 },
+      { type: 'age_range', min: 12 },
+      { type: 'season', seasons: ['spring', 'summer'] },
       { type: 'no_flag', flag: 'mating-complete' },
     ],
     weight: 22,
@@ -1120,9 +1127,9 @@ export const COMMON_OCTOPUS_EVENTS: GameEvent[] = [
         revocable: false,
         style: 'default',
         deathChance: {
-          probability: 0.03,
+          probability: 0.09,
           cause: 'A nocturnal predator found you in the open.',
-          statModifiers: [{ stat: StatId.HEA, factor: -0.01 }],
+          statModifiers: [{ stat: StatId.HEA, factor: -0.0005 }],
         },
       },
       {
@@ -1222,15 +1229,17 @@ export const COMMON_OCTOPUS_EVENTS: GameEvent[] = [
         revocable: false,
         style: 'default',
         deathChance: {
-          probability: 0.04,
+          probability: 0.18,
           cause: 'The net caught you before you reached depth.',
-          statModifiers: [{ stat: StatId.HEA, factor: -0.02 }],
+          statModifiers: [{ stat: StatId.HEA, factor: -0.0005 }],
         },
       },
     ],
     conditions: [
       { type: 'species', speciesIds: ['common-octopus'] },
       { type: 'has_flag', flag: 'settled-on-reef' },
+      // Pots, traps and trammel nets keep octopuses of market size
+      { type: 'age_range', min: 6 },
     ],
     weight: 8,
     cooldown: 8,

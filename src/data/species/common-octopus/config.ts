@@ -50,11 +50,11 @@ export const COMMON_OCTOPUS_CONFIG: SpeciesConfig = {
   attentionBudget: 20,
 
   predationVulnerability: {
-    injuryProbIncrease: 0.10,
-    parasiteProbIncrease: 0.06,
+    injuryProbIncrease: 0.05,
+    parasiteProbIncrease: 0.03,
     underweightFactor: 0.008,
     underweightThreshold: 3.0,
-    deathChanceMin: 0.03,
+    deathChanceMin: 0.01,
     deathChanceMax: 0.88,
   },
 
@@ -113,13 +113,19 @@ export const COMMON_OCTOPUS_CONFIG: SpeciesConfig = {
 
   reproduction: {
     type: 'semelparous',
-    spawningMinAge: 8,
-    spawningSeasons: ['spring', 'summer'],
+    // Mature in the second spring (about a year old). Mating and egg-laying
+    // events carry the spring-summer season; no season allows the engine's
+    // random spawn, which would skip mating and the den.
+    spawningMinAge: 12,
+    spawningSeasons: [],
     baseEggCount: 200000,
     eggCountHeaFactor: 5000,
     eggCountWeightFactor: 20000,
-    eggSurvivalBase: 0.000001,  // ~1-2 survivors from ~800K eggs (real: ~1-2 per brood)
-    eggSurvivalWisFactor: 0.00000002,
+    // Offspring counted are those expected to survive to spawn themselves: about
+    // 2 per spawner from ~1M eggs counted here, i.e. ~0.0002% egg-to-adult
+    // survival; den quality (nest-quality flags) moves it from half to 1.5x.
+    eggSurvivalBase: 0.000001,
+    eggSurvivalWisFactor: 0.000000015,
     spawningMigrationFlag: 'den-search-begun',
     spawningGroundsFlag: 'brooding-den-found',
     spawningCompleteFlag: 'eggs-laid',
