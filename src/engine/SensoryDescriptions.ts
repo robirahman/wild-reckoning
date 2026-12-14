@@ -231,10 +231,16 @@ export function describeSurroundings(
     }
   }
 
-  // Directions
+  // Directions: two neighbouring places of the same kind get different
+  // wording, so the player can tell the options apart
+  const usedLabels = new Set<string>();
   const directions: SensoryDirection[] = adjacentNodes.map(node => {
     const labelPool = DIRECTION_LABELS[node.type] ?? DIRECTION_LABELS.plain;
-    const label = labelPool[rng.int(0, labelPool.length - 1)];
+    const fresh = labelPool.filter((l) => !usedLabels.has(l));
+    const pool = fresh.length > 0 ? fresh : labelPool;
+    let label = pool[rng.int(0, pool.length - 1)];
+    if (usedLabels.has(label)) label = `${label}, another way`;
+    usedLabels.add(label);
 
     const nodeMemory = worldMemory.nodeMemory[node.id];
     const danger = wisdom > 20 ? dangerCue(nodeMemory, wisdom) : undefined;
