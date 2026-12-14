@@ -53,10 +53,10 @@ export const ROAD_CROSSINGS: RoadCrossingFragment[] = [
   { timeOfDay: 'night', text: 'The road appears suddenly, a flat, pale strip cutting through the forest. Headlights sweep through the trees at irregular intervals, each pair a fast-moving predator with no scent and no sound until it is upon you.' },
   { timeOfDay: 'night', text: 'In the darkness, the road is marked only by the hiss of tires and the sweep of light. You stand at the edge, muscles coiled, waiting for a gap that may not come.' },
   { timeOfDay: 'day', text: 'The highway is a river of metal and noise. Cars, trucks, an eighteen-wheeler that shakes the ground as it passes. The gap between vehicles is your window, and it is closing fast.' },
-  { timeOfDay: 'day', text: 'Traffic streams past in both directions. The asphalt radiates heat and stinks of rubber and exhaust. Twenty meters of open ground stand between you and the forest on the other side.' },
+  { timeOfDay: 'day', text: 'Traffic streams past in both directions. The asphalt radiates heat and stinks of rubber and exhaust. A strip of open ground lies between you and the forest on the other side.' },
   { timeOfDay: 'any', text: 'The road lies ahead. Flat, exposed. The ground vibrates under your hooves when the metal shapes pass. The forest on the other side is where the pull leads.' },
   { timeOfDay: 'night', text: 'Rain hammers the asphalt, turning headlights into smeared halos that give no warning of speed or distance. The hiss of tires on wet pavement sounds like the whole road is breathing.' },
-  { timeOfDay: 'any', text: 'Fog sits heavy on the road, reducing the world to a gray wall twenty meters deep. You cannot see the vehicles, but you can feel them. The vibration in the ground, the pressure wave of displaced air arriving seconds before the metal does.' },
+  { timeOfDay: 'any', text: 'Fog sits heavy on the road, reducing the world to a gray wall a few strides deep. You cannot see the vehicles, but you can feel them. The vibration in the ground, the pressure wave of displaced air arriving seconds before the metal does.' },
   { timeOfDay: 'day', text: 'A cold rain slicks the highway, and the vehicles move faster than they should, throwing up curtains of spray. Visibility is poor for you and worse for the drivers. Timing a crossing in this is a matter of sound as much as sight.' },
 ];
 

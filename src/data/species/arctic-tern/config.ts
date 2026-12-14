@@ -85,6 +85,8 @@ export const ARCTIC_TERN_CONFIG: SpeciesConfig = {
   turnUnit: 'month',
   naturalHealingRate: 35,  // Must outpace 2 parasites at moderate (~15 HEA drain) + event damage
   attentionBudget: 18,
+  // Busy and quiet months: the Arctic breeding season and the two migrations
+  activityByMonth: { April: 'busy', June: 'busy', July: 'busy', September: 'busy' },
 
   weightUnit: 'g',
   weightDisplayMultiplier: 453.592,

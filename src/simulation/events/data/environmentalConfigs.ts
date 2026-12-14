@@ -1,7 +1,8 @@
+import type { EventCategory, Consequence, StatEffect } from '../../../types/events';
+import type { EmotionalTone } from '../../narrative/types';
 import type { SimulationContext, SimulationChoice } from '../types';
 import type { HarmEvent, HarmType } from '../../harm/types';
 import type { BodyZone } from '../../anatomy/types';
-import type { StatEffect } from '../../../types/events';
 import type { NarrativeEntity } from '../../narrative/types';
 import { StatId } from '../../../types/stats';
 import { resolveExposure } from '../../interactions/exposure';
@@ -60,7 +61,7 @@ export interface HarmTemplate {
 
 export interface EnvironmentalHazardConfig {
   id: string;
-  category: string;
+  category: EventCategory;
   tags: string[];
   calibrationCauseId?: string;
 
@@ -70,7 +71,7 @@ export interface EnvironmentalHazardConfig {
   /** Stat effects applied when event fires */
   statEffects: StatEffect[] | ((ctx: SimulationContext) => StatEffect[]);
   /** Consequences applied when event fires */
-  consequences?: any[] | ((ctx: SimulationContext) => any[]);
+  consequences?: Consequence[] | ((ctx: SimulationContext) => Consequence[]);
   /** Harm template (undefined = no base harm) */
   harmTemplate?: HarmTemplate | ((ctx: SimulationContext) => HarmTemplate);
 
@@ -81,7 +82,7 @@ export interface EnvironmentalHazardConfig {
     actionDetail: string;
     clinicalDetail: string;
     intensity: string;
-    emotionalTone: string;
+    emotionalTone: EmotionalTone;
   };
 
   /** Choice builder (undefined or empty = no choices) */
@@ -437,7 +438,7 @@ export const FOREST_FIRE_CONFIG: EnvironmentalHazardConfig = {
             ],
             consequences: [
               { type: 'add_calories' as const, amount: -200, source: 'fire escape' },
-              { type: 'set_flag' as const, flag: 'displaced-by-fire' as any },
+              { type: 'set_flag' as const, flag: 'displaced-by-fire' as const },
             ],
           };
         },
@@ -461,7 +462,7 @@ export const FOREST_FIRE_CONFIG: EnvironmentalHazardConfig = {
               ],
               consequences: [
                 { type: 'add_calories' as const, amount: -300, source: 'fire sprint' },
-                { type: 'set_flag' as const, flag: 'displaced-by-fire' as any },
+                { type: 'set_flag' as const, flag: 'displaced-by-fire' as const },
               ],
             };
           } else {
@@ -480,7 +481,7 @@ export const FOREST_FIRE_CONFIG: EnvironmentalHazardConfig = {
               ],
               consequences: [
                 { type: 'modify_weight' as const, amount: -5 },
-                { type: 'set_flag' as const, flag: 'displaced-by-fire' as any },
+                { type: 'set_flag' as const, flag: 'displaced-by-fire' as const },
               ],
             };
           }
@@ -995,9 +996,9 @@ export const DISPERSAL_NEW_RANGE_CONFIG: EnvironmentalHazardConfig = {
             { stat: StatId.WIS, amount: 5, label: '+WIS' },
           ],
           consequences: [
-            { type: 'remove_flag' as const, flag: 'dispersal-begun' as any },
-            { type: 'remove_flag' as const, flag: 'dispersal-pressure' as any },
-            { type: 'set_flag' as const, flag: 'territory-established' as any },
+            { type: 'remove_flag' as const, flag: 'dispersal-begun' as const },
+            { type: 'remove_flag' as const, flag: 'dispersal-pressure' as const },
+            { type: 'set_flag' as const, flag: 'territory-established' as const },
           ],
         };
       },

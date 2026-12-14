@@ -78,6 +78,8 @@ export const POISON_DART_FROG_CONFIG: SpeciesConfig = {
   turnUnit: 'week',
   naturalHealingRate: 15,  // Must outpace chytrid (~12 at moderate) + event damage
   attentionBudget: 14,
+  // Busy and quiet months: the rainy-season breeding; the dry season is quieter
+  activityByMonth: { February: 'quiet', March: 'quiet', June: 'busy', July: 'busy', August: 'busy', September: 'busy' },
 
   weightUnit: 'g',
   weightDisplayMultiplier: 453.592,

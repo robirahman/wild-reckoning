@@ -42,7 +42,7 @@ function matchBrowseEntry(
 export function createSeasonalBrowseTrigger(config: SeasonalBrowseConfig): SimulationTrigger {
   return {
     id: config.id,
-    category: config.category as any,
+    category: config.category,
     tags: config.tags,
 
     isPlausible(_ctx) {
@@ -89,8 +89,9 @@ export function createSeasonalBrowseTrigger(config: SeasonalBrowseConfig): Simul
           ? [{ type: 'add_calories' as const, amount: entry.bonusCalories, source: 'seasonal-browse' }]
           : [],
         narrativeText,
+        foodSource: entry.foodSource,
         narrativeContext: buildNarrativeContext({
-          eventCategory: config.category as any,
+          eventCategory: config.category,
           eventType: 'seasonal-browse',
           actions: [action(
             narrativeText,
@@ -111,10 +112,13 @@ export function createSeasonalBrowseTrigger(config: SeasonalBrowseConfig): Simul
 
 // ── Risky Foraging Factory ──
 
+/** The scenario each risky-foraging event resolved with, keyed by that turn's context */
+const chosenScenario = new WeakMap<object, number>();
+
 export function createRiskyForagingTrigger(config: RiskyForagingConfig): SimulationTrigger {
   return {
     id: config.id,
-    category: config.category as any,
+    category: config.category,
     tags: config.tags,
 
     isPlausible(ctx) {
@@ -139,16 +143,20 @@ export function createRiskyForagingTrigger(config: RiskyForagingConfig): Simulat
     },
 
     resolve(ctx) {
+      // One scenario per event: the text and the choices must describe the same place
       const scenarioIndex = ctx.rng.int(0, config.scenarios.length - 1);
+      chosenScenario.set(ctx, scenarioIndex);
       const scenario = config.scenarios[scenarioIndex](ctx);
       const env = buildEnvironment(ctx);
       const fragCtx = toFragmentContext(env);
 
-      // Use contextual narrative pool with scenario.narrativeText as fallback
-      const narrativeText =
-        RISKY_FORAGING_NARRATIVES.length > 0
-          ? pickContextualText(RISKY_FORAGING_NARRATIVES, fragCtx, ctx.rng)
-          : scenario.narrativeText;
+      // Text written for this scenario, matched to season and terrain where possible
+      const pool = RISKY_FORAGING_NARRATIVES.filter((f) =>
+        Array.isArray(f.scenario) ? f.scenario.includes(scenario.id) : f.scenario === scenario.id,
+      );
+      const narrativeText = pool.length > 0
+        ? pickContextualText(pool, fragCtx, ctx.rng)
+        : scenario.narrativeText;
 
       return {
         harmEvents: [],
@@ -156,7 +164,7 @@ export function createRiskyForagingTrigger(config: RiskyForagingConfig): Simulat
         consequences: [...scenario.consequences],
         narrativeText,
         narrativeContext: buildNarrativeContext({
-          eventCategory: config.category as any,
+          eventCategory: config.category,
           eventType: `risky-foraging-${scenario.id}`,
           actions: [action(
             narrativeText.substring(0, 200) + '...',
@@ -164,26 +172,28 @@ export function createRiskyForagingTrigger(config: RiskyForagingConfig): Simulat
             'medium',
           )],
           environment: env,
-          emotionalTone: scenario.emotionalTone as any,
+          emotionalTone: scenario.emotionalTone,
         }),
       };
     },
 
     getChoices(ctx) {
-      // Use the same random selection as resolve by seeding from the same state
-      const scenarioIndex = ctx.rng.int(0, config.scenarios.length - 1);
+      // The scenario resolve() chose for this event
+      const scenarioIndex = chosenScenario.get(ctx) ?? ctx.rng.int(0, config.scenarios.length - 1);
       const scenario = config.scenarios[scenarioIndex](ctx);
       return scenario.choices;
     },
   };
 }
 
+
+
 // ── Toxic Plant Factory ──
 
 export function createToxicPlantTrigger(config: ToxicPlantConfig): SimulationTrigger {
   return {
     id: config.id,
-    category: config.category as any,
+    category: config.category,
     tags: config.tags,
 
     isPlausible(ctx) {
@@ -232,16 +242,16 @@ export function createToxicPlantTrigger(config: ToxicPlantConfig): SimulationTri
         ],
         narrativeText,
         narrativeContext: buildNarrativeContext({
-          eventCategory: config.category as any,
+          eventCategory: config.category,
           eventType: 'toxic-plant',
           actions: [action(
             narrativeText.substring(0, 200) + '...',
             config.clinicalDetail,
             'high',
-            [config.targetZone as any],
+            config.targetZone === 'random' ? undefined : [config.targetZone],
           )],
           environment: env,
-          emotionalTone: config.emotionalTone as any,
+          emotionalTone: config.emotionalTone,
           sourceHarmEvents: [harmEvent],
         }),
       };

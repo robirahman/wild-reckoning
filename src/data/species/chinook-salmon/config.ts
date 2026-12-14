@@ -50,6 +50,8 @@ export const CHINOOK_SALMON_CONFIG: SpeciesConfig = {
   diseaseDeathChanceAtCritical: 0.025,  // Reduced: wild salmon more resistant than farmed
   naturalHealingRate: 8,  // Weekly turns; must outpace sea lice drain + event damage
   attentionBudget: 14,
+  // Busy and quiet months: the late-summer spawning run; deep, slow winter feeding
+  activityByMonth: { January: 'quiet', February: 'quiet', August: 'busy', September: 'busy', October: 'busy' },
 
   predationVulnerability: {
     injuryProbIncrease: 0.04,

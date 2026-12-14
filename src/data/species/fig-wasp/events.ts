@@ -8,9 +8,14 @@ export const FIG_WASP_EVENTS: GameEvent[] = [
 
   {
     id: 'figwasp-gall-feeding',
+    foodSource: 'Fig gall tissue',
     type: 'active',
     category: 'foraging',
     narrativeText: 'Nutritive tissue surrounds you on all sides. The gall wall is warm and close. You feed.',
+    narrativeVariants: [
+      'Soft fig flesh on every side of you. The gall walls press close and warm. You eat.',
+      'Warm, close, dark. Food in every direction. You chew into the wall of the gall.',
+    ],
     statEffects: [
       { stat: StatId.HOM, amount: -5, label: '-HOM' },
     ],
@@ -153,6 +158,10 @@ export const FIG_WASP_EVENTS: GameEvent[] = [
     type: 'passive',
     category: 'environmental',
     narrativeText: 'The fig is changing around you. The walls soften. The interior warms. Volatile compounds build in the cavity and seep through your gall wall.',
+    narrativeVariants: [
+      'Around you the fig is changing. Its walls go soft. The space inside warms, and a strong smell builds and seeps through the wall of your gall.',
+      'The walls of the fig soften. Heat rises inside it. Smells thicken in the dark around you and soak through your gall.',
+    ],
     statEffects: [
       { stat: StatId.NOV, amount: 4, label: '+NOV' },
       { stat: StatId.ADV, amount: -3, label: '-ADV' },
@@ -513,7 +522,7 @@ export const FIG_WASP_EVENTS: GameEvent[] = [
     id: 'figwasp-wind-dispersal',
     type: 'active',
     category: 'environmental',
-    narrativeText: 'A gust catches you. At two millimeters, you are at the mercy of air currents. The wind carries you away from your natal tree. Where it takes you, you cannot determine.',
+    narrativeText: 'A gust catches you. You are so small the air does what it likes with you. The wind carries you away from the tree you hatched in, to wherever it is going.',
     statEffects: [
       { stat: StatId.CLI, amount: 5, label: '+CLI' },
       { stat: StatId.NOV, amount: 4, label: '+NOV' },
@@ -641,7 +650,7 @@ export const FIG_WASP_EVENTS: GameEvent[] = [
     id: 'figwasp-bird-predation',
     type: 'passive',
     category: 'predator',
-    narrativeText: 'A small bird darts between branches near a fig tree, snatching insects from the air. You are flying through its territory. At two millimeters, you are barely a mouthful.',
+    narrativeText: 'A small bird darts between branches near a fig tree, snatching insects from the air. You are flying through the air it hunts. To it, you are a speck.',
     statEffects: [
       { stat: StatId.TRA, amount: 3, label: '+TRA' },
     ],
@@ -951,6 +960,10 @@ export const FIG_WASP_EVENTS: GameEvent[] = [
     type: 'passive',
     category: 'environmental',
     narrativeText: 'Wind tears at the fig tree. Ripe figs rip from branches and split on the ground below. The tree groans and sways.',
+    narrativeVariants: [
+      'The wind is huge. The whole tree heaves and groans. Ripe figs tear loose and burst on the ground below.',
+      'A roaring wind shakes the fig tree. Branches lash. All around you, ripe figs rip free and fall and split.',
+    ],
     statEffects: [
       { stat: StatId.CLI, amount: 8, label: '+CLI' },
       { stat: StatId.TRA, amount: 5, label: '+TRA' },

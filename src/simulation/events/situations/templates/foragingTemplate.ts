@@ -26,6 +26,9 @@ interface ForagingEntry {
 // Build entries from existing factory-created triggers
 const browseTrigger = createSeasonalBrowseTrigger(SEASONAL_BROWSE_CONFIG);
 const riskyTrigger = createRiskyForagingTrigger(RISKY_FORAGING_CONFIG);
+
+/** The trigger each foraging event resolved with, keyed by that turn's context */
+const chosenEntry = new WeakMap<object, { getChoices(ctx: SimulationContext): SimulationChoice[] }>();
 const toxicTrigger = createToxicPlantTrigger(TOXIC_PLANT_CONFIG);
 
 const FORAGING_ENTRIES: ForagingEntry[] = [
@@ -100,6 +103,8 @@ export const foragingTemplate: InteractionTemplate = {
 
     const weights = entries.map(e => e.weight);
     const idx = ctx.rng.weightedSelect(weights);
+    // The choices must come from the same trigger as the text
+    chosenEntry.set(ctx, entries[idx].entry);
     const outcome = entries[idx].entry.resolve(ctx);
 
     // Layer situation hooks into narrative
@@ -111,9 +116,11 @@ export const foragingTemplate: InteractionTemplate = {
   },
 
   getChoices(ctx, situations) {
+    const chosen = chosenEntry.get(ctx);
+    if (chosen) return chosen.getChoices(ctx);
+
     const entries = findMatchingEntries(ctx, situations);
     if (entries.length === 0) return [];
-
     entries.sort((a, b) => b.weight - a.weight);
     return entries[0].entry.getChoices(ctx);
   },

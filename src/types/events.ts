@@ -72,7 +72,8 @@ export type Consequence =
   | { type: 'modify_weight'; amount: number }
   | { type: 'modify_age'; amount: number }
   | { type: 'modify_nutrients'; nutrient: 'minerals' | 'vitamins'; amount: number }
-  | { type: 'death'; cause: string }
+  /** `rolled`: the chance of this death was already rolled (a choice's deathChance), so it applies as is */
+  | { type: 'death'; cause: string; rolled?: boolean }
   | { type: 'trigger_event'; eventId: string }
   | { type: 'start_pregnancy'; offspringCount: number }
   | { type: 'sire_offspring'; offspringCount: number }
@@ -117,6 +118,15 @@ export interface DeathChance {
   probability: number;
   cause: string;
   statModifiers?: { stat: StatId; factor: number }[];
+  /**
+   * How the animal's surroundings change the risk: the probability is
+   * multiplied by `open` with no cover and by `dense` in the thickest cover,
+   * in proportion between. Lets the right choice depend on where you are
+   * (freezing works in thick brush; in the open, it doesn't).
+   */
+  cover?: { open: number; dense: number };
+  /** Multiply the risk when the animal carries a flag: experience it earned, or a refuge it chose earlier. */
+  flagMultipliers?: { flag: GameFlag; multiplier: number }[];
   /** If present, show escape choices instead of pure RNG */
   escapeOptions?: EscapeOption[];
 }
@@ -140,6 +150,18 @@ export interface GameEvent {
   type: EventType;
   category: EventCategory;
   narrativeText: string; // Supports {{template.variables}}
+  /**
+   * Alternative wordings of narrativeText for events that recur. One of
+   * narrativeText or these is picked at random each time the event fires,
+   * so a common event doesn't read the same way every time.
+   */
+  narrativeVariants?: string[];
+  /**
+   * What the animal ate, in the animal's terms ("Acorns", "Cedar browse").
+   * Only events with a foodSource count toward the death screen's top food
+   * source; never derive this label from the event id.
+   */
+  foodSource?: string;
   image?: string;
   statEffects: StatEffect[];
   consequences?: Consequence[];

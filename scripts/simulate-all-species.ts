@@ -19,7 +19,7 @@
 }
 
 import { GameAPI } from '../src/api/GameAPI';
-import { getSpeciesBundle, getAllSpeciesIds } from '../src/data/species';
+import { getAllSpeciesIds } from '../src/data/species';
 
 // ── Real-world reference data ────────────────────────────────────────────────
 
@@ -265,7 +265,7 @@ function runOne(
     let turnInfo;
     try {
       turnInfo = game.generateTurn();
-    } catch (e: any) {
+    } catch {
       break;
     }
 
@@ -297,7 +297,7 @@ function runOne(
       break;
     }
 
-    try { (game as any)._store.setState({ showingResults: false, turnResult: null }); } catch {}
+    try { (game as any)._store.setState({ showingResults: false, turnResult: null }); } catch { /* not every turn has results to dismiss */ }
   }
 
   // Extract reproduction data
@@ -358,15 +358,6 @@ const median = (arr: number[]) => {
   const mid = Math.floor(sorted.length / 2);
   return sorted.length % 2 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
 };
-
-function turnsToDuration(turns: number, turnUnit: string): string {
-  switch (turnUnit) {
-    case 'day': return `${(turns / 365).toFixed(2)}yr (${turns}d)`;
-    case 'week': return `${(turns / 52).toFixed(1)}yr (${turns}w)`;
-    case 'month': return `${(turns / 12).toFixed(1)}yr (${turns}mo)`;
-    default: return `${turns} turns`;
-  }
-}
 
 function normalizeCause(cause: string): string {
   const c = cause.toLowerCase();
@@ -444,9 +435,9 @@ for (const speciesId of allSpecies) {
     const sex = ref.sexOptions[i % ref.sexOptions.length];
     try {
       results.push(runOne(speciesId, ref, seed, sex));
-    } catch (e: any) {
+    } catch (e) {
       // Log but continue
-      if (i < 3) process.stderr.write(` [seed ${seed} error: ${e.message.slice(0, 50)}]`);
+      if (i < 3) process.stderr.write(` [seed ${seed} error: ${(e as Error).message.slice(0, 50)}]`);
     }
   }
   console.log(` ${results.length} completed`);
@@ -567,7 +558,6 @@ for (const s of speciesSummaries) {
 console.log('\n\nOVER-REPRESENTED CAUSES OF DEATH (flagged):');
 console.log('-'.repeat(80));
 for (const s of speciesSummaries) {
-  const ref = SPECIES_REF[s.id];
   for (const [cause, count] of s.topDeathCauses) {
     const pct = count / s.n * 100;
     if (pct >= 20) {

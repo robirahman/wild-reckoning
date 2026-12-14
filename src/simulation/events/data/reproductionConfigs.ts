@@ -107,10 +107,10 @@ export const FAWN_BIRTH_CONFIG: ReproductionTriggerConfig = {
         { stat: StatId.WIS, amount: 5, label: '+WIS' },
       ],
       consequences: [
-        { type: 'set_flag', flag: 'has-fawns' as any },
+        { type: 'set_flag', flag: 'has-fawns' as const },
         { type: 'modify_weight', amount: -4 },
         // Low BCS fawn is fragile (potential future event triggers on this)
-        ...(bcs <= 1 ? [{ type: 'set_flag' as any, flag: 'fawn-fragile' as any }] : []),
+        ...(bcs <= 1 ? [{ type: 'set_flag' as const, flag: 'fawn-fragile' as const }] : []),
       ],
       narrativeText: `The contractions start at dawn, deep and rhythmic. You crouch in the densest cover you can find. ${viableNarrative} ${coverNarrative} You eat the afterbirth. The smell would draw predators. Then you move away from the birth site. You will return to nurse.`,
       narrativeContext: buildNarrativeContext({
@@ -118,7 +118,8 @@ export const FAWN_BIRTH_CONFIG: ReproductionTriggerConfig = {
         eventType: 'fawn-birth',
         entities: [conspecificEntity(
           bcs >= 3 ? 'two damp, trembling fawns with spotted coats' : 'a single small fawn struggling to stand',
-          bcs >= 3 ? 'viable twin fawns' : bcs >= 2 ? 'single viable fawn' : 'single fragile fawn (low viability)',
+          bcs >= 3 ? 'twin fawns, both viable' : bcs >= 2 ? 'a single viable fawn' : 'a single fragile fawn, poor viability',
+          'touch',
         )],
         actions: [action(
           `${viableNarrative} ${coverNarrative}`,
@@ -251,7 +252,7 @@ export const FAWN_DEFENSE_CONFIG: ReproductionTriggerConfig = {
               ],
               consequences: [
                 ...(fight.caloriesCost > 0 ? [{ type: 'add_calories' as const, amount: -fight.caloriesCost, source: 'fawn defense' }] : []),
-                ...(fawnLost ? [{ type: 'remove_flag' as const, flag: 'has-fawns' as any }] : []),
+                ...(fawnLost ? [{ type: 'remove_flag' as const, flag: 'has-fawns' as const }] : []),
               ],
               footnote: fawnLost ? '(Fawn lost to predator)' : '(Predator retreated, fawn survives)',
             };
@@ -316,7 +317,7 @@ export const FAWN_DEFENSE_CONFIG: ReproductionTriggerConfig = {
                   { stat: StatId.HOM, amount: 10, duration: 4, label: '+HOM' },
                 ],
                 consequences: [
-                  ...(fawnLost ? [{ type: 'remove_flag' as const, flag: 'has-fawns' as any }] : []),
+                  ...(fawnLost ? [{ type: 'remove_flag' as const, flag: 'has-fawns' as const }] : []),
                 ],
                 footnote: fawnLost ? '(Fawn lost to predator)' : '(Fawn stayed hidden)',
               };
@@ -418,7 +419,7 @@ export const RUT_DISPLAY_CONFIG: ReproductionTriggerConfig = {
                 ],
             consequences: [
               { type: 'add_calories' as const, amount: -caloriesCost, source: 'mating chase' },
-              ...(mated ? [{ type: 'set_flag' as any, flag: 'mated-this-season' as any }] : []),
+              ...(mated ? [{ type: 'set_flag' as const, flag: 'mated-this-season' as const }] : []),
             ],
             footnote: mated ? '(Mating successful)' : '(Doe rejected pursuit)',
           };

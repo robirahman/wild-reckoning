@@ -22,6 +22,8 @@ import type { WorldMemory } from '../simulation/memory/types';
 import type { NPCBehaviorState } from '../simulation/npc/types';
 import { calibrate } from '../simulation/calibration/calibrator';
 import { DEER_MORTALITY } from '../simulation/calibration/data/deer';
+import { eventHasChoices, noveltyFactor } from './EventBudget';
+import type { TurnBudget, ScheduledEvents } from './EventBudget';
 
 export interface GenerationContext {
   animal: AnimalState;
@@ -43,6 +45,10 @@ export interface GenerationContext {
   calibratedRates?: CalibratedRates;
   worldMemory?: WorldMemory;
   npcBehaviorStates?: Record<string, NPCBehaviorState>;
+  /** This turn's event budget, with what storylines already scheduled. Without it, the old 1–3 active + 0–2 passive draw is used. */
+  budget?: TurnBudget & { scheduled: ScheduledEvents };
+  /** How often each event fired recently (see EventBudget.recentEventCounts). */
+  recentEvents?: Record<string, number>;
 }
 
 // ── Calibration cache ──
@@ -318,6 +324,7 @@ export function generateEvents(ctx: GenerationContext): ResolvedEvent[] {
       fastForward: ctx.fastForward,
       worldMemory: ctx.worldMemory,
       npcBehaviorStates: ctx.npcBehaviorStates,
+      recentEvents: ctx.recentEvents,
     };
 
     simEvents = generateSimulationEvents(simCtx);
@@ -341,6 +348,10 @@ export function generateEvents(ctx: GenerationContext): ResolvedEvent[] {
     // Check conditions
     return meetsConditions(event, ctx);
   });
+
+  if (ctx.budget) {
+    return [...simEvents, ...selectWithinBudget(eligible, simEvents, ctx, ctx.budget)];
+  }
 
   // Separate active and passive events
   const activePool = eligible.filter((e) => e.type === 'active');
@@ -406,6 +417,76 @@ export function generateEvents(ctx: GenerationContext): ResolvedEvent[] {
 }
 
 /**
+ * Pick this turn's regular events to fill the budget left after storylines
+ * and simulation events: choices first (up to the target, never past the
+ * cap), then passive developments, then things that simply happen. If a pool
+ * runs dry the others make up the numbers, and a turn is never left empty
+ * when anything at all could happen.
+ */
+function selectWithinBudget(
+  eligible: GameEvent[],
+  simEvents: ResolvedEvent[],
+  ctx: GenerationContext,
+  budget: TurnBudget & { scheduled: ScheduledEvents },
+): ResolvedEvent[] {
+  const predatorFactor = DIFFICULTY_PRESETS[ctx.difficulty ?? 'normal'].predatorEncounterFactor;
+  const weightOf = (e: GameEvent): number => {
+    let w = e.type === 'active'
+      ? e.weight * behaviorMultiplier(e, ctx.behavior) * contextMultiplier(e, ctx)
+      : e.weight * contextMultiplier(e, ctx);
+    if (e.type === 'active' && (e.tags.includes('predator') || e.tags.includes('danger'))) {
+      w *= predatorFactor;
+    }
+    return w * noveltyFactor(e, ctx.recentEvents);
+  };
+
+  const picked: GameEvent[] = [];
+  const pickedIds = new Set<string>();
+  const take = (pool: GameEvent[], count: number): number => {
+    const weights = pool.map(weightOf);
+    let taken = 0;
+    while (taken < count) {
+      const remaining = weights.map((w, i) => (pickedIds.has(pool[i].id) ? 0 : w));
+      if (remaining.reduce((a, b) => a + b, 0) <= 0) break;
+      const event = pool[ctx.rng.weightedSelect(remaining)];
+      picked.push(event);
+      pickedIds.add(event.id);
+      taken++;
+    }
+    return taken;
+  };
+
+  const simChoices = simEvents.filter((e) => eventHasChoices(e.definition)).length;
+  const usedChoices = budget.scheduled.choices + simChoices;
+  let choiceRoom = Math.max(0, budget.maxChoices - usedChoices);
+  const wantChoices = Math.min(choiceRoom, Math.max(0, budget.targetChoices - usedChoices));
+  let slots = Math.max(0, budget.total - budget.scheduled.total - simEvents.length);
+
+  const choicePool = eligible.filter((e) => eventHasChoices(e));
+  const passivePool = eligible.filter((e) => e.type === 'passive');
+  const plainPool = eligible.filter((e) => e.type === 'active' && !eventHasChoices(e));
+
+  const choicesTaken = take(choicePool, Math.min(wantChoices, slots));
+  slots -= choicesTaken;
+  choiceRoom -= choicesTaken;
+  slots -= take(passivePool, Math.min(budget.targetPassive, slots));
+  slots -= take(plainPool, slots);
+  // A pool ran dry: let the others make up the numbers, within the choice cap
+  if (slots > 0) slots -= take(passivePool, slots);
+  if (slots > 0 && choiceRoom > 0) slots -= take(choicePool, Math.min(slots, choiceRoom));
+
+  // Never an empty turn when something could happen: allow a recent passive event again
+  if (picked.length + simEvents.length + budget.scheduled.total === 0) {
+    const simMode = isSimulationMode(ctx.config);
+    take(ctx.events.filter((e) => e.type === 'passive' && !(simMode && e.simulated) && meetsConditions(e, ctx)), 1);
+  }
+
+  // Decisions first, then what simply happens, then passive developments
+  const order = (e: GameEvent) => (eventHasChoices(e) ? 0 : e.type === 'active' ? 1 : 2);
+  return [...picked].sort((a, b) => order(a) - order(b)).map((e) => resolveEvent(e, ctx));
+}
+
+/**
  * Resolve template variables in every player-visible text field of a set of
  * choices: labels, descriptions, result text, death causes and escape options.
  */
@@ -431,8 +512,16 @@ export function resolveChoiceText(
 }
 
 /** Resolve a single event: fill templates, trigger sub-events */
+/** Pick the event's text, or one of its variants. Draws from the RNG only when variants exist. */
+export function pickNarrative(event: GameEvent, rng: { int(min: number, max: number): number }): string {
+  const variants = event.narrativeVariants;
+  if (!variants || variants.length === 0) return event.narrativeText;
+  const i = rng.int(0, variants.length);
+  return i === 0 ? event.narrativeText : variants[i - 1];
+}
+
 function resolveEvent(event: GameEvent, ctx: GenerationContext): ResolvedEvent {
-  const resolvedNarrative = resolveTemplate(event.narrativeText, ctx);
+  const resolvedNarrative = resolveTemplate(pickNarrative(event, ctx.rng), ctx);
   const choices = resolveChoiceText(event.choices, (text) => resolveTemplate(text, ctx));
 
   // Evaluate sub-event triggers
@@ -454,7 +543,7 @@ function resolveEvent(event: GameEvent, ctx: GenerationContext): ResolvedEvent {
   }
 
   // Pick an illustration if the event doesn't already have one
-  const image = event.image ?? pickIllustration(event, ctx.rng);
+  const image = event.image ?? pickIllustration(event, ctx.config.id);
 
   return {
     definition: { ...event, choices, ...(image ? { image } : {}) },

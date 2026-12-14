@@ -1,5 +1,6 @@
 import { StatEffect } from './StatEffect';
 import { EventChoice } from './EventChoice';
+import { artUrl } from '../../data/artManifest';
 import styles from '../../styles/events.module.css';
 
 interface EventCardProps {
@@ -43,7 +44,7 @@ export function EventCard({
       <div className={styles.eventBody}>
         <div className={styles.narrativeRow}>
           {image && (
-            <img src={image} alt="" className={styles.eventImage} />
+            <img src={artUrl(image)} alt="" className={styles.eventImage} />
           )}
           <p className={styles.narrative}>
             {narrative}

@@ -3,7 +3,7 @@
 /// <reference types="vite-plugin-pwa/client" />
 import { GameAPI } from './api/GameAPI';
 import { createGameStore } from './store/gameStore';
-import { serializeState, deserializeState } from './store/persistence';
+import { serializeState, deserializeState, type SerializedState } from './store/persistence';
 
 const DB_NAME = 'wild-reckoning-api';
 const STORE_NAME = 'game-state';
@@ -22,7 +22,7 @@ async function openDB() {
 }
 
 /** Save state to DB */
-async function saveState(state: any) {
+async function saveState(state: SerializedState) {
   const db = await openDB();
   return new Promise<void>((resolve, reject) => {
     const tx = db.transaction(STORE_NAME, 'readwrite');
@@ -35,7 +35,7 @@ async function saveState(state: any) {
 /** Load state from DB */
 async function loadState() {
   const db = await openDB();
-  return new Promise<any>((resolve, reject) => {
+  return new Promise<SerializedState | undefined>((resolve, reject) => {
     const tx = db.transaction(STORE_NAME, 'readonly');
     const request = tx.objectStore(STORE_NAME).get(STATE_KEY);
     request.onsuccess = () => resolve(request.result);
@@ -44,7 +44,7 @@ async function loadState() {
 }
 
 /** Helper to run GameAPI with persisted state */
-async function runWithAPI(fn: (api: GameAPI) => any) {
+async function runWithAPI(fn: (api: GameAPI) => Response | Promise<Response>) {
   const saved = await loadState();
   const initialState = saved ? deserializeState(saved) : {};
   const store = createGameStore(initialState);
@@ -133,12 +133,12 @@ async function handleApiRequest(request: Request, url: URL): Promise<Response> {
       default:
         return errorResponse('Not Found', 404);
     }
-  } catch (err: any) {
-    return errorResponse(err.message, 400);
+  } catch (err) {
+    return errorResponse(err instanceof Error ? err.message : String(err), 400);
   }
 }
 
-function jsonResponse(data: any) {
+function jsonResponse(data: unknown) {
   return new Response(JSON.stringify(data), {
     headers: { 'Content-Type': 'application/json' }
   });

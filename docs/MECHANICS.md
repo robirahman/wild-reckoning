@@ -6,26 +6,30 @@ This document describes the full game mechanics and their biological justificati
 
 ## 1. Overview
 
-Wild Reckoning simulates the life of a wild animal. Ten species are currently playable:
-- **White-Tailed Deer** (*Odocoileus virginianus*) — Iteroparous, Northern Minnesota
-- **African Elephant** (*Loxodonta africana*) — Iteroparous, East African Savanna
-- **Chinook Salmon** (*Oncorhynchus tshawytscha*) — Semelparous, Pacific Northwest
-- **Green Sea Turtle** (*Chelonia mydas*) — Iteroparous, Caribbean Sea
-- **Polar Bear** (*Ursus maritimus*) — Iteroparous, Arctic Circle
-- **Monarch Butterfly** (*Danaus plexippus*) — Multigenerational Lineage, North America
-- **Fig Wasp** (*Agaonidae*) — Semelparous, Tropical Rainforest
-- **Honeybee Worker** (*Apis mellifera*) — Eusocial, Temperate Meadow
-- **Common Octopus** (*Octopus vulgaris*) — Semelparous, Mediterranean Sea
-- **Arctic Tern** (*Sterna paradisaea*) — Migratory, Pole-to-Pole
+Wild Reckoning simulates the life of a wild animal. Twelve wild species are playable, four from the start and the rest unlocked by completing a life as a related species (`src/data/speciesUnlocks.ts`):
+- **White-tailed Deer** (*Odocoileus virginianus*): iteroparous, Northern Minnesota (starter)
+- **Gray Wolf** (*Canis lupus*): iteroparous, Northern Minnesota (starter)
+- **Chinook Salmon** (*Oncorhynchus tshawytscha*): semelparous, Pacific Northwest (starter)
+- **Honeybee Worker** (*Apis mellifera*): eusocial worker, Midwest prairie apiary (starter)
+- **African Elephant** (*Loxodonta africana*): iteroparous, East African savanna
+- **Polar Bear** (*Ursus maritimus*): iteroparous, Western Hudson Bay
+- **Arctic Tern** (*Sterna paradisaea*): iteroparous, pole-to-pole migrant
+- **Green Sea Turtle** (*Chelonia mydas*): iteroparous, Caribbean Sea
+- **Common Octopus** (*Octopus vulgaris*): semelparous, Mediterranean reef
+- **Monarch Butterfly** (*Danaus plexippus*): one breeding season per generation, North America
+- **Fig Pollinator Wasp** (*Pegoscapus mexicanus*): semelparous, Florida tropical hammock
+- **Strawberry Poison Dart Frog** (*Oophaga pumilio*): iteroparous, Costa Rican rainforest
+
+Farm Animal Mode adds a chicken and a pig in intensive confinement.
 
 The game is turn-based, with each turn representing one week (adjustable by species). The player makes behavioral decisions and responds to events while the game simulates physiology, parasitology, weather, reproduction, predation, and ecosystem dynamics.
 
 ### Score and Genetic Fitness
 
-The game ends when the animal dies. The player's score is their **inclusive genetic fitness**:
-- **Iteroparous species** (deer, elephant, turtle, etc.): Number of offspring that survive to reproductive age.
-- **Semelparous species** (salmon, octopus, wasp): Estimated surviving adults from eggs spawned.
-- **Lineage species** (monarch): Total generations completed and cumulative fitness.
+The game ends when the animal dies. The player's score is their reproductive success, graded A to F (§9):
+- **Iteroparous species** (deer, wolf, elephant, turtle, etc.): offspring that survive to adulthood. Weaned young that outlive their parent still count if they reach adulthood.
+- **Semelparous species** (salmon, octopus, wasp): estimated surviving adults from the eggs spawned.
+- An animal that dies before breeding age without reproducing gets no grade.
 
 ### Core Systems
 
@@ -35,7 +39,7 @@ The game ends when the animal dies. The player's score is their **inclusive gene
 - **Ecosystem Web:** Predator-prey populations fluctuate based on environmental pressure and player actions.
 - **Social System:** Hierarchy (alpha/beta/omega) and eusocial (hive) dynamics.
 
-**Time scale:** Default 1 turn = 1 week. Some species use 1 turn = 1 day (wasp, bee). Age increments monthly.
+**Time scale:** Default 1 turn = 1 week. Long-lived species (elephant, polar bear, turtle, tern) use 1 turn = 1 month. Short-lived insects and the farm animals use 6-hour turns, four per day, in 28-day months. Ages are in months: weekly and monthly species age a month at a time, and 6-hour species age a day at a time (1/28 month at each dawn), so a honeybee's age-gated jobs (nursing, comb building, guarding, foraging from about day 21) arrive on schedule.
 
 ---
 
@@ -219,12 +223,12 @@ Internal values are 0–100. Players see qualitative labels:
 
 | Range | Label |
 |-------|-------|
-| 0–15 | Low |
-| 16–30 | - Medium |
-| 31–50 | Medium |
-| 51–70 | + Medium |
-| 71–85 | High |
-| 86–100 | + High |
+| 0–15 | Very low |
+| 16–30 | Low |
+| 31–50 | Moderate |
+| 51–70 | High |
+| 71–85 | Very high |
+| 86–100 | Extreme |
 
 ### Stat Modifiers
 
@@ -236,7 +240,13 @@ Stats are modified by stackable modifiers from multiple sources:
 
 Modifiers are ticked (decremented) each turn in `advanceTurn`. Expired modifiers are removed.
 
-### Initial Stat Bases
+### Wisdom Gains
+
+Wisdom has diminishing returns: each gain is scaled by `1 - WIS/100` and rounded (`turnSlice.applyStatEffects`), so a young animal learns a lot from its first scares and an old one little from the hundredth. Losses are not scaled.
+
+`STAT_IN_PLAY` in `src/types/stats.ts` lists, for each stat, every place the engine reads it; the stats panel shows the same lines to players. HOM is read almost nowhere (see docs/TODO.md).
+
+### Initial Stat Bases (white-tailed deer; each species sets its own `baseStats`)
 
 | Stat | Base | Notes |
 |------|------|-------|
@@ -271,14 +281,26 @@ Six behavioral sliders (1–5 scale) influence which events are more likely to o
 
 ## 5. Event System
 
-### Event Selection
+### Turn Pacing
 
-Each turn generates **1–3 active events** and **0–2 passive events**.
+How many events a turn brings comes from a budget (`src/engine/EventBudget.ts`) set by how busy the month is for the species. Each species config can mark months `quiet` or `busy` in `activityByMonth`; other months are `normal`. The deer, for example, is busy in May and June (fawning) and October and November (the rut).
+
+| Month | Events per turn | Of which ask for a choice |
+|-------|-----------------|---------------------------|
+| Quiet | 2 (60%) or 3 (40%) | 1 |
+| Normal | 2 (25%), 3 (50%) or 4 (25%) | 1 (55%) or 2 (45%) |
+| Busy | 3 or 4 (50% each) | 1 (35%) or 2 (65%) |
+
+Passive events take 0, 1 or 2 of the remaining slots (30/50/20%), never all of them. The first turn of a life has two events, one with a choice. Storyline steps due that turn count against the budget. The generator fills choice slots first, then passive ones, then the rest, and never leaves a turn empty. A turn never has more than two choice events.
+
+### Event Selection
 
 1. Filter all events by **conditions** (season, sex, age, flags, stats, parasites, injuries, weight, region, movement type)
 2. Filter by **cooldown** (each event has a minimum turns-between-fires)
-3. Compute **weight** for each eligible event: `base_weight × behaviorMultiplier × contextMultiplier`
-4. Select via **weighted random** sampling without replacement
+3. Compute **weight** for each eligible event: `base_weight × behaviorMultiplier × contextMultiplier × novelty`
+4. Select via **weighted random** sampling without replacement, within the turn's budget
+
+**Novelty:** an event seen recently is less likely to come back. Its weight is multiplied by `1 / (1 + 0.5 × times seen)` within a window of 26 turns for weekly species, 12 for monthly ones and 20 for 6-hour turns. Reproduction, milestone and migration events are exempt, because they follow the calendar. Simulated events count by their template, so two wolf encounters with different turn-stamped ids still count as repeats.
 
 ### Context Multipliers
 
@@ -445,10 +467,29 @@ Body parts: front left/right ulna, hind left/right tibia.
 
 ### Healing Mechanics
 
-- Injuries have a `turnsRemaining` counter
-- Resting injuries decrement by 1 per turn; non-resting injuries do not heal
-- Non-resting injuries have a 10% chance per turn of **worsening** (severity +1, +4 turns added)
+- Injuries have a `turnsRemaining` counter, set from the severity's `baseHealingTime`
+- It falls by 1 per turn, or 2 for a resting injury (no event or choice sets resting yet)
+- A non-resting injury has a 10% chance per turn of **worsening** (severity +1, +4 turns added); the definitions' own `worseningChance` is not read
 - Healed injuries are removed and their stat modifiers cleared
+- What an injury does is mostly indirect: each one raises predator encounter and death chances, and fights and mating contests count them. The severity levels' `statEffects` are descriptive; the harm simulation applies its own pain, blood-loss and infection effects
+
+### Wounds from the Harm Simulation
+
+In simulation mode (the deer), attacks, falls and collisions are resolved on an anatomical body model (`src/simulation/harm`). The condition the worst-hit tissue ends up with becomes one of nine generic wounds (`genericInjuryDefinitions` in `src/data/injuries/index.ts`), each with four severities (healing time in weekly turns):
+
+| Condition | Injury | Minor | Moderate | Severe | Critical |
+|-----------|--------|-------|----------|--------|----------|
+| laceration | Laceration | 4 | 8 | 12 | 16 |
+| puncture | Puncture Wound | 4 | 8 | 12 | 16 |
+| hemorrhage | Bleeding Wound | 4 | 8 | 12 | 16 |
+| contusion | Deep Bruising | 2 | 4 | 6 | 8 |
+| burn | Burn | 4 | 8 | 14 | 20 |
+| frostbite | Frostbite | 3 | 6 | 12 | 18 |
+| sprain | Sprain | 2 | 4 | 6 | 8 |
+| dislocation | Dislocated Joint | 6 | 10 | 16 | 24 |
+| fracture | Broken Bone | 8 | 16 | 24 | 32 |
+
+A buck that loses a rut fight still gets an Antler Wound.
 
 ---
 
@@ -461,6 +502,8 @@ White-tailed deer are **polygynous** with a distinct breeding season (the **rut*
 Fawn survival rates in the wild are approximately 30–50% to age 1, varying by region, predator density, and winter severity (Verme 1977, Nelson & Mech 1986).
 
 ### Rut and Mating
+
+The deer runs in simulation mode, where the rut is a reproduction profile (`RUT_DISPLAY` in `src/simulation/events/situations/profiles/reproductionProfiles.ts`): a buck's chance to mate in a rut is 0.9 in his prime (30 to 78 months), 0.45 when young and 0.7 when old, halved below body condition 3 and ×1.15 at 4 or above. The event pathways below are the legacy ones, still used where simulation mode is off.
 
 **Season reset:** On the first turn of September each year, the `mated-this-season` and `rut-seen` flags are cleared, enabling new mating events for the upcoming rut.
 
@@ -480,20 +523,20 @@ Fawn survival rates in the wild are approximately 30–50% to age 1, varying by 
 
 Resolved in `TurnProcessor.resolveTurn()` when the `attempted-buck-challenge` flag is present.
 
-**Win probability formula:**
+**Win probability formula** (`computeBuckWinProbability`; the values come from each species' `maleCompetition` config):
 
 ```
-prob = 0.15                               (base: 15%)
-     + (HEA - 50) × 0.003                (HEA adjustment: ±0.3% per point from 50)
-     + max(0, (weight - 130) × 0.001)    (weight bonus: +0.1% per lb above 130)
-     + max(0, (30 - STR) × 0.002)        (low stress bonus: +0.2% per STR point below 30)
-     - injuryCount × 0.05                 (injury penalty: -5% each)
-     - parasiteCount × 0.03               (parasite penalty: -3% each)
+prob = baseWinProb
+     + HEA × heaFactor
+     + (weight - weightReferencePoint) × weightFactor
+     + max(0, lowStressThreshold - STR) × lowStressFactor   (a calm male's bonus)
+     - injuryCount × injuryPenalty
+     - parasiteCount × parasitePenalty
 
-Clamped to [2%, 45%]
+Clamped to [minWinProb, maxWinProb]
 ```
 
-**Design intent:** Males should lose most competitions. Even a peak-condition buck (HEA 80, weight 180, STR 10, no injuries or parasites) only has ~37% win probability. The 15% base ensures that even average bucks have a small chance.
+**Design intent:** Males should lose most competitions; even a buck in peak condition wins well under half of them.
 
 **Outcomes:**
 - **Win:** `sire_offspring` consequence → creates fawn records (immediately independent, `siredByPlayer: true`), sets `mated-this-season`
@@ -576,77 +619,87 @@ Clamped to [1%, 80%]
 
 **HEA factor:** Negative factor means higher HEA *reduces* death probability. E.g., with HEA = 70 and factor -0.003: adjustment = 70 × (-0.003) = -0.21, reducing probability by 21 percentage points.
 
+### Hunting Seasons and Cover (white-tailed deer)
+
+Minnesota's deer seasons shape the deer's autumn, and the player's choices change the odds:
+
+- **Archery (September to December):** `deer-bow-season`. Feeding on regardless is a danger choice: a 5% death chance (×1.4 in open cover, ×0.5 in dense cover, ×0.8 with experience) for +3 lb; circling downwind costs 1 lb.
+- **Preparing (October):** `deer-gun-season-approach`. Retreating to the swamp sets `gun-season-refuge` and costs 4 lb; staying on the oak ridges sets `gun-season-exposed` and gains 5 lb.
+- **Firearms (November):** the `hunter` predator profile is present all month. Refuge makes an encounter 0.45 times as likely and exposure 1.6 times; having survived a season before (`survived-gun-season`) makes encounters less deadly (×0.7). The choices' death chances run from open to dense cover: lie still 14% to 1.5%, run for thick cover 8% to 4% (and lameness), lie up until dark 3% to 0.8% (when available, −2 lb), keep feeding 18% to 9% (+3 lb).
+- **After (December):** `deer-gun-season-ends` sets `survived-gun-season` and clears the refuge and exposure flags.
+
+Cover density comes from the terrain of the map node the deer stands on (`currentCoverDensity` in `TurnProcessor`); event death chances can scale with it (`deathChance.cover`) and with flags (`deathChance.flagMultipliers`).
+
+Wolves hunt year-round. In winter, joining a yard makes wolf encounters 0.6 times as likely but the browse 20% scarcer; wintering alone (`wintering-alone`) makes them 1.4 times as likely.
+
 ### 2. Starvation
 
-Checked in `useGameEngine.checkDeathConditions()`:
-- **Death threshold:** weight < 40 lbs (species-specific; see config)
-- **Starvation debuffs:** Applied in `advanceTurn` when weight < 60: temporary HEA modifier of `-round(severity × 15)` where `severity = (60 - weight) / 25`
+Checked at the start of the end-of-turn death checks (`TurnPipeline.checkDeathConditions`):
+- **Death threshold:** the species' `weight.starvationDeath` floor, or, where the species sets `weight.starvationFraction` and a healthy adult weight, that fraction of the healthy weight for the animal's sex and age, whichever is higher (`starvationThreshold`). The deer starves below 40% of a healthy weight.
+- **Starvation debuff:** below the threshold plus the species' debuff margin (`starvationDebuffThreshold`), Health drops each turn in proportion to how far the animal is below it.
 
-### 3. Disease
+### 3. Health Failure
 
-For each active parasite at its **final (critical) stage**: species-specific death chance per turn (deer: 3%, elephant: 0.3%, salmon: 5%, turtle: 0.5%). See §1b for calibration rationale.
+At Health 0 the animal dies, and the cause is named from what drained it (`healthFailureCause`): starvation if it was below the debuff threshold, a parasite or an injury if that one source took at least 40% of the Health drain, otherwise exhaustion ("one hardship after another").
 
-### 4. Old Age
+### 4. Disease
 
-After 96 months (8 years) for deer; species-specific onset (elephant: 55yr, turtle: 60yr, bear: 20yr):
+For each parasite at its final (critical) stage, each turn: death chance = the parasite's `deathChanceAtCritical` (or the species' `diseaseDeathChanceAtCritical` when the parasite sets none) × (1 + IMM/100), × 0.25 for species with 6-hour turns. Some parasites set it to 0: deer ticks and winter ticks wear a deer down but do not kill it outright.
+
+### 5. Old Age
+
+After the species' `age.oldAgeOnsetMonths`, each turn:
 
 ```
-yearsOver8 = (age - 96) / 12
-deathChance = 0.02 × 1.5^yearsOver8
-Clamped to max 95%
+yearsOver = (age - oldAgeOnsetMonths) / 12
+deathChance = oldAgeBaseChance × oldAgeEscalation^yearsOver   (capped at maxOldAgeChance)
 ```
 
-| Age | Years Over 8 | Death Chance/Turn |
-|-----|-------------|-------------------|
-| 8 years | 0 | 2.0% |
-| 9 years | 1 | 3.0% |
-| 10 years | 2 | 4.5% |
-| 11 years | 3 | 6.8% |
-| 12 years | 4 | 10.1% |
-| 14 years | 6 | 22.8% |
-
-**Biological justification:** Wild white-tailed deer rarely exceed 10–12 years. Maximum documented lifespan is approximately 14 years, but predation, disease, and starvation claim most individuals far earlier. The escalating curve models senescence (Promislow 1991).
+**Biological justification:** Wild white-tailed deer rarely exceed 10 to 12 years; the maximum documented is about 14 to 20 years, but predation, disease and starvation claim most individuals far earlier. The escalating curve models senescence (Promislow 1991).
 
 ### Death Order of Evaluation
 
-1. Event-triggered death (check `animal.alive` flag set by death consequences)
-2. Starvation (weight < 35)
-3. Disease (parasites at critical stage)
-4. Old age (escalating after 96 months)
+1. A death already decided this turn (event choices, death rolls)
+2. Starvation (weight below the threshold)
+3. Health at 0 (cause named as above)
+4. Dehydration (species with a hydration model)
+5. Disease (parasites at their critical stage)
+6. Old age
+7. Semelparous species die after spawning
+
+### Death Categories
+
+For statistics, `categorizeDeathCause` (`src/engine/DeathCauses.ts`) sorts each cause of death into one of: hunting, predation, starvation, disease, injury, exhaustion, vehicle, fishing, drowning, exposure, pollution, conflict, old-age, after-spawning, slaughter, other. The calibration scripts and `GameAPI.getRunSummary()` report it.
 
 ---
 
 ## 9. Fitness Scoring
 
-### Inclusive Genetic Fitness
+### What Counts
 
-The game's scoring system is based on **inclusive genetic fitness** (Hamilton, 1964). The score equals the number of the player's offspring that survive to reproductive age (18 months / 72 turns).
+- **Iteroparous species:** offspring that reached adulthood (`matured`). Young still dependent on their mother die with her. Weaned young outlive their parent: when the parent dies, each independent, not-yet-mature offspring rolls its remaining survival with the same model (`resolveIndependentOffspring`), and those that would mature count.
+- **Semelparous species:** the estimated surviving adults from the eggs spawned.
+- **Fathers** count the offspring they sired. A father's young are born after the species' gestation and raised by their mother: they count up from minus the gestation, are weaned on her schedule, and go on with her if the father dies. The father is not told when they die or grow up.
+- **Young with their mother** only die with her or by infanticide, unless the species sets `dependentSurvival`, a per-turn survival while dependent (minus the young-age penalty). The polar bear uses it, since about half of cubs die before weaning, mostly in their mother's poor years.
+- **Breeding intervals.** Species that must rebuild their reserves before breeding again set `restTurnsAfterBirth`: the 'reproductive-rest' flag blocks breeding until that many turns after the last birth. Green sea turtles nest about every three years.
 
-This is the single most important measure of evolutionary success for any organism. An animal that lives to old age but produces no surviving offspring has fitness 0 — it has been eliminated from the gene pool.
+### Grades
 
-### Score Ratings
+`gradeForFitness` (`src/engine/LifeOutcome.ts`):
 
-| Score | Rating |
-|-------|--------|
-| 0 | No Surviving Offspring |
-| 1 | Below Average |
-| 2 | Average — Replacement Rate |
-| 3–4 | Above Average |
-| 5+ | Exceptional |
+| Grade | Iteroparous (offspring matured) | Semelparous (estimated survivors) |
+|-------|-------------------------------|----------------------------------|
+| F | 0 | 0 |
+| D | 1 | 1–2 |
+| C | 2 | 3–5 |
+| B | 3–4 | 6–12 |
+| A | 5+ | 13+ |
 
-**Why 2 = replacement rate:** In a sexually reproducing species, two parents produce offspring. For the population to remain stable, each individual must, on average, contribute 1 surviving offspring to the next generation's breeding pool. Since each offspring has two parents, the individual replacement rate is ~2 surviving offspring per parent (accounting for the fact that not all offspring will successfully breed). This is the fundamental demographic replacement rate for a diploid organism.
+An animal that dies before its species' breeding age without reproducing gets no grade ("You died before you were old enough to breed"). Honeybee workers are sterile and graded on the same scale for now; eusocial grading is an open design question.
 
-### Expected Outcomes
+### The Calibration Principle
 
-Most playthroughs will end with fitness 0 because:
-- The animal must survive to at least 18 months to be eligible for mating
-- Mating only occurs in autumn (October–November)
-- Female pregnancy lasts 28 turns, with birth in spring
-- Fawns require 20 turns of maternal care (if mother dies, they die)
-- Even after independence, each fawn has only ~34% chance of surviving to 18 months
-- Males must win a buck competition (max 45% probability) to sire offspring
-
-A female who mates in Year 2, survives through birth and fawn dependence, and lives long enough for her fawns to mature (~18 months after birth) will have played approximately 100+ turns of successful survival.
+Everything should be biologically realistic, and most lives ending in an F is realistic. In a stable population each offspring has two parents, so among animals that reach breeding age the mean number of young that themselves reach breeding age is about 2, for each sex. Across all lives the mean is 2 × the real share of animals that reach breeding age from the game's starting age, which is small for most species. Lifespans, causes of death and survival to adulthood are calibrated to field data for each species (docs/SPECIES.md, docs/SPECIES_AUDIT.md), not to a target grade.
 
 ---
 

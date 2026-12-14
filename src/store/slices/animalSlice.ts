@@ -1,3 +1,4 @@
+import { resolveIndependentOffspring } from '../../engine/ReproductionSystem';
 import type { GameSlice, AnimalSlice } from './types';
 import { DEFAULT_BEHAVIORAL_SETTINGS, DEFAULT_ATTENTION_BUDGET, behaviorPointsUsed, fitBehaviorToBudget } from '../../types/behavior';
 import { getScaling } from '../../engine/SpeciesScale';
@@ -96,6 +97,8 @@ export const createAnimalSlice: GameSlice<AnimalSlice> = (set, get) => {
 
         set({
           phase: 'evolving',
+          // This generation is over; keep how it ended with the animal too
+          animal: { ...state.animal, alive: false, causeOfDeath: cause },
           evolution: {
             ...state.evolution,
             availableChoices,
@@ -117,6 +120,8 @@ export const createAnimalSlice: GameSlice<AnimalSlice> = (set, get) => {
             return o;
           });
         }
+        // Weaned young go on alone; decide whether each reaches adulthood
+        updatedOffspring = resolveIndependentOffspring(updatedOffspring, config, state.time, state.rng);
 
         const causalChains = state.animal.bodyState
           ? buildCausalChains(state.worldMemory, state.animal.bodyState.conditionProgressions, cause)
@@ -216,7 +221,7 @@ export const createAnimalSlice: GameSlice<AnimalSlice> = (set, get) => {
         // the new matriarch hasn't confirmed them through enough drought cycles.
         // They upgrade to 'permanent' only after being revisited many times.
         const existing = updatedWorldMemory.waterKnowledge.knownSources[nodeId];
-        const wasMatriarchKilled = state.animal.flags.has('matriarch-killed' as any);
+        const wasMatriarchKilled = state.animal.flags.has('matriarch-killed');
         const reliability = existing?.reliability === 'permanent'
           ? 'permanent' as const
           : wasMatriarchKilled

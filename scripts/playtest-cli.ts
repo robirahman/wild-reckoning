@@ -5,16 +5,15 @@
 
 // Polyfill localStorage for Node
 (global as any).localStorage = {
-  getItem: (key: string) => null,
-  setItem: (key: string, value: string) => {},
-  removeItem: (key: string) => {},
+  getItem: (_key: string) => null,
+  setItem: (_key: string, _value: string) => {},
+  removeItem: (_key: string) => {},
   clear: () => {},
   length: 0,
-  key: (i: number) => null,
+  key: (_i: number) => null,
 };
 
 import { GameAPI } from '../src/api/GameAPI';
-import type { EventSummary, TurnResultSummary } from '../src/api/GameAPI';
 import * as fs from 'fs';
 import * as path from 'path';
 

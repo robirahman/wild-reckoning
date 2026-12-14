@@ -16,7 +16,7 @@ export const HUMAN_STORYLINES: StorylineDefinition[] = [
         id: 'development-1',
         delayMin: 0,
         delayMax: 0,
-        narrativeText: 'A low grinding sound carries from the edge of {{region.name}}. Trees crack and fall. A large yellow shape moves across the ground, scraping soil bare. The smell is diesel and dirt.',
+        narrativeText: 'A low grinding sound carries from the edge of the ground you know. Trees crack and fall. A large yellow shape moves across the ground, scraping soil bare. The smell is diesel and dirt.',
         statEffects: [
           { stat: StatId.NOV, amount: 8, duration: 4, label: '+NOV (unfamiliar machinery)' },
           { stat: StatId.ADV, amount: 5, duration: 3, label: '+ADV (new threat)' },
@@ -72,7 +72,7 @@ export const HUMAN_STORYLINES: StorylineDefinition[] = [
         id: 'conservation-1',
         delayMin: 0,
         delayMax: 0,
-        narrativeText: 'Humans appear in {{region.name}}, moving slowly, carrying objects that click and hum. They attach small boxes to trees and leave without chasing anything. They smell of metal and plastic.',
+        narrativeText: 'Humans appear where you feed, moving slowly, carrying objects that click and hum. They attach small boxes to trees and leave without chasing anything. They smell of metal and plastic.',
         statEffects: [
           { stat: StatId.ADV, amount: 6, duration: 3, label: '+ADV (human presence)' },
           { stat: StatId.NOV, amount: 5, duration: 3, label: '+NOV (new activity)' },

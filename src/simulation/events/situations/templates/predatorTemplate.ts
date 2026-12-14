@@ -43,6 +43,7 @@ function checkSpeciesPlausibility(
   // Season check
   if (profile.seasons && !profile.seasons.includes(ctx.time.season)) return false;
   if (profile.maxMonthIndex !== undefined && ctx.time.season === 'winter' && ctx.time.monthIndex > profile.maxMonthIndex) return false;
+  if (profile.months && !profile.months.includes(ctx.time.month)) return false;
 
   // Prey vulnerability check
   if (profile.requiresPreyVulnerability) {
@@ -60,7 +61,34 @@ function checkSpeciesPlausibility(
  * Compute encounter weight from calibrated rates + situation modifiers.
  * This replaces the per-config computeWeight in predatorFactory.
  */
+/** Encounter-rate multiplier from what the prey chose earlier (a refuge, a winter yard). */
+function encounterFlagMultiplier(profile: PredatorSpeciesProfile, ctx: SimulationContext): number {
+  let mult = 1;
+  for (const m of profile.encounterFlagMultipliers ?? []) {
+    if (m.seasons && !m.seasons.includes(ctx.time.season)) continue;
+    if (ctx.animal.flags.has(m.flag)) mult *= m.multiplier;
+  }
+  return mult;
+}
+
+/** Kill-risk multiplier from what the prey has learned surviving before. */
+function riskFlagMultiplier(profile: PredatorSpeciesProfile, ctx: SimulationContext): number {
+  let mult = 1;
+  for (const m of profile.riskFlagMultipliers ?? []) {
+    if (ctx.animal.flags.has(m.flag)) mult *= m.multiplier;
+  }
+  return mult;
+}
+
 function computePredatorWeight(
+  profile: PredatorSpeciesProfile,
+  ctx: SimulationContext,
+  situations: Situation[],
+): number {
+  return computeBaseWeight(profile, ctx, situations) * encounterFlagMultiplier(profile, ctx);
+}
+
+function computeBaseWeight(
   profile: PredatorSpeciesProfile,
   ctx: SimulationContext,
   situations: Situation[],
@@ -356,7 +384,7 @@ function resolveFreezeOutcome(
         { stat: StatId.TRA, amount: 15, duration: 6, label: '+TRA' },
       ],
       consequences: ctx.rng.chance(0.20)
-        ? [{ type: 'death' as const, cause: `Killed by ${profile.speciesLabel}s` }]
+        ? [{ type: 'death' as const, cause: `Killed by ${pluralLabel(profile.speciesLabel)}` }]
         : [],
     };
   }
@@ -380,6 +408,10 @@ function resolveConcealmentOutcome(
 ): SimulationOutcome {
   const locomotion = getLocomotion(ctx);
   const terrain = getTerrainProfile(ctx.currentNodeType, ctx.currentWeather?.type, ctx.time.season);
+  const cover = terrain.coverDensity;
+  // Risk between open ground (cover 0) and the thickest cover (cover 1)
+  const between = (open: number, dense: number) => open + (dense - open) * cover;
+  const experience = riskFlagMultiplier(profile, ctx);
 
   const bulletHarm: HarmEvent = {
     id: `bullet-${ctx.time.turn}`,
@@ -389,31 +421,40 @@ function resolveConcealmentOutcome(
     spread: 0,
     harmType: profile.chaseParams.strikeHarmType,
   };
-
-  if (choice.id === 'flee-deep-cover') {
-    const hitChance = Math.max(0.02, 0.08 - terrain.coverDensity * 0.04 + (100 - locomotion) * 0.001);
-    const hit = ctx.rng.chance(hitChance);
-    return {
-      ...base,
-      harmEvents: hit ? [bulletHarm] : [],
-      statEffects: [...(choice.statEffects ?? [])],
-      consequences: [
-        { type: 'add_calories' as const, amount: -10, source: 'sprint' },
-        ...(hit ? [{ type: 'death' as const, cause: 'Shot by hunter' }] : []),
-      ],
-    };
-  }
-
-  // hold-position
-  const spotted = ctx.rng.chance(Math.max(0.03, 0.12 - terrain.coverDensity * 0.08));
-  return {
+  const shot = (risk: number) => ctx.rng.chance(Math.max(0.01, risk * experience));
+  const outcome = (hit: boolean, extra: SimulationOutcome['consequences'], statEffects: SimulationOutcome['statEffects']): SimulationOutcome => ({
     ...base,
-    harmEvents: spotted ? [bulletHarm] : [],
-    statEffects: [
-      { stat: StatId.TRA, amount: spotted ? 15 : 5, duration: 4, label: '+TRA' },
-    ],
-    consequences: spotted ? [{ type: 'death' as const, cause: 'Shot by hunter' }] : [],
-  };
+    harmEvents: hit ? [bulletHarm] : [],
+    statEffects,
+    consequences: [...extra, ...(hit ? [{ type: 'death' as const, cause: 'Shot by hunter' }] : [])],
+  });
+
+  switch (choice.id) {
+    case 'flee-deep-cover': {
+      // Running is middling anywhere; a lame deer is slower and easier to hit
+      const hit = shot(between(0.08, 0.04) + (100 - locomotion) * 0.001);
+      return outcome(hit, [{ type: 'add_calories' as const, amount: -10, source: 'sprint' }], [...(choice.statEffects ?? [])]);
+    }
+    case 'lie-up-until-dark': {
+      // Safest of all, but a day without feeding
+      const hit = shot(between(0.03, 0.008));
+      return outcome(hit, [{ type: 'modify_weight' as const, amount: -2 }], [...(choice.statEffects ?? [])]);
+    }
+    case 'keep-feeding': {
+      // Food now, at the highest risk
+      const hit = shot(between(0.18, 0.09));
+      return outcome(hit, [{ type: 'modify_weight' as const, amount: 3 }], [
+        { stat: StatId.TRA, amount: hit ? 15 : 3, duration: 4, label: '+TRA' },
+      ]);
+    }
+    default: {
+      // hold-position: freezing works in thick brush and fails in the open
+      const hit = shot(between(0.14, 0.015));
+      return outcome(hit, [], [
+        { stat: StatId.TRA, amount: hit ? 15 : 5, duration: 4, label: '+TRA' },
+      ]);
+    }
+  }
 }
 
 function resolveCougarDodgeChase(
@@ -587,4 +628,12 @@ export const predatorEncounterTemplate: InteractionTemplate = {
 function isRecurring(profile: PredatorSpeciesProfile, ctx: SimulationContext): boolean {
   const threat = ctx.worldMemory?.threatMap[profile.threatMapKey];
   return threat !== undefined && threat.recentEncounters >= 1;
+}
+
+/** "wolf" → "wolves", "coyote" → "coyotes". */
+function pluralLabel(label: string): string {
+  if (/(?:^|\s)wolf$/i.test(label)) return label.replace(/wolf$/i, 'wolves');
+  if (/[^aeiou]y$/i.test(label)) return label.slice(0, -1) + 'ies';
+  if (/(s|x|ch|sh)$/i.test(label)) return label + 'es';
+  return label + 's';
 }

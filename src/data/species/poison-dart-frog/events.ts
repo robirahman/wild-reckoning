@@ -25,6 +25,7 @@ export const POISON_DART_FROG_EVENTS: GameEvent[] = [
 
   {
     id: 'frog-mother-feeds-egg',
+    foodSource: 'Mother\'s eggs',
     type: 'passive',
     category: 'foraging',
     narrativeText: 'The water shudders. Heavy vibrations travel up the plant wall. A shape appears at the rim and something round and soft drops into the pool beside you. Food.',
@@ -68,9 +69,15 @@ export const POISON_DART_FROG_EVENTS: GameEvent[] = [
 
   {
     id: 'frog-ant-foraging',
+    foodSource: 'Ants',
     type: 'active',
     category: 'foraging',
     narrativeText: 'A line of ants crosses the leaf litter. You detect their chemical traces through the pads of your feet. Each one carries compounds your skin needs.',
+    narrativeVariants: [
+      'Ants, a line of them, crossing the leaf litter. Their taste comes up through the pads of your feet. Your skin wants what they carry.',
+      'A column of ants winds through the dead leaves. You feel them through your feet before you see them: sour, sharp. Each one is something your skin needs.',
+      'Small, fast, sour: a trail of ants over the litter. The pads of your feet taste them. Your skin pulls you toward them.',
+    ],
     statEffects: [
       { stat: StatId.WIS, amount: 3, label: '+WIS' },
     ],
@@ -113,9 +120,14 @@ export const POISON_DART_FROG_EVENTS: GameEvent[] = [
 
   {
     id: 'frog-mite-hunt',
+    foodSource: 'Mites',
     type: 'active',
     category: 'foraging',
     narrativeText: 'Under a rotting log, mites cluster in the damp. Your tongue finds them one by one. Their chemical taste is strong.',
+    narrativeVariants: [
+      'Mites crowd the damp underside of a rotting log. Your tongue picks them off: one, another, another. Their taste is sharp.',
+      'In the wet dark under a rotting log, mites cluster. Flick, flick. Each one strong and bitter on your tongue.',
+    ],
     statEffects: [
       { stat: StatId.HOM, amount: -3, label: '-HOM' },
     ],
@@ -132,9 +144,14 @@ export const POISON_DART_FROG_EVENTS: GameEvent[] = [
 
   {
     id: 'frog-fruit-fly-feast',
+    foodSource: 'Fruit flies',
     type: 'passive',
     category: 'foraging',
     narrativeText: 'A fallen fruit crawls with tiny flies. You sit at its edge and pick them off. They carry no useful compounds, but they fill the gut.',
+    narrativeVariants: [
+      'Tiny flies crawl over a fallen fruit. You sit at its edge and flick them up one by one. No bitterness in them, but your gut fills.',
+      'A rotting fruit, swarming with small flies. You settle beside it and take them as they land. Bland, but filling.',
+    ],
     statEffects: [
       { stat: StatId.TRA, amount: -3, label: '-TRA' },
     ],
@@ -281,6 +298,10 @@ export const POISON_DART_FROG_EVENTS: GameEvent[] = [
     type: 'active',
     category: 'predator',
     narrativeText: 'Vibration through the leaf litter. A snake slides past, tongue testing the air. Its head turns toward you.',
+    narrativeVariants: [
+      'The leaf litter trembles. A snake slides through it, tongue flicking. Its head swings your way.',
+      'Something long moves through the leaves, and you feel it before you see it. A snake, tasting the air. It turns its head toward you.',
+    ],
     statEffects: [
       { stat: StatId.TRA, amount: 8, label: '+TRA' },
     ],
@@ -329,6 +350,10 @@ export const POISON_DART_FROG_EVENTS: GameEvent[] = [
     type: 'active',
     category: 'predator',
     narrativeText: 'Something heavy drops from the leaf above. A spider, larger than you, lands close. Its legs tap the surface, reading vibrations.',
+    narrativeVariants: [
+      'A weight drops from the leaf above and lands beside you: a spider, bigger than you are. Its legs tap the leaf, feeling for you.',
+      'Thump. A spider, larger than your whole body, right beside you. Its legs pat the surface, reading every tremor.',
+    ],
     statEffects: [
       { stat: StatId.TRA, amount: 10, label: '+TRA' },
       { stat: StatId.ADV, amount: 8, label: '+ADV' },

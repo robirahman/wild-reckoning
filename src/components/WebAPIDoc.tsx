@@ -8,6 +8,11 @@ export const WebAPIDoc: React.FC = () => {
         The game provides a REST-like API through a Service Worker. All logic runs entirely in your browser.
         State is persisted in IndexedDB and is independent from the main UI session.
       </p>
+      <p>
+        Opening this page installs the Service Worker in this browser; the API is available once it has
+        loaded. Opening the game itself removes it again (it carries the whole game engine), so come back
+        to this page before using the API.
+      </p>
 
       <h2>Endpoints</h2>
       <ul>

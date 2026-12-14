@@ -117,7 +117,7 @@ export const CONTEXTUAL_BROWSE_OPENINGS: ContextualFragment[] = [
   { text: 'Your nose leads you to a patch of browse so abundant your body floods with something like relief. You eat with steady, grinding efficiency, filling the rumen to capacity.' },
   { text: 'The forage here is unremarkable but sufficient. You eat without urgency, filling the rumen with the day\'s allotment of cellulose and moving on.' },
   { timeOfDay: 'dawn', text: 'You feed in the blue half-light of early morning, when the world is still and the browse is damp with dew. Dawn is the safest hour for a deer with an empty stomach.' },
-  { timeOfDay: 'dusk', text: 'As the light drains from the sky, you emerge to feed. The evening browse is warm from the day\'s sun, and the cooling air carries the scents of every plant within a hundred yards.' },
+  { timeOfDay: 'dusk', text: 'As the light drains from the sky, you emerge to feed. The evening browse is warm from the day\'s sun, and the cooling air carries the scent of every plant around you.' },
 ];
 
 // ── Seasonal Browse Narratives (paragraph-length, for main trigger text) ──
@@ -211,27 +211,27 @@ export const CONTEXTUAL_TOXIC_DISCOVERIES: ContextualFragment[] = [
 
 export const RISKY_FORAGING_NARRATIVES: ContextualFragment[] = [
   // ── Orchard scenarios ──
-  { season: 'autumn', terrain: 'plain', text: 'A sweet, fermenting smell drifts to you on the evening breeze. Through the tree line you can see rows of fruit trees heavy with produce, some already fallen and splitting open in the grass. A structure sits at the edge, its windows lit, and a territorial animal chained near the entrance.' },
-  { season: 'autumn', terrain: 'plain', text: 'The orchard stands in neat rows, its fruit unpicked and rotting on the branch. The sweetness reaches you from two hundred yards. The farmhouse is dark. The dog is silent. You step forward, then stop. Step forward again.' },
-  { season: 'summer', terrain: 'plain', text: 'The apple trees are heavy with early fruit, still green but already filling the air with their sharp scent. The fence around the orchard is broken in one place, a gap just wide enough. You stand at its edge, ears forward.' },
+  { scenario: 'orchard', season: 'autumn', terrain: 'plain', text: 'A sweet, fermenting smell drifts to you on the evening breeze. Through the tree line you can see rows of fruit trees heavy with produce, some already fallen and splitting open in the grass. A structure sits at the edge, its windows lit, and a territorial animal chained near the entrance.' },
+  { scenario: 'orchard', season: 'autumn', terrain: 'plain', text: 'The orchard stands in neat rows, its fruit unpicked and rotting on the branch. The sweetness reaches you from far off. The farmhouse is dark. The dog is silent. You step forward, then stop. Step forward again.' },
+  { scenario: 'orchard', season: 'summer', terrain: 'plain', text: 'The apple trees are heavy with early fruit, still green but already filling the air with their sharp scent. The fence around the orchard is broken in one place, a gap just wide enough. You stand at its edge, ears forward.' },
 
   // ── Cornfield scenarios ──
-  { season: 'autumn', terrain: 'plain', timeOfDay: 'night', text: 'The field stretches out under the moonlight. The stalks are tall enough to hide you completely, and the ears are fat with ripe kernels. You can hear other deer already inside, the soft tearing of husks and the wet crunch of feeding. But the rich grain in quantity can acidify your gut until it presses against your lungs.' },
-  { season: 'autumn', terrain: 'plain', timeOfDay: 'dusk', text: 'As twilight deepens, the cornfield becomes a wall of shadow and whisper. The dry leaves rasp against each other in the evening breeze, masking the sound of your approach. The ears of corn glow faintly gold in the last light. Dense starch and sugar. Your gut remembers the acid burn from the last time.' },
-  { season: 'summer', terrain: 'plain', text: 'The corn is still young, the stalks only shoulder-height, but the developing ears are already sweet with milk-stage kernels. You can see the farmhouse from here, the truck in the driveway. Everything here smells of humans. The food is rich. The danger is real.' },
+  { scenario: 'cornfield', season: 'autumn', terrain: 'plain', timeOfDay: 'night', text: 'The field stretches out under the moonlight. The stalks are tall enough to hide you completely, and the ears are fat with ripe kernels. You can hear other deer already inside, the soft tearing of husks and the wet crunch of feeding. But the rich grain in quantity can acidify your gut until it presses against your lungs.' },
+  { scenario: 'cornfield', season: 'autumn', terrain: 'plain', timeOfDay: 'dusk', text: 'As twilight deepens, the cornfield becomes a wall of shadow and whisper. The dry leaves rasp against each other in the evening breeze, masking the sound of your approach. The ears of corn glow faintly gold in the last light. Dense starch and sugar. Your gut remembers the acid burn from the last time.' },
+  { scenario: 'cornfield', season: 'summer', terrain: 'plain', text: 'The corn is still young, the stalks only shoulder-height, but the developing ears are already sweet with milk-stage kernels. You can see the farmhouse from here, the truck in the driveway. Everything here smells of humans. The food is rich. The danger is real.' },
 
   // ── Mushroom scenarios ──
-  { season: 'summer', terrain: 'forest', text: 'A cluster of mushrooms pushes up through the leaf litter at the base of a rotting stump. Pale caps glistening with morning dew, their earthy scent cutting through the dampness. You nose at them cautiously.' },
-  { season: 'autumn', terrain: 'forest', text: 'The forest floor after rain is a mushroom garden. They push through the litter in clusters and singles, in white and brown and the occasional alarming red. Your nose twitches over them, sorting the edible from the dangerous by a chemistry you cannot name but have learned to trust. Mostly.' },
-  { season: 'summer', terrain: 'forest', timeOfDay: 'dawn', text: 'In the dawn dampness, the mushrooms have emerged overnight. A ring of pale caps circles an old oak stump. The earthy smell is strong. But some of those caps carry compounds that would shut down your liver in hours.' },
+  { scenario: 'mushroom', season: 'summer', terrain: 'forest', text: 'A cluster of mushrooms pushes up through the leaf litter at the base of a rotting stump. Pale caps glistening with morning dew, their earthy scent cutting through the dampness. You nose at them cautiously.' },
+  { scenario: 'mushroom', season: 'autumn', terrain: 'forest', text: 'The forest floor after rain is a mushroom garden. They push through the litter in clusters and singles, in white and brown and the occasional alarming red. Your nose twitches over them, sorting the edible from the dangerous by a chemistry you cannot name but have learned to trust. Mostly.' },
+  { scenario: 'mushroom', season: 'summer', terrain: 'forest', timeOfDay: 'dawn', text: 'In the dawn dampness, the mushrooms have emerged overnight. A ring of pale caps circles an old oak stump. The earthy smell is strong. But some of those caps carry compounds that would shut down your liver in hours.' },
 
   // ── Roadside scenarios ──
-  { terrain: 'plain', text: 'The grass along the road verge is impossibly green, fertilized by runoff, dense and nutritious. But the road hisses with traffic, and every car that passes sends a gust of wind and noise that makes your whole body flinch. The food is right there. The death is right there too.' },
-  { terrain: 'plain', timeOfDay: 'night', text: 'The highway is quiet at this hour, the traffic reduced to an occasional pair of lights that sweep across the ground and vanish. The roadside growth is thick and green, better than anything the forest offers. You step closer, ears pinned forward, one hoof on the asphalt. The surface is warm and wrong beneath your foot.' },
+  { scenario: 'roadside', terrain: 'plain', text: 'The grass along the road verge is impossibly green, fertilized by runoff, dense and nutritious. But the road hisses with traffic, and every car that passes sends a gust of wind and noise that makes your whole body flinch. The food is right there. The death is right there too.' },
+  { scenario: 'roadside', terrain: 'plain', timeOfDay: 'night', text: 'The highway is quiet at this hour, the traffic reduced to an occasional pair of lights that sweep across the ground and vanish. The roadside growth is thick and green, better than anything the forest offers. You step closer, ears pinned forward, one hoof on the asphalt. The surface is warm and wrong beneath your foot.' },
 
-  // ── Generic risky foraging ──
-  { text: 'The food is abundant, richer than anything the forest provides. But the smells here are wrong. Metal, chemicals, the lingering scent of humans. Your stomach pulls you forward. Your nose holds you back.' },
-  { text: 'The browse here is dense, but the ground smells of humans and machines. Your body leans forward. Your legs stay planted. The smell of food and the smell of danger come from the same direction.' },
+  // ── Food near people (orchards, fields) ──
+  { scenario: ['orchard', 'cornfield'], text: 'The food is abundant, richer than anything the forest provides. But the smells here are wrong. Metal, chemicals, the lingering scent of humans. Your stomach pulls you forward. Your nose holds you back.' },
+  { scenario: ['orchard', 'cornfield'], text: 'The browse here is dense, but the ground smells of humans and machines. Your body leans forward. Your legs stay planted. The smell of food and the smell of danger come from the same direction.' },
 ];
 
 // ── Utility ──

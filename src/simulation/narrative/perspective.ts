@@ -7,23 +7,12 @@ import type { AnatomyIndex } from '../anatomy/types';
 // ══════════════════════════════════════════════════
 
 /**
- * Determine how to describe an entity based on the animal's wisdom level.
- *
- * Below the WIS threshold: use perceivedAs (sensory impression).
- * At or above: use actualIdentity (species name / object name).
- *
- * From simulation_refactor.md: "the narration itself shouldn't make this
- * information any clearer than it natively is to the animal"
- */
-export function describeEntity(entity: NarrativeEntity, wisdomLevel: number): string {
-  if (wisdomLevel >= entity.wisdomThreshold) {
-    return entity.actualIdentity;
-  }
-  return entity.perceivedAs;
-}
-
-/**
  * For the debriefing mode: always return the clinical identity.
+ *
+ * Play text never names an entity: the renderer opens with what the
+ * animal's senses pick up (see DETECTIONS in renderer.ts). From
+ * docs/notes/simulation-refactor.md: "the narration itself shouldn't make this
+ * information any clearer than it natively is to the animal"
  */
 export function describeEntityClinical(entity: NarrativeEntity): string {
   return entity.actualIdentity;
@@ -95,7 +84,7 @@ export function vehicleEntity(): NarrativeEntity {
 export function rivalBuckEntity(name?: string): NarrativeEntity {
   return {
     perceivedAs: 'another buck, antlers lowered, walking toward you with stiff-legged fury',
-    actualIdentity: name ? `a rival buck (${name})` : 'a rival buck',
+    actualIdentity: name ? `${name}, a rival buck` : 'a rival buck',
     wisdomThreshold: 0, // conspecifics are always recognized
     primarySense: 'smell',
     archetype: 'conspecific',
@@ -108,7 +97,7 @@ export function rivalBuckEntity(name?: string): NarrativeEntity {
 
 /**
  * Body part names are ALWAYS disclosed.
- * From simulation_refactor.md: "we should say 'broken ulna' and so on,
+ * From docs/notes/simulation-refactor.md: "we should say 'broken ulna' and so on,
  * because the deer obviously feels *where* a prolonged injury is"
  */
 export function describeBodyPart(partId: string, anatomy: AnatomyIndex): string {
@@ -124,7 +113,7 @@ export function describeBodyPart(partId: string, anatomy: AnatomyIndex): string 
  * Medical terms are disclosed when the information is NOT actionable —
  * i.e., knowing the name doesn't help the player metagame.
  *
- * From simulation_refactor.md:
+ * From docs/notes/simulation-refactor.md:
  * - "Knowing that a foul-smelling sore is a 'bacterial infection' doesn't
  *    allow you to do anything you wouldn't otherwise do"
  * - "Knowing that lancing pain is a 'brainworm' doesn't help you fix it"
@@ -418,7 +407,7 @@ function partDamageSeverity(part: PartDamageResult): 'minor' | 'moderate' | 'sev
  * For severe injuries, generate the Lynchian literal description
  * that the animal would actually perceive, without the clinical framing.
  *
- * From simulation_refactor.md: "The player is told that large pink ropes
+ * From docs/notes/simulation-refactor.md: "The player is told that large pink ropes
  * are attached to the place where a towering monster struck them"
  */
 export function describeInjuryVisceral(

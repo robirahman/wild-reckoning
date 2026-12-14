@@ -9,14 +9,22 @@ import type { SimulationContext } from '../simulation/events/types';
 import { tickHealth, tickBodyState } from './HealthSystem';
 import { computeBuckWinProbability, determineOffspringCount } from './ReproductionSystem';
 import { getRegionDefinition } from '../data/regions';
+import { getTerrainProfile } from '../simulation/interactions/types';
+import type { TurnBudget, ScheduledEvents } from './EventBudget';
 
 /**
  * Build the event generation context from game state and delegate to
  * the EventGenerator. Returns the resolved events for this turn.
  */
-export function generateTurnEvents(state: GameState): ResolvedEvent[] {
+export function generateTurnEvents(
+  state: GameState,
+  budget?: TurnBudget & { scheduled: ScheduledEvents },
+  recentEvents?: Record<string, number>,
+): ResolvedEvent[] {
   const currentNode = state.map?.nodes.find(n => n.id === state.map!.currentLocationId);
   return generateEvents({
+    budget,
+    recentEvents,
     animal: state.animal,
     time: state.time,
     behavior: state.behavioralSettings,
@@ -36,6 +44,12 @@ export function generateTurnEvents(state: GameState): ResolvedEvent[] {
     worldMemory: state.worldMemory,
     npcBehaviorStates: state.npcBehaviorStates,
   });
+}
+
+/** Cover density (0 = open ground, 1 = thickest cover) where the animal is now. */
+export function currentCoverDensity(state: GameState): number {
+  const node = state.map?.nodes.find((n) => n.id === state.map!.currentLocationId);
+  return getTerrainProfile(node?.type, state.currentWeather?.type, state.time.season).coverDensity;
 }
 
 /** The simulation layer's view of the current turn (for instinct nudges and sim events) */
@@ -178,9 +192,23 @@ export function resolveTurn(state: GameState): {
             prob += (predVuln.underweightThreshold - state.animal.weight) * predVuln.underweightFactor;
           }
 
-          // High adversity slightly increases predator danger
+          // High adversity makes danger up to 30% deadlier. Proportional, so a
+          // long-lived species' small risks stay small (an additive 3% used to
+          // swamp a turtle's 0.4%)
           const adv = computeEffectiveValue(state.animal.stats[StatId.ADV]);
-          prob += (adv / 100) * 0.03;
+          prob *= 1 + (adv / 100) * 0.3;
+
+          // Where the animal stands: thick cover hides it, open ground exposes it
+          if (dc.cover) {
+            const cover = currentCoverDensity(state);
+            prob *= dc.cover.open + (dc.cover.dense - dc.cover.open) * cover;
+          }
+          // What it learned, or chose, earlier (experience, a refuge)
+          if (dc.flagMultipliers) {
+            for (const fm of dc.flagMultipliers) {
+              if (state.animal.flags.has(fm.flag)) prob *= fm.multiplier;
+            }
+          }
 
           // Apply difficulty multiplier to death chance
           prob *= DIFFICULTY_PRESETS[state.difficulty ?? 'normal'].deathChanceFactor;
@@ -208,7 +236,7 @@ export function resolveTurn(state: GameState): {
           } else {
             // No escape options: resolve immediately with pure RNG
             if (state.rng.chance(prob)) {
-              eventConsequences.push({ type: 'death', cause: dc.cause });
+              eventConsequences.push({ type: 'death', cause: dc.cause, rolled: true });
               deathRollSurvived = false;
             } else {
               deathRollSurvived = true;

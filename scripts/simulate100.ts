@@ -17,7 +17,7 @@
 }
 
 import { GameAPI } from '../src/api/GameAPI';
-import type { EventSummary, GameSnapshot, RunSummary } from '../src/api/GameAPI';
+import type { RunSummary } from '../src/api/GameAPI';
 
 const NUM_RUNS = 100;
 const MAX_TURNS = 500;
@@ -135,7 +135,7 @@ function runOne(seed: number, sex: 'male' | 'female'): RunRecord {
     // Dismiss results
     try {
       (game as any)._store.setState({ showingResults: false, turnResult: null });
-    } catch {}
+    } catch { /* not every turn has results to dismiss */ }
   }
 
   // Get summary

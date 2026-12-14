@@ -1,12 +1,15 @@
 import { useThemeStore } from '../store/themeStore';
 
-export function ThemeToggle() {
+/** Light/dark switch. A className replaces the default look (the game header styles its own buttons). */
+export function ThemeToggle({ className }: { className?: string }) {
   const { theme, toggle } = useThemeStore();
   return (
     <button
+      type="button"
       onClick={toggle}
       title={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
-      style={{
+      className={className}
+      style={className ? undefined : {
         background: 'none',
         border: '1px solid var(--color-border)',
         borderRadius: 3,

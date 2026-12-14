@@ -48,6 +48,8 @@ export const COMMON_OCTOPUS_CONFIG: SpeciesConfig = {
   diseaseDeathChanceAtCritical: 0.08,
   naturalHealingRate: 2,  // Weekly turns; limited recovery
   attentionBudget: 20,
+  // Busy and quiet months: spring spawning; less active in the cold months
+  activityByMonth: { January: 'quiet', February: 'quiet', April: 'busy', May: 'busy', June: 'busy' },
 
   predationVulnerability: {
     injuryProbIncrease: 0.05,

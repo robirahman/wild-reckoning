@@ -13,7 +13,7 @@ import { buildEnvironment, action, buildNarrativeContext } from '../../narrative
 export function createMigrationTrigger(config: MigrationTriggerConfig): SimulationTrigger {
   return {
     id: config.id,
-    category: config.category as any,
+    category: config.category,
     tags: config.tags,
 
     isPlausible(ctx) {

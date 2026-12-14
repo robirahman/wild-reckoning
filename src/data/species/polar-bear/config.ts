@@ -59,6 +59,8 @@ export const POLAR_BEAR_CONFIG: SpeciesConfig = {
   turnUnit: 'month',
   naturalHealingRate: 30,  // Must outpace 2 parasites at moderate (~15 HEA drain) + event damage
   attentionBudget: 20,
+  // Busy and quiet months: spring seal hunting and mating; fasting on land in the ice-free season
+  activityByMonth: { April: 'busy', May: 'busy', June: 'busy', August: 'quiet', September: 'quiet' },
 
   thermalProfile: {
     type: 'endotherm',

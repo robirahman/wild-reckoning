@@ -5,7 +5,7 @@ export const POLAR_BEAR_BACKSTORIES: Backstory[] = [
     type: 'wild-born',
     label: 'Wild-Born Sub-Adult',
     description:
-      'Your mother taught you everything: how to wait motionless at a breathing hole for hours, how to read the wind for seal scent, how to test ice with a careful forepaw before committing your weight. Six months ago she drove you away with snarls and cuffs, ready to mate again. You are alone now on the ice of Hudson Bay, and every skill she gave you will be tested.',
+      'Your mother taught you everything: how to wait motionless at a breathing hole, how to read the wind for seal scent, how to test ice with a careful forepaw before trusting your weight to it. Then she drove you off with snarls and cuffs, ready to mate again. You are alone on the sea ice now, and you will need every one of those lessons.',
     monthsSinceEvent: 6,
     statAdjustments: [
       { stat: 'WIS', amount: 5 },
@@ -16,7 +16,7 @@ export const POLAR_BEAR_BACKSTORIES: Backstory[] = [
     type: 'orphaned-cub',
     label: 'Orphaned Cub',
     description:
-      'Your mother broke through thinning ice while crossing a lead between floes. You watched her struggle, her claws scraping uselessly on the crumbling edge, until the dark water took her. You were barely two years old. Since then you have survived on scraps \u2014 a frozen fish carcass, kelp torn from the shoreline, garbage from a distant camp. The trauma is etched into your bones, but it has made you relentless.',
+      'Your mother broke through thin ice crossing open water between floes. You watched her claws scrape at the crumbling edge until the dark water took her. You were still small. Since then you have lived on scraps: a frozen fish, kelp torn from the shore, rubbish from a far-off camp that smelled of smoke and humans. You are thin and quick to startle, and you do not give up.',
     monthsSinceEvent: 6,
     statAdjustments: [
       { stat: 'TRA', amount: 12 },
@@ -28,7 +28,7 @@ export const POLAR_BEAR_BACKSTORIES: Backstory[] = [
     type: 'satellite-tagged',
     label: 'Satellite-Tagged',
     description:
-      'You woke from a drugged haze with a strange weight around your neck \u2014 a GPS collar fitted by researchers who tracked you from a helicopter. The chemical immobilization left you groggy for days, and the collar chafes when the wind is sharp. But you are four years old and strong, and the ice is forming. Somewhere, scientists are watching a dot on a screen that is you.',
+      'A roaring, thudding thing hung over you in the open, then a sting, then nothing. You woke heavy and stupid with something hard and tight around your neck, and days passed before your legs felt like yours again. It is still there. It rubs when the wind is sharp, and it does not come off. You are grown and strong, and the ice is forming.',
     monthsSinceEvent: 0,
     statAdjustments: [
       { stat: 'ADV', amount: 5 },

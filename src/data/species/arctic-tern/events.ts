@@ -28,6 +28,7 @@ export const ARCTIC_TERN_EVENTS: GameEvent[] = [
 
   {
     id: 'tern-colony-feeding',
+    foodSource: 'Sand eels',
     type: 'active',
     category: 'foraging',
     narrativeText: 'A sand eel dangles above you, gripped in a beak. You lunge and miss. The fish slaps wet against your face before you manage to clamp down on it.',
@@ -51,9 +52,15 @@ export const ARCTIC_TERN_EVENTS: GameEvent[] = [
 
   {
     id: 'tern-plunge-dive',
+    foodSource: 'Sand eels',
     type: 'active',
     category: 'foraging',
     narrativeText: 'Silver flickers below the surface. A school of sand eels, turning in the current. You hover, wings blurring, locking the image through polarized light.',
+    narrativeVariants: [
+      'Silver flickers under the surface: a school of sand eels, turning together in the current. You hang in the air, wings beating fast, eyes fixed on them.',
+      'Below you the water flashes silver, a school of sand eels turning. You hover in place, wings a blur, and hold them in your eye.',
+      'Sand eels, a whole school of them, glinting just under the surface. You stop in the air and hang there, beating hard, watching them turn.',
+    ],
     statEffects: [
       { stat: StatId.TRA, amount: -3, label: '-TRA' },
     ],
@@ -95,6 +102,7 @@ export const ARCTIC_TERN_EVENTS: GameEvent[] = [
 
   {
     id: 'tern-krill-swarm',
+    foodSource: 'Krill',
     type: 'active',
     category: 'foraging',
     narrativeText: 'The water below is stained pink-red with krill. Millions of crustaceans churn near the surface. Other terns plunge around you, petrels wheeling above.',
@@ -115,9 +123,14 @@ export const ARCTIC_TERN_EVENTS: GameEvent[] = [
 
   {
     id: 'tern-tidal-pool-foraging',
+    foodSource: 'Small fish and shrimp',
     type: 'active',
     category: 'foraging',
     narrativeText: 'The tide has pulled back, leaving rock pools. Small fish and shrimp flick in the shallows. You step through the cold water, striking at movement.',
+    narrativeVariants: [
+      'The sea has pulled back and left pools among the rocks. Small fish and shrimp flick in them. You wade the cold water and strike at anything that moves.',
+      'Low water. Rock pools, full of small darting things. You step through the cold shallows and stab at every flicker.',
+    ],
     statEffects: [
       { stat: StatId.WIS, amount: 3, duration: 2, label: '+WIS' },
     ],
@@ -194,6 +207,10 @@ export const ARCTIC_TERN_EVENTS: GameEvent[] = [
     type: 'active',
     category: 'predator',
     narrativeText: 'A herring gull circles low over the colony edge. Its heavy beak hangs open. It is watching the nests.',
+    narrativeVariants: [
+      'A big gull drifts low over the edge of the colony, heavy beak open. Its head turns slowly. It is looking at the nests.',
+      'A gull circles over the colony\'s edge, low and slow, beak hanging open, eyes on the nests below.',
+    ],
     statEffects: [
       { stat: StatId.ADV, amount: 8, label: '+ADV' },
     ],
@@ -349,7 +366,7 @@ export const ARCTIC_TERN_EVENTS: GameEvent[] = [
       {
         id: 'detour-around',
         label: 'Detour around',
-        description: 'Add miles to avoid the worst of the weather.',
+        description: 'Fly the long way around the worst of it.',
         narrativeResult: 'You angle east. The storm passes to the west, rain sheets trailing behind it. The detour burns through your fat reserves.',
         statEffects: [
           { stat: StatId.WIS, amount: 3, label: '+WIS' },
@@ -519,7 +536,7 @@ export const ARCTIC_TERN_EVENTS: GameEvent[] = [
       {
         id: 'tern-accept-gift',
         label: 'Accept the gift and mate',
-        description: 'Begin the nesting cycle. Gestation is ~3 weeks.',
+        description: 'Take the fish. Soon after, the urge to scrape a nest and lay.',
         narrativeResult: 'You take the fish from his beak. He mounts. The eggs will develop inside you over the next three weeks.',
         statEffects: [
           { stat: StatId.WIS, amount: 2, label: '+WIS' },
@@ -607,7 +624,7 @@ export const ARCTIC_TERN_EVENTS: GameEvent[] = [
     id: 'tern-colony-nest-fight',
     type: 'active',
     category: 'reproduction',
-    narrativeText: 'A rival pair holds the central scrape you used last season. The female mantles over it, wings spread, beak up. Her mate dive-bombs you from above. Edge nests lose eggs three times as often to skuas.',
+    narrativeText: 'A rival pair holds the central scrape you used last season. The female mantles over it, wings spread, beak up. Her mate dive-bombs you from above. At the edge, the skuas take eggs again and again.',
     statEffects: [
       { stat: StatId.ADV, amount: 6, label: '+ADV' },
     ],
@@ -615,7 +632,7 @@ export const ARCTIC_TERN_EVENTS: GameEvent[] = [
       {
         id: 'dive-bomb-defend',
         label: 'Dive-bomb the rivals and reclaim the scrape',
-        description: 'Central colony position means 3x fewer eggs lost to skuas',
+        description: 'In the middle of the colony, the skuas rarely reach the eggs.',
         narrativeResult: 'You dive at the rival female and strike her with your wing. She strikes back. Feathers scatter. Your mate attacks from the other side. The rival pair breaks and retreats to the colony edge. The central scrape is yours.',
         statEffects: [
           { stat: StatId.HOM, amount: 6, label: '+HOM' },
@@ -630,7 +647,7 @@ export const ARCTIC_TERN_EVENTS: GameEvent[] = [
       {
         id: 'accept-edge',
         label: 'Accept a position on the colony edge',
-        description: 'No fight, but 3x higher skua predation on your eggs',
+        description: 'No fight, but at the edge the skuas come for your eggs.',
         narrativeResult: 'You bank away and settle on the periphery. Unclaimed scrapes in sparse gravel. Fewer neighbors. You begin to hollow out a depression, exposed to the open sky.',
         statEffects: [
           { stat: StatId.TRA, amount: 5, label: '+TRA' },
@@ -781,6 +798,7 @@ export const ARCTIC_TERN_EVENTS: GameEvent[] = [
 
   {
     id: 'tern-ice-edge-feeding',
+    foodSource: 'Krill and small fish',
     type: 'active',
     category: 'foraging',
     narrativeText: 'Where dark water meets ice edge, the surface churns with life. Krill clouds, fish schools, whale spouts in the distance. You hover above a lead in the ice, watching for movement below.',
@@ -800,9 +818,14 @@ export const ARCTIC_TERN_EVENTS: GameEvent[] = [
 
   {
     id: 'tern-fishing-boat',
+    foodSource: 'Fish scraps',
     type: 'active',
     category: 'foraging',
     narrativeText: 'A large floating shape drags cables through the water, churning up dead fish and scraps. Gulls swarm around it. The smell of fish is strong. The cables whip unpredictably.',
+    narrativeVariants: [
+      'A huge floating shape drags lines through the water behind it. Dead fish and scraps churn up in its wake. Gulls swarm over it, screaming. Fish smell everywhere. The lines snap and swing.',
+      'Behind the big roaring shape on the water, the sea boils with scraps and dead fish. Gulls crowd the air above it. The smell pulls at you. Its trailing lines lash from side to side.',
+    ],
     statEffects: [],
     choices: [
       {
@@ -871,7 +894,7 @@ export const ARCTIC_TERN_EVENTS: GameEvent[] = [
       {
         id: 'fly-around',
         label: 'Fly around the slick',
-        description: 'Add miles to avoid contamination.',
+        description: 'Fly the long way around the slick.',
         narrativeResult: 'You fly wide around the slick. The detour burns energy, but your feathers stay clean and waterproof.',
         statEffects: [
           { stat: StatId.WIS, amount: 3, label: '+WIS' },
@@ -1017,6 +1040,7 @@ export const ARCTIC_TERN_EVENTS: GameEvent[] = [
 
   {
     id: 'tern-colony-foraging-info',
+    foodSource: 'Sand eels',
     type: 'passive',
     category: 'foraging',
     narrativeText: '{{npc.ally.name}} returns from the south, beak full of sand eels. Other terns notice the direction and launch one by one, heading south. You follow. A dense school of sand eels churns just below the surface.',
@@ -1088,6 +1112,7 @@ export const ARCTIC_TERN_EVENTS: GameEvent[] = [
   },
   {
     id: 'tern-salmon-smolt-forage',
+    foodSource: 'Salmon smolts',
     type: 'active',
     category: 'foraging',
     narrativeText: "The river mouth churns with silver. Thousands of salmon smolts pour from freshwater into the sea. Other terns and gulls are already plunging into the brackish water, each emerging with a fish.",
@@ -1209,6 +1234,10 @@ export const ARCTIC_TERN_EVENTS: GameEvent[] = [
     type: 'passive',
     category: 'predator',
     narrativeText: 'A great skua comes in low over the water, behind the sun. You do not see it until it strikes. The impact knocks you sideways into the waves.',
+    narrativeVariants: [
+      'Out of the sun, low over the water, a skua. You see nothing until it hits you. The blow throws you sideways into the waves.',
+      'Glare, and then a heavy body slamming into you from the bright side. A skua. You are knocked sideways into the water.',
+    ],
     statEffects: [
       { stat: StatId.TRA, amount: 12, label: '+TRA' },
       { stat: StatId.HEA, amount: -6, label: '-HEA' },
