@@ -1,6 +1,14 @@
 import type { GameEvent } from '../../../types/events';
 import { StatId } from '../../../types/stats';
 
+// Deadly choices. Each probability is the risk at zero Health: a Health factor
+// takes back 0.0003 a point, so a prime adult (Health ~80) faces a fraction of
+// a percent, and the old and the sick (Health 60-70) about three times as much.
+// Adversity, near 100 for most of an elephant's life, scales the result by
+// x1.3. Lions take back a little more (0.00038 a point): they kill a sick or
+// old elephant now and then, a healthy adult almost never. Drought choices
+// take back 0.0015 a point: droughts kill the weak, the young and the old, and
+// barely touch a healthy adult.
 export const AFRICAN_ELEPHANT_EVENTS: GameEvent[] = [
   // ══════════════════════════════════════════════
   //  FORAGING EVENTS
@@ -70,9 +78,9 @@ export const AFRICAN_ELEPHANT_EVENTS: GameEvent[] = [
         revocable: false,
         style: 'danger',
         deathChance: {
-          probability: 0.04,
+          probability: 0.022,
           cause: 'Shot by farmer defending crops',
-          statModifiers: [{ stat: StatId.HEA, factor: -0.002 }],
+          statModifiers: [{ stat: StatId.HEA, factor: -0.0003 }],
         },
       },
       {
@@ -153,9 +161,9 @@ export const AFRICAN_ELEPHANT_EVENTS: GameEvent[] = [
         revocable: false,
         style: 'danger',
         deathChance: {
-          probability: 0.03,
+          probability: 0.0249,
           cause: 'Killed by lion pride',
-          statModifiers: [{ stat: StatId.HEA, factor: -0.002 }],
+          statModifiers: [{ stat: StatId.HEA, factor: -0.00038 }],
         },
       },
       {
@@ -169,9 +177,9 @@ export const AFRICAN_ELEPHANT_EVENTS: GameEvent[] = [
         revocable: false,
         style: 'default',
         deathChance: {
-          probability: 0.08,
+          probability: 0.0226,
           cause: 'Lions found a vulnerable angle',
-          statModifiers: [{ stat: StatId.HEA, factor: -0.003 }],
+          statModifiers: [{ stat: StatId.HEA, factor: -0.00038 }],
         },
       },
     ],
@@ -204,9 +212,9 @@ export const AFRICAN_ELEPHANT_EVENTS: GameEvent[] = [
         revocable: false,
         style: 'default',
         deathChance: {
-          probability: 0.12,
+          probability: 0.0231,
           cause: 'Shot by poachers while fleeing. They tracked you by blood trail.',
-          statModifiers: [{ stat: StatId.HEA, factor: -0.002 }],
+          statModifiers: [{ stat: StatId.HEA, factor: -0.0003 }],
         },
       },
       {
@@ -218,15 +226,19 @@ export const AFRICAN_ELEPHANT_EVENTS: GameEvent[] = [
         revocable: false,
         style: 'danger',
         deathChance: {
-          probability: 0.25,
+          probability: 0.0261,
           cause: 'Poachers found you. They took your tusks.',
-          statModifiers: [{ stat: StatId.HEA, factor: -0.003 }],
+          statModifiers: [{ stat: StatId.HEA, factor: -0.0003 }],
         },
       },
     ],
-    conditions: [],
+    // Poachers want tusks: adults only, and a gang works a herd's range every
+    // couple of years
+    conditions: [
+      { type: 'age_range', min: 120 },
+    ],
     weight: 14,
-    cooldown: 8,
+    cooldown: 24,
     tags: ['predator', 'danger', 'human', 'poaching'],
   },
 
@@ -262,17 +274,18 @@ export const AFRICAN_ELEPHANT_EVENTS: GameEvent[] = [
         revocable: false,
         style: 'danger',
         deathChance: {
-          probability: 0.10,
+          probability: 0.0225,
           cause: 'Shot by farmer',
-          statModifiers: [{ stat: StatId.HEA, factor: -0.002 }],
+          statModifiers: [{ stat: StatId.HEA, factor: -0.0003 }],
         },
       },
     ],
     conditions: [
       { type: 'has_flag', flag: 'raided-crops' },
     ],
+    // A crop raider is met at the field edge now and then, not every few months
     weight: 10,
-    cooldown: 6,
+    cooldown: 24,
     tags: ['predator', 'danger', 'human'],
   },
 
@@ -325,7 +338,8 @@ export const AFRICAN_ELEPHANT_EVENTS: GameEvent[] = [
       { type: 'modify_weight', amount: -5 },
     ],
     conditions: [
-      { type: 'season', seasons: ['winter'] },
+      // The long dry season (June-October) on this savanna
+      { type: 'season', seasons: ['summer'] },
       { type: 'no_flag', flag: 'dry-season-seen' },
     ],
     weight: 25,
@@ -371,7 +385,8 @@ export const AFRICAN_ELEPHANT_EVENTS: GameEvent[] = [
     ],
     conditions: [
       { type: 'sex', sex: 'male' },
-      { type: 'age_range', min: 144 },
+      // Bulls come into musth and contest cows from their 20s
+      { type: 'age_range', min: 240 },
       { type: 'no_flag', flag: 'rut-seen' },
     ],
     weight: 20,
@@ -556,7 +571,8 @@ export const AFRICAN_ELEPHANT_EVENTS: GameEvent[] = [
     ],
     conditions: [
       { type: 'sex', sex: 'male' },
-      { type: 'age_range', min: 144 },
+      // Bulls come into musth and contest cows from their 20s
+      { type: 'age_range', min: 240 },
       { type: 'no_flag', flag: 'mated-this-season' },
     ],
     weight: 15,
@@ -988,9 +1004,9 @@ export const AFRICAN_ELEPHANT_EVENTS: GameEvent[] = [
         revocable: false,
         style: 'danger',
         deathChance: {
-          probability: 0.02,
+          probability: 0.022,
           cause: 'Swept away by the river current and drowned',
-          statModifiers: [{ stat: StatId.HEA, factor: -0.002 }],
+          statModifiers: [{ stat: StatId.HEA, factor: -0.0003 }],
         },
       },
       {
@@ -1008,8 +1024,9 @@ export const AFRICAN_ELEPHANT_EVENTS: GameEvent[] = [
       },
     ],
     conditions: [],
+    // A river in spate on the herd's route, every couple of years
     weight: 7,
-    cooldown: 8,
+    cooldown: 24,
     tags: ['environmental', 'water', 'danger'],
   },
 
@@ -1188,7 +1205,8 @@ export const AFRICAN_ELEPHANT_EVENTS: GameEvent[] = [
       },
     ],
     conditions: [
-      { type: 'season', seasons: ['winter'] },
+      // The long dry season (June-October) on this savanna
+      { type: 'season', seasons: ['summer'] },
     ],
     weight: 10,
     cooldown: 6,
@@ -1257,9 +1275,9 @@ export const AFRICAN_ELEPHANT_EVENTS: GameEvent[] = [
         revocable: false,
         style: 'danger',
         deathChance: {
-          probability: 0.03,
+          probability: 0.022,
           cause: 'The fire rekindled in the wind and closed around you.',
-          statModifiers: [{ stat: StatId.HEA, factor: -0.002 }],
+          statModifiers: [{ stat: StatId.HEA, factor: -0.0003 }],
         },
       },
       {
@@ -1277,8 +1295,9 @@ export const AFRICAN_ELEPHANT_EVENTS: GameEvent[] = [
       },
     ],
     conditions: [],
+    // A grass fire sweeps the herd's range every couple of years
     weight: 6,
-    cooldown: 10,
+    cooldown: 24,
     tags: ['environmental', 'danger', 'seasonal'],
   },
 
@@ -1471,9 +1490,9 @@ export const AFRICAN_ELEPHANT_EVENTS: GameEvent[] = [
         revocable: false,
         style: 'danger',
         deathChance: {
-          probability: 0.02,
+          probability: 0.0244,
           cause: '{{npc.rival.name}} drove a tusk through your skull.',
-          statModifiers: [{ stat: StatId.HEA, factor: -0.002 }],
+          statModifiers: [{ stat: StatId.HEA, factor: -0.0003 }],
         },
       },
       {
@@ -1532,7 +1551,8 @@ export const AFRICAN_ELEPHANT_EVENTS: GameEvent[] = [
     ],
     conditions: [
       { type: 'sex', sex: 'male' },
-      { type: 'age_range', min: 144 },
+      // Bulls come into musth and contest cows from their 20s
+      { type: 'age_range', min: 240 },
     ],
     weight: 7,
     cooldown: 10,
@@ -1706,9 +1726,9 @@ export const AFRICAN_ELEPHANT_EVENTS: GameEvent[] = [
         revocable: false,
         style: 'default',
         deathChance: {
-          probability: 0.03,
+          probability: 0.113,
           cause: 'Collapsed from dehydration while digging for water.',
-          statModifiers: [{ stat: StatId.HEA, factor: -0.003 }],
+          statModifiers: [{ stat: StatId.HEA, factor: -0.0015 }],
         },
       },
       {
@@ -1724,17 +1744,18 @@ export const AFRICAN_ELEPHANT_EVENTS: GameEvent[] = [
         revocable: false,
         style: 'danger',
         deathChance: {
-          probability: 0.05,
+          probability: 0.116,
           cause: 'The river was dry. You walked until your legs would not carry you.',
-          statModifiers: [{ stat: StatId.HEA, factor: -0.004 }],
+          statModifiers: [{ stat: StatId.HEA, factor: -0.0015 }],
         },
       },
     ],
     conditions: [
       { type: 'season', seasons: ['summer', 'autumn'] },
     ],
+    // A hard dry season every couple of years
     weight: 10,
-    cooldown: 8,
+    cooldown: 24,
     tags: ['environmental', 'danger', 'drought'],
     footnote: 'Drought is one of the leading natural causes of elephant mortality, particularly for calves and elderly animals. Extended dry seasons force herds to travel long distances between water sources.',
   },
@@ -1761,9 +1782,9 @@ export const AFRICAN_ELEPHANT_EVENTS: GameEvent[] = [
         revocable: false,
         style: 'default',
         deathChance: {
-          probability: 0.10,
+          probability: 0.0231,
           cause: 'A bullet found you as the herd scattered.',
-          statModifiers: [{ stat: StatId.HEA, factor: -0.002 }],
+          statModifiers: [{ stat: StatId.HEA, factor: -0.0003 }],
         },
       },
       {
@@ -1776,15 +1797,19 @@ export const AFRICAN_ELEPHANT_EVENTS: GameEvent[] = [
         revocable: false,
         style: 'danger',
         deathChance: {
-          probability: 0.20,
+          probability: 0.0261,
           cause: 'You charged. They were waiting. A heavy-caliber round stopped you mid-stride.',
-          statModifiers: [{ stat: StatId.HEA, factor: -0.003 }],
+          statModifiers: [{ stat: StatId.HEA, factor: -0.0003 }],
         },
       },
     ],
-    conditions: [],
+    // Poachers want tusks: adults only, and a gang works a herd's range every
+    // couple of years
+    conditions: [
+      { type: 'age_range', min: 120 },
+    ],
     weight: 12,
-    cooldown: 8,
+    cooldown: 24,
     tags: ['predator', 'danger', 'human', 'poaching'],
     footnote: 'Poaching remains one of the greatest threats to African elephants. An estimated 20,000-30,000 elephants are killed annually for the ivory trade.',
   },
@@ -1884,9 +1909,9 @@ export const AFRICAN_ELEPHANT_EVENTS: GameEvent[] = [
         revocable: false,
         style: 'danger',
         deathChance: {
-          probability: 0.04,
+          probability: 0.116,
           cause: 'Collapsed during drought migration. The herd walked on without you.',
-          statModifiers: [{ stat: StatId.HEA, factor: -0.001 }],
+          statModifiers: [{ stat: StatId.HEA, factor: -0.0015 }],
         },
       },
       {
@@ -1903,19 +1928,52 @@ export const AFRICAN_ELEPHANT_EVENTS: GameEvent[] = [
         revocable: false,
         style: 'default',
         deathChance: {
-          probability: 0.03,
+          probability: 0.113,
           cause: 'Starvation during prolonged drought. Your body gave out at the dry riverbed.',
-          statModifiers: [{ stat: StatId.HEA, factor: -0.001 }],
+          statModifiers: [{ stat: StatId.HEA, factor: -0.0015 }],
         },
       },
     ],
     conditions: [
       { type: 'species', speciesIds: ['african-elephant'] },
-      { type: 'season', seasons: ['winter', 'autumn'] },
+      // The long dry season (Jun-Oct); a severe drought comes every few years
+      { type: 'season', seasons: ['summer', 'autumn'] },
     ],
     weight: 12,
-    cooldown: 6,
+    cooldown: 48,
     tags: ['environmental', 'drought', 'danger'],
     footnote: 'Drought is a major cause of elephant mortality. During severe droughts in Kenya and Tanzania, elephant mortality rates can spike to 10-20% in a single season.',
+  },
+
+  // ══════════════════════════════════════════════
+  //  HERD PACE (why cows stay smaller than bulls)
+  // ══════════════════════════════════════════════
+
+  // Cows live in family herds that move and halt for the youngest calves, and
+  // carry or nurse a calf most of their adult lives; bulls feed alone or with
+  // other bulls and keep growing into their 40s. Weight here follows food
+  // alone, the same for both sexes, so this event is what holds a cow near
+  // her healthy 6000 lb: it costs weight only while she is above it.
+  {
+    id: 'elephant-herd-pace',
+    type: 'passive',
+    // Exempt from the engine's novelty damping, so it keeps up with the rains
+    category: 'reproduction',
+    narrativeText:
+      'The family moves at the pace of its smallest calf. You feed in snatches at every halt, then walk on with the herd before your belly is full.',
+    statEffects: [
+      { stat: StatId.HOM, amount: 3, label: '+HOM' },
+    ],
+    consequences: [
+      { type: 'modify_weight', amount: -200 },
+    ],
+    conditions: [
+      { type: 'species', speciesIds: ['african-elephant'] },
+      { type: 'sex', sex: 'female' },
+      { type: 'weight_above', threshold: 6100 },
+    ],
+    weight: 40,
+    cooldown: 1,
+    tags: ['social', 'herd'],
   },
 ];
