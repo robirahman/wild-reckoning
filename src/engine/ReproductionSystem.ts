@@ -58,17 +58,23 @@ export function createOffspring(
 ): Offspring[] {
   const offspring: Offspring[] = [];
   const speciesId = config.id;
+  // A father's young are carried and raised by their mother: they are born
+  // after gestation (ageTurns counts up from minus the gestation) and weaned
+  // on the same schedule as a mother's own young
+  const gestation = siredByPlayer && config.reproduction.type === 'iteroparous'
+    ? config.reproduction.gestationTurns
+    : 0;
   for (let i = 0; i < count; i++) {
     offspring.push({
       id: `${speciesId}-offspring-${turn}-${i}`,
       sex: rng.chance(0.5) ? 'male' : 'female',
-      bornOnTurn: turn,
-      bornInYear: year,
+      bornOnTurn: turn + gestation,
+      bornInYear: year, // a sired youngster's is set again when it is born
       motherWisAtBirth: motherWis,
       alive: true,
-      independent: siredByPlayer, // Male player's offspring are immediately independent
+      independent: false,
       matured: false,
-      ageTurns: 0,
+      ageTurns: -gestation,
       siredByPlayer,
     });
   }
@@ -112,7 +118,8 @@ export function rollOffspringSurvival(
  * When a parent dies, its weaned young don't die with it: they go on alone.
  * Roll each independent, not-yet-mature offspring's remaining turns with the
  * same survival model, so the parent's fitness counts the ones that reach
- * adulthood instead of only those that happened to mature first.
+ * adulthood instead of only those that happened to mature first. A father's
+ * young still unborn or nursing are with their mother, so they go on too.
  */
 export function resolveIndependentOffspring(
   offspring: Offspring[],
@@ -124,12 +131,17 @@ export function resolveIndependentOffspring(
   if (repro.type !== 'iteroparous') return offspring;
   const turnUnit = config.turnUnit ?? 'week';
   return offspring.map((off) => {
-    if (!off.alive || !off.independent || off.matured) return off;
+    if (!off.alive || off.matured || !(off.independent || off.siredByPlayer)) return off;
     const o = { ...off, outlivedParent: true };
     let t = time;
     while (o.ageTurns < repro.maturationTurns) {
       t = advanceTime(t, turnUnit);
       o.ageTurns++;
+      if (o.siredByPlayer && o.ageTurns === 0) o.bornInYear = t.year;
+      if (!o.independent) {
+        if (o.ageTurns < repro.dependenceTurns) continue;
+        o.independent = true;
+      }
       if (!rollOffspringSurvival(o, t.season, config, rng)) {
         o.alive = false;
         o.causeOfDeath = rng.pick(repro.offspringDeathCauses);
@@ -205,6 +217,8 @@ export function tickReproduction(
     if (!off.alive) return off;
 
     const o = { ...off, ageTurns: off.ageTurns + 1 };
+    // A father's young is born to its mother this turn
+    if (o.siredByPlayer && o.ageTurns === 0) o.bornInYear = time.year;
 
     // Independence check
     if (!o.independent && o.ageTurns >= reproConfig.dependenceTurns) {
@@ -233,7 +247,8 @@ export function tickReproduction(
       );
     }
 
-    if (o.alive && !o.independent) {
+    // A father's young depend on their mother, not on the player
+    if (o.alive && !o.independent && !o.siredByPlayer) {
       anyDependent = true;
     }
 
@@ -245,12 +260,12 @@ export function tickReproduction(
   // Infanticide: if the flag is set, kill all dependent offspring
   if (animal.flags.has('infanticide-occurred')) {
     const afterInfanticide = updated.offspring.map((o) => {
-      if (o.alive && !o.independent) {
+      if (o.alive && !o.independent && !o.siredByPlayer) {
         return { ...o, alive: false, causeOfDeath: 'Killed by infanticidal male' };
       }
       return o;
     });
-    const hadDependents = updated.offspring.some((o) => o.alive && !o.independent);
+    const hadDependents = updated.offspring.some((o) => o.alive && !o.independent && !o.siredByPlayer);
     updated = { ...updated, offspring: afterInfanticide };
     if (hadDependents) {
       narratives.push(

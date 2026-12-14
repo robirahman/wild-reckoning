@@ -68,6 +68,22 @@ describe('offspring that outlive their parent', () => {
     expect(matured).toBeLessThan(resolved.length);
   });
 
+  it("gives a father's young the same gestation and weaning as a mother's", () => {
+    const rng = createRng(13);
+    const repro = deer.reproduction;
+    if (repro.type !== 'iteroparous') throw new Error('deer should be iteroparous');
+    const [sired] = createOffspring(1, 40, 1, 50, true, deer, rng);
+    expect(sired.ageTurns).toBe(-repro.gestationTurns);
+    expect(sired.bornOnTurn).toBe(40 + repro.gestationTurns);
+    expect(sired.independent).toBe(false);
+
+    // The father dies while the fawn is unborn: it goes on with its mother
+    const [resolved] = resolveIndependentOffspring([sired], deer, createInitialTime(10), rng);
+    expect(resolved.outlivedParent).toBe(true);
+    expect(resolved.matured || !resolved.alive).toBe(true);
+    if (resolved.matured) expect(resolved.independent).toBe(true);
+  });
+
   it('leaves dependent and already-matured young alone', () => {
     const rng = createRng(12);
     const [dependent, adult] = createOffspring(2, 1, 1, 50, false, deer, rng);

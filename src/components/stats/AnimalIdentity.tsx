@@ -23,7 +23,7 @@ export function AnimalIdentity() {
     : 'Exhausted';
 
   const dependentYoung = reproduction.type === 'iteroparous'
-    ? reproduction.offspring.filter((o) => o.alive && !o.independent).length
+    ? reproduction.offspring.filter((o) => o.alive && !o.independent && !o.siredByPlayer).length
     : 0;
 
   // Determine lifecycle phase for species with phases

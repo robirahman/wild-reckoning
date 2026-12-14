@@ -34,6 +34,7 @@ const SPECIES_AVG_FITNESS: Record<string, number> = {
 function offspringFate(o: Offspring, turnUnit: SpeciesConfig['turnUnit']): string {
   if (o.matured) return 'Survived to reproductive age';
   if (!o.alive) return o.causeOfDeath || 'Died';
+  if (o.ageTurns < 0) return 'Not yet born';
   return `Alive — ${describeTurnSpan(o.ageTurns, turnUnit)} old`;
 }
 
