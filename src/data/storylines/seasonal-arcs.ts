@@ -19,7 +19,7 @@ export const SEASONAL_STORYLINES: StorylineDefinition[] = [
         id: 'rival-return-1',
         delayMin: 0,
         delayMax: 0,
-        narrativeText: 'A scent you have not smelled in months hits on the wind. The rival is back in {{region.name}}, heavier now. Fresh scrapes and scent marks appear along your boundary.',
+        narrativeText: 'A scent you have not smelled in months hits on the wind. The rival is back, heavier now. Fresh scrapes and scent marks appear along your boundary.',
         statEffects: [
           { stat: StatId.ADV, amount: 10, duration: 4, label: '+ADV (rival returns)' },
           { stat: StatId.TRA, amount: 8, duration: 3, label: '+TRA (territory threat)' },
@@ -75,7 +75,7 @@ export const SEASONAL_STORYLINES: StorylineDefinition[] = [
         id: 'flood-1',
         delayMin: 0,
         delayMax: 0,
-        narrativeText: 'Rain does not stop. The streams crossing {{region.name}} run brown and fast, water climbing the banks hour by hour. Low ground is already underwater.',
+        narrativeText: 'Rain does not stop. Every stream you know runs brown and fast, water climbing the banks hour by hour. Low ground is already underwater.',
         statEffects: [
           { stat: StatId.CLI, amount: 8, duration: 3, label: '+CLI (rising water)' },
           { stat: StatId.TRA, amount: 6, duration: 3, label: '+TRA (flood threat)' },
@@ -129,7 +129,7 @@ export const SEASONAL_STORYLINES: StorylineDefinition[] = [
         id: 'outbreak-1',
         delayMin: 0,
         delayMax: 0,
-        narrativeText: 'Others of your kind are lying still, breathing fast and shallow, too weak to move when you approach. The sick smell wrong. More of them appear each day across {{region.name}}.',
+        narrativeText: 'Others of your kind are lying still, breathing fast and shallow, too weak to move when you approach. The sick smell wrong. More of them every day, wherever you go.',
         statEffects: [
           { stat: StatId.TRA, amount: 10, duration: 4, label: '+TRA (epidemic fear)' },
           { stat: StatId.IMM, amount: 8, duration: 4, label: '+IMM (immune activation)' },
