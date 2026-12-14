@@ -30,8 +30,14 @@ export const POLAR_BEAR_CONFIG: SpeciesConfig = {
   },
 
   weight: {
+    // Lethal below 45% of a healthy weight for the bear's sex and age: a
+    // grown female of about 400 lb starves below about 180 lb, a grown male
+    // of about 800 lb below 360 lb
     starvationDeath: 150,
-    starvationDebuff: 280,
+    starvationFraction: 0.45,
+    healthyAdult: { male: 800, female: 400 },
+    adultAgeMonths: 72,
+    starvationDebuff: 210,
     vulnerabilityThreshold: 300,
     minFloor: 100,
     debuffMaxPenalty: 20,
@@ -81,10 +87,12 @@ export const POLAR_BEAR_CONFIG: SpeciesConfig = {
   },
 
   seasonalWeight: {
-    spring: 2.5,    // Sea ice still holds, prime seal hunting
-    summer: -3.5,   // Ice breakup, forced ashore, fasting begins
-    autumn: -1.0,   // Waiting for freeze-up, limited terrestrial foraging
-    winter: 1.5,    // Ice returns, hunting resumes but daylight is scarce
+    // Most of a polar bear's year of fat comes in spring, from ringed seal
+    // pups on the ice; on land in summer and autumn it fasts
+    spring: 10,     // Seal pupping season on the sea ice
+    summer: -4,     // Ice breakup, forced ashore, fasting
+    autumn: -1.5,   // Waiting for freeze-up, little to eat on land
+    winter: 2,      // Ice returns, hunting resumes but daylight is scarce
     foragingBonus: 0.8,
   },
 
@@ -121,10 +129,11 @@ export const POLAR_BEAR_CONFIG: SpeciesConfig = {
     autoMatingProbability: 0,  // Reproduction handled by existing legacy events
     maleCompetition: {
       enabled: true,
-      baseWinProb: 0.45,
-      maxWinProb: 0.70,
-      minWinProb: 0.10,
-      heaFactor: 0.004,
+      // Most contests go to the bigger, fitter male
+      baseWinProb: 0.40,
+      maxWinProb: 0.60,
+      minWinProb: 0.05,
+      heaFactor: 0.002,
       weightReferencePoint: 500,
       weightFactor: 0.0002,
       lowStressThreshold: 25,
@@ -154,10 +163,16 @@ export const POLAR_BEAR_CONFIG: SpeciesConfig = {
     offspringLabelTriple: 'triplet cubs',
     dependenceTurns: 30,    // ~2.5 years in months
     maturationTurns: 60,    // ~5 years to full maturity
+    // Cubs die while still with their mother too, mostly of starvation in her
+    // poor years: about half survive to weaning in Western Hudson Bay
+    dependentSurvival: 0.990,
+    // A father's cubs also share their mother's risks: her death, and males
+    // that kill cubs (about a quarter of a mother's cubs are lost those ways)
+    siredDependentSurvival: 0.980,
     offspringBaseSurvival: 0.994,
     offspringSurvivalWinterPenalty: 0.012,
     offspringSurvivalSummerBonus: 0.002,
-    offspringSurvivalYoungPenalty: 0.015,
+    offspringSurvivalYoungPenalty: 0.01,
     offspringSurvivalYoungThreshold: 6,
     offspringSurvivalMin: 0.80,
     offspringSurvivalMax: 0.995,

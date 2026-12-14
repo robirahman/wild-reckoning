@@ -42,22 +42,44 @@ zeros and occasional very high values.
 | Turn unit | week | |
 
 ### Polar Bear (*Ursus maritimus*)
-| Parameter | Target | Notes |
-|-----------|--------|-------|
-| Lifespan | 15-20 years (median wild) | Max ~30y |
-| Adult weight | 330-1,500 lbs | Females 330-650, males 770-1,500 |
-| r/K type | K-selected | 1-3 cubs every 3-4 years |
-| Cub survival | ~46% to maturity | High parental investment, 2.5y dependency |
+Western Hudson Bay, from age 3 (newly independent). A declining population: it fell
+from about 1,200 bears in 1987 to about 935 in 2004 (Regehr et al. 2007), so realistic
+lifetime fitness is somewhat under the replacement value of 2.
+
+| Parameter | Target | Game (150 lives, cautious play) |
+|-----------|--------|------|
+| Prime-adult survival | Females 0.93/yr (Regehr et al. 2007); males lower | Mean age at death 11.2 y, median 10 |
+| Reach breeding age (4) from 3 | Most | 94% |
+| Litters | 1–3 cubs (mean ~1.6), about every 3 years; cubs weaned at ~2.5 y | ~1.5 cubs per litter; a female re-mates the spring after losing her cubs |
+| Cub survival to adulthood (5 y) | Roughly 35–45%: about half survive to weaning | ~30% of a mother's cubs, ~45% of a father's (no infanticide or mother's death in his) |
+| Offspring reaching adulthood, among breeders | About 1.5–2 per sex (declining population) | Female 1.75, male 1.03 before the last male tweak (contest base 0.30 → 0.40) |
+| Causes of death | Starvation in the ice-free season leads; fights between bears, drowning, human kills, old age | Starvation 50%, fights 20%, drowning 13%, old age 9%, disease 5% |
 | Turn unit | month | |
 
+How it is modelled: weight follows the sea-ice year (spring seal hunting +10 lb a
+month; fasting on land in summer and autumn; one long fast a year with a 6% chance
+of starving), and starvation thresholds scale with each sex's healthy weight
+(about 400 lb for a female, 800 lb for a male). Cubs die while still with their mother
+(`dependentSurvival`); a father's cubs also carry their mother's risks
+(`siredDependentSurvival`). Males mate by fighting a rival (`grapple`) or by facing him
+down (`circle and test`, settled by the dominance contest).
+
 ### Green Sea Turtle (*Chelonia mydas*)
-| Parameter | Target | Notes |
-|-----------|--------|-------|
-| Lifespan | 60-100 years (median ~80y) | Among longest-lived vertebrates |
-| Adult weight | 150-420 lbs | Can reach 500+ |
-| r/K type | r/K intermediate | Large clutches (80-120 eggs), low survival |
-| Hatchling survival | ~6% to maturity | Predation, light pollution, boats |
-| Turn unit | month | Maturity at ~20 years |
+Caribbean (Tortuguero rookery and its foraging grounds), from age 15 (juvenile).
+
+| Parameter | Target | Game (150 lives, cautious play) |
+|-----------|--------|------|
+| Juvenile survival | 0.89/yr where protected, 0.76 where hunted or fished (Bjorndal, Bolten & Chaloupka 2003, Bahamas) | 53% reach breeding age (20) from 15 |
+| Adult survival | 0.85/yr at Tortuguero, low because of the Nicaraguan turtle fishery (Troëng & Chaloupka 2007) | Mean age at death 25.5 y, median 20.8 |
+| Remigration | Most females return to nest after 2 or 3 years (Troëng & Chaloupka 2007) | 24 months' rest after nesting, so 2 or 3 years |
+| Clutches | Several clutches of ~100 eggs a season; well under 1% of eggs reach adulthood | Each season is three hatchling records standing for its eggs; most of the loss falls in the first year |
+| Offspring reaching adulthood, among breeders | About 2 per sex | Female 1.88, male 1.32 before the last male tweak (courtship success 0.45 → 0.50) |
+| Causes of death | Fisheries and boat strikes for adults; sharks, especially for juveniles; fibropapillomatosis | Sharks 44% (mostly juveniles), fishing 25%, boat strikes 17%, disease 7% |
+| Turn unit | month | Maturity at 20 in the game |
+
+Event odds are literal (`deathChanceMax` 0.25), with per-encounter lethality set from
+how often each event fires (about one net, two longline and two trawl encounters a
+year). Males mate in the breeding shallows (`turtle-male-courtship`).
 
 ### Monarch Butterfly (*Danaus plexippus*)
 | Parameter | Target | Notes |

@@ -707,7 +707,7 @@ export const POLAR_BEAR_EVENTS: GameEvent[] = [
       {
         id: 'circle-and-test',
         label: 'Circle and test his resolve',
-        description: 'Pace around him, jaw-gape, assess whether he will back down without a full fight',
+        description: 'Pace around him, jaw-gape, and see whether he backs down without a full fight. If he does, the female is yours.',
         narrativeResult:
           'You circle, head low, mouth open, showing canines. He turns to face you. You lunge and snap the air near his face. He flinches but holds. You snap again. He does not move.',
         statEffects: [
@@ -716,6 +716,8 @@ export const POLAR_BEAR_EVENTS: GameEvent[] = [
         ],
         consequences: [
           { type: 'modify_weight', amount: -2 },
+          // The dominance contest (maleCompetition) decides whether he yields
+          { type: 'set_flag', flag: 'attempted-dominance-challenge' },
         ],
         revocable: false,
         style: 'default',
@@ -1120,8 +1122,10 @@ export const POLAR_BEAR_EVENTS: GameEvent[] = [
       { type: 'no_flag', flag: 'mated-this-season' },
       { type: 'no_flag', flag: 'cubs-dependent' },
     ],
-    weight: 12,
-    cooldown: 36,  // Real polar bears breed every 3-4 years (cub dependency 2.5y)
+    weight: 16,
+    // Once a spring. Cubs at heel already keep her from breeding (2.5 years in
+    // Western Hudson Bay); a female who loses her cubs can mate the next spring
+    cooldown: 10,
     tags: ['reproduction', 'social'],
   },
 
@@ -1268,7 +1272,7 @@ export const POLAR_BEAR_EVENTS: GameEvent[] = [
         statEffects: [{ stat: StatId.TRA, amount: 5, label: '+TRA' }],
         consequences: [{ type: 'modify_weight', amount: -3 }],
         revocable: false,
-        style: 'danger',
+        style: 'default',
       },
       {
         id: 'pb-infanticide-abandon',
@@ -1630,7 +1634,8 @@ export const POLAR_BEAR_EVENTS: GameEvent[] = [
         footnote: '(Starvation)',
         statEffects: [],
         consequences: [
-          { type: 'death', cause: 'Starvation. The ice did not return in time.' },
+          // The sub-event's chance is the roll: about 6% of bears that reach this point die
+          { type: 'death', cause: 'Starvation. The ice did not return in time.', rolled: true },
         ],
       },
     ],
@@ -1639,7 +1644,7 @@ export const POLAR_BEAR_EVENTS: GameEvent[] = [
       { type: 'season', seasons: ['summer', 'autumn'] },
     ],
     weight: 14,
-    cooldown: 3,
+    cooldown: 12, // The long fast comes once a year, between breakup and freeze-up
     tags: ['environmental', 'starvation', 'ice'],
     footnote: 'Polar bears depend on sea ice to hunt seals. As ice-free periods lengthen, bears face extended fasts that deplete their fat reserves. Starvation is an increasing cause of mortality.',
   },
