@@ -268,6 +268,10 @@ const deerEvents: GameEvent[] = [
     category: 'predator',
     narrativeText:
       'Your ears lock forward. Something in the branches, motionless. Cat-smell, faint. You freeze and your nostrils open wide. A spotted shape on a low limb, flat against the bark, its eyes fixed on you. You stomp once. It does not move. You stomp again. Its gaze shifts to something smaller in the brush below, and the pressure in your chest releases. You blow out hard through your nose and back away.',
+    narrativeVariants: [
+      'Cat smell, faint, from above. Your ears swing forward and hold. On a low limb, pressed flat to the bark, a spotted shape lies still, its eyes on you. You freeze, nostrils wide. You stomp. Nothing. You stomp again. Its eyes slide off you, down to something small moving in the brush. The tightness in your chest lets go. You blow hard through your nose and back away.',
+      'Something on a low branch is too still to be branch. Your nostrils open wide: cat, faint. A spotted body lies flat along the limb, watching you. You freeze, then strike the ground with a forehoof. It does not move. You strike again. Its head turns toward a rustle in the brush below it, and the pressure in your chest eases. You snort hard and back away.',
+    ],
     statEffects: [
       { stat: StatId.TRA, amount: 8, label: '+TRA' },
       { stat: StatId.ADV, amount: 5, label: '+ADV' },
@@ -889,6 +893,10 @@ const deerEvents: GameEvent[] = [
     category: 'environmental',
     narrativeText:
       'A big fallen trunk across the slope, roots torn up. Dry ground underneath, deep leaves, no wind. You fold your legs and settle in. Your body warms the small space. The air is still here. You bring up your cud and chew.',
+    narrativeVariants: [
+      'A trunk lies across the slope where it fell, its roots torn out of the ground. Under it the leaves are deep and dry, and the wind does not reach. You fold your legs and lie down. The small space warms with your body. You bring up your cud and chew.',
+      'Under the big downed trunk on the slope, the ground is dry. Torn roots overhead, deep leaves beneath, no wind. You fold down into it. Your warmth fills the space. The air is still. Cud comes up, and you chew.',
+    ],
     statEffects: [
       { stat: StatId.CLI, amount: -6, label: '-CLI' },
       { stat: StatId.TRA, amount: -4, label: '-TRA' },
