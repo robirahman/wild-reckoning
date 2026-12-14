@@ -489,6 +489,11 @@ export function checkDeathConditions(store: GameStore): void {
   }
 
   if (state.reproduction.type === 'semelparous' && state.reproduction.spawned) {
+    // Some live on for a while after spawning: a female octopus guards her eggs
+    const repro = config.reproduction;
+    const afterwards = repro.type === 'semelparous' ? repro.postSpawnTurns?.[animal.sex] ?? 0 : 0;
+    const spawnedOn = state.reproduction.spawnedOnTurn ?? state.time.turn;
+    if (state.time.turn - spawnedOn < afterwards) return;
     state.killAnimal(
       'Having completed the spawning that was your life\'s purpose, your body gives out. ' +
       'The cycle is complete.'

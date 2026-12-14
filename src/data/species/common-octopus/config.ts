@@ -131,6 +131,11 @@ export const COMMON_OCTOPUS_CONFIG: SpeciesConfig = {
     spawningMigrationFlag: 'den-search-begun',
     spawningGroundsFlag: 'brooding-den-found',
     spawningCompleteFlag: 'eggs-laid',
+    // A female guards her eggs without eating until they hatch (about a month
+    // in Mediterranean summer water) and dies soon after; a male declines for
+    // weeks after mating. The brooding and senescence events fill this time;
+    // these are upper limits
+    postSpawnTurns: { female: 8, male: 6 },
     maleCompetition: {
       enabled: true,
       baseWinProb: 0.30,

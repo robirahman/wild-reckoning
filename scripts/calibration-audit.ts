@@ -38,7 +38,7 @@ const pct = (n: number, d: number) => `${Math.round((100 * n) / Math.max(1, d))}
 interface Life { sex: 'male' | 'female'; years: number; adult: boolean; fitness: number; category: string }
 
 const species = (only ?? getAllSpeciesIds()).filter((id) => !isCaptive(getSpeciesBundle(id).config) && id !== 'honeybee-worker');
-console.log('| Species | Lives | Mean life (y) | Median (y) | Reach breeding age | Young reaching adulthood, among breeders (F / M) | Mean over all lives | Main causes of death |');
+console.log('| Species | Lives | Mean life (y) | Median (y) | Reach breeding age (spawn, for one-time breeders) | Young reaching adulthood, among breeders (F / M) | Mean over all lives | Main causes of death |');
 console.log('|---|---|---|---|---|---|---|---|');
 for (const id of species) {
   const bundle = getSpeciesBundle(id);
@@ -61,10 +61,16 @@ for (const id of species) {
     }
     const summary = game.getRunSummary();
     const fitness = summary.totalFitness ?? 0;
+    // Species that breed once count as adults only if they actually spawned
+    const reproduction = (game as unknown as { _store: { getState(): { reproduction: { type: string; spawned?: boolean } } } })
+      ._store.getState().reproduction;
+    const adult = reproduction.type === 'semelparous'
+      ? !!reproduction.spawned || fitness > 0
+      : fitness > 0 || summary.ageMonths >= breedingAgeMonths(bundle.config);
     lives.push({
       sex,
       years: summary.ageMonths / 12,
-      adult: fitness > 0 || summary.ageMonths >= breedingAgeMonths(bundle.config),
+      adult,
       fitness,
       category: game.isAlive ? 'alive' : (summary.causeCategory ?? 'other'),
     });

@@ -399,6 +399,7 @@ export const createTurnSlice: GameSlice<TurnSlice> = (set, get) => ({
             reproduction: {
               ...state.reproduction,
               spawned: true,
+              spawnedOnTurn: state.time.turn,
               eggCount,
               estimatedSurvivors,
               totalFitness: estimatedSurvivors,
@@ -937,6 +938,7 @@ export const createTurnSlice: GameSlice<TurnSlice> = (set, get) => ({
           currentReproduction = {
             ...currentReproduction,
             spawned: true,
+            spawnedOnTurn: newTime.turn,
             eggCount,
             estimatedSurvivors,
             totalFitness: estimatedSurvivors,

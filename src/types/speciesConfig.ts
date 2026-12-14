@@ -108,6 +108,12 @@ export interface SemelparousReproConfig {
   spawningGroundsFlag: GameFlag;
   spawningCompleteFlag: GameFlag;
   maleCompetition: MaleCompetitionConfig;
+  /**
+   * Turns an animal lives on after spawning before its body gives out: a
+   * female octopus guards her eggs for weeks. Unset, it dies on the turn it
+   * spawns, as a spent salmon does within days.
+   */
+  postSpawnTurns?: { male: number; female: number };
 }
 
 export type ReproductionConfig = IteroparousReproConfig | SemelparousReproConfig;

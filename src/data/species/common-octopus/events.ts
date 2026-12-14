@@ -116,6 +116,7 @@ export const COMMON_OCTOPUS_EVENTS: GameEvent[] = [
       },
     ],
     conditions: [
+      { type: 'no_flag', flag: 'brooding' },
       { type: 'species', speciesIds: ['common-octopus'] },
       { type: 'has_flag', flag: 'settled-on-reef' },
       { type: 'no_flag', flag: 'first-hunt-success' },
@@ -212,6 +213,7 @@ export const COMMON_OCTOPUS_EVENTS: GameEvent[] = [
       },
     ],
     conditions: [
+      { type: 'no_flag', flag: 'brooding' },
       { type: 'species', speciesIds: ['common-octopus'] },
       { type: 'has_flag', flag: 'first-hunt-success' },
       { type: 'age_range', min: 4 },
@@ -323,6 +325,7 @@ export const COMMON_OCTOPUS_EVENTS: GameEvent[] = [
       },
     ],
     conditions: [
+      { type: 'no_flag', flag: 'brooding' },
       { type: 'species', speciesIds: ['common-octopus'] },
       { type: 'has_flag', flag: 'first-hunt-success' },
     ],
@@ -349,6 +352,7 @@ export const COMMON_OCTOPUS_EVENTS: GameEvent[] = [
       { type: 'modify_weight', amount: 0.1 },
     ],
     conditions: [
+      { type: 'no_flag', flag: 'brooding' },
       { type: 'species', speciesIds: ['common-octopus'] },
       { type: 'has_flag', flag: 'settled-on-reef' },
     ],
@@ -395,6 +399,7 @@ export const COMMON_OCTOPUS_EVENTS: GameEvent[] = [
       },
     ],
     conditions: [
+      { type: 'no_flag', flag: 'brooding' },
       { type: 'species', speciesIds: ['common-octopus'] },
       { type: 'has_flag', flag: 'first-hunt-success' },
       { type: 'age_range', min: 5 },
@@ -1027,6 +1032,7 @@ export const COMMON_OCTOPUS_EVENTS: GameEvent[] = [
     ],
     consequences: [
       { type: 'modify_weight', amount: -0.5 },
+      { type: 'set_flag', flag: 'brooding-vigil' },
     ],
     conditions: [
       { type: 'species', speciesIds: ['common-octopus'] },
@@ -1080,7 +1086,8 @@ export const COMMON_OCTOPUS_EVENTS: GameEvent[] = [
       { type: 'species', speciesIds: ['common-octopus'] },
       { type: 'sex', sex: 'female' },
       { type: 'has_flag', flag: 'brooding' },
-      { type: 'age_range', min: 14 },
+      // After at least one week of guarding them
+      { type: 'has_flag', flag: 'brooding-vigil' },
     ],
     weight: 30,
     tags: ['reproduction'],
@@ -1117,7 +1124,8 @@ export const COMMON_OCTOPUS_EVENTS: GameEvent[] = [
       { type: 'species', speciesIds: ['common-octopus'] },
       { type: 'sex', sex: 'male' },
       { type: 'has_flag', flag: 'mating-complete' },
-      { type: 'age_range', min: 14 },
+      // Weeks of decline after mating come first
+      { type: 'has_flag', flag: 'eggs-laid' },
     ],
     weight: 40,
     tags: ['health'],
@@ -1174,6 +1182,7 @@ export const COMMON_OCTOPUS_EVENTS: GameEvent[] = [
       },
     ],
     conditions: [
+      { type: 'no_flag', flag: 'brooding' },
       { type: 'species', speciesIds: ['common-octopus'] },
       { type: 'has_flag', flag: 'first-hunt-success' },
     ],

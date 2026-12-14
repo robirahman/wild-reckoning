@@ -32,6 +32,8 @@ export interface IteroparousReproductionState {
 export interface SemelparousReproductionState {
   type: 'semelparous';
   spawned: boolean;
+  /** The turn it spawned, for species that live on for a while after */
+  spawnedOnTurn?: number;
   eggCount: number;
   estimatedSurvivors: number;
   totalFitness: number;
