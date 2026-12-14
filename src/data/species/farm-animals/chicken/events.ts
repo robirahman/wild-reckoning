@@ -184,7 +184,7 @@ export const CHICKEN_EVENTS: GameEvent[] = [
     narrativeText: 'Hands grab your legs in the dark. You are upside down, then inside a crate. Hours of noise and motion. Then bright light, cold metal on your feet, and water that jolts through your whole body.',
     statEffects: [],
     consequences: [
-      { type: 'death', cause: 'Slaughtered at processing plant after reaching market weight of approximately 6 lbs in 42 days.' },
+      { type: 'death', cause: 'Slaughtered. Hung by the feet on a moving line, the jolt of the water, then the blade.' },
     ],
     conditions: [
       { type: 'backstory', backstoryTypes: ['broiler'] },

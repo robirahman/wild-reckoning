@@ -62,7 +62,7 @@ export const POLAR_BEAR_EVENTS: GameEvent[] = [
     type: 'active',
     category: 'foraging',
     narrativeText:
-      'Bearded seals hauled out on a low ice shelf. You approach from downwind, belly to the ice. At thirty meters you sprint. The seals roll toward the water but you reach the nearest one before it slides off the edge.',
+      'Bearded seals hauled out on a low ice shelf. You approach from downwind, belly to the ice. A short rush away, you sprint. The seals roll toward the water but you reach the nearest one before it slides off the edge.',
     statEffects: [
       { stat: StatId.HOM, amount: -6, label: '-HOM' },
       { stat: StatId.ADV, amount: -3, label: '-ADV' },
@@ -149,7 +149,7 @@ export const POLAR_BEAR_EVENTS: GameEvent[] = [
     type: 'active',
     category: 'foraging',
     narrativeText:
-      'Seal scent near a crack in the ice. You stalk, but the ice here is thin. Each step creaks. Twenty meters out, the surface gives way beneath your hindquarters. You plunge in to your chest. The seal is gone. You haul out, soaked, shivering.',
+      'Seal scent near a crack in the ice. You stalk, but the ice here is thin. Each step creaks. Partway out, the surface gives way beneath your hindquarters. You plunge in to your chest. The seal is gone. You haul out, soaked, shivering.',
     statEffects: [
       { stat: StatId.HOM, amount: 6, label: '+HOM' },
       { stat: StatId.CLI, amount: 5, label: '+CLI' },
@@ -507,7 +507,7 @@ export const POLAR_BEAR_EVENTS: GameEvent[] = [
     type: 'active',
     category: 'social',
     narrativeText:
-      'The female\'s scent trail winds through the pressure ridges, warm against the sterile cold. Another male steps from behind a hummock. Heavy, scarred muzzle, breath pluming. He sees you and stops. Lowers his head. Opens his mouth. The female watches from fifty meters away.',
+      'The female\'s scent trail winds through the pressure ridges, warm against the sterile cold. Another male steps from behind a hummock. Heavy, scarred muzzle, breath pluming. He sees you and stops. Lowers his head. Opens his mouth. The female watches from a distance.',
     statEffects: [
       { stat: StatId.TRA, amount: 8, label: '+TRA' },
       { stat: StatId.ADV, amount: 6, label: '+ADV' },
@@ -874,7 +874,7 @@ export const POLAR_BEAR_EVENTS: GameEvent[] = [
       {
         id: 'pb-accept-mate',
         label: 'Accept the boar',
-        description: 'Mate and prepare for autumn denning. Pregnancy lasts ~8 months.',
+        description: 'Mate. If it takes, the pull to dig into the snow will come when the days grow short.',
         narrativeResult: 'You allow him to approach. The mating is brief. For the next week you walk together across the ice. Then he wanders off. The embryos will not implant until you den in autumn.',
         statEffects: [
           { stat: StatId.WIS, amount: 3, label: '+WIS' },

@@ -349,7 +349,7 @@ export const ARCTIC_TERN_EVENTS: GameEvent[] = [
       {
         id: 'detour-around',
         label: 'Detour around',
-        description: 'Add miles to avoid the worst of the weather.',
+        description: 'Fly the long way around the worst of it.',
         narrativeResult: 'You angle east. The storm passes to the west, rain sheets trailing behind it. The detour burns through your fat reserves.',
         statEffects: [
           { stat: StatId.WIS, amount: 3, label: '+WIS' },
@@ -519,7 +519,7 @@ export const ARCTIC_TERN_EVENTS: GameEvent[] = [
       {
         id: 'tern-accept-gift',
         label: 'Accept the gift and mate',
-        description: 'Begin the nesting cycle. Gestation is ~3 weeks.',
+        description: 'Take the fish. Soon after, the urge to scrape a nest and lay.',
         narrativeResult: 'You take the fish from his beak. He mounts. The eggs will develop inside you over the next three weeks.',
         statEffects: [
           { stat: StatId.WIS, amount: 2, label: '+WIS' },
@@ -607,7 +607,7 @@ export const ARCTIC_TERN_EVENTS: GameEvent[] = [
     id: 'tern-colony-nest-fight',
     type: 'active',
     category: 'reproduction',
-    narrativeText: 'A rival pair holds the central scrape you used last season. The female mantles over it, wings spread, beak up. Her mate dive-bombs you from above. Edge nests lose eggs three times as often to skuas.',
+    narrativeText: 'A rival pair holds the central scrape you used last season. The female mantles over it, wings spread, beak up. Her mate dive-bombs you from above. At the edge, the skuas take eggs again and again.',
     statEffects: [
       { stat: StatId.ADV, amount: 6, label: '+ADV' },
     ],
@@ -615,7 +615,7 @@ export const ARCTIC_TERN_EVENTS: GameEvent[] = [
       {
         id: 'dive-bomb-defend',
         label: 'Dive-bomb the rivals and reclaim the scrape',
-        description: 'Central colony position means 3x fewer eggs lost to skuas',
+        description: 'In the middle of the colony, the skuas rarely reach the eggs.',
         narrativeResult: 'You dive at the rival female and strike her with your wing. She strikes back. Feathers scatter. Your mate attacks from the other side. The rival pair breaks and retreats to the colony edge. The central scrape is yours.',
         statEffects: [
           { stat: StatId.HOM, amount: 6, label: '+HOM' },
@@ -630,7 +630,7 @@ export const ARCTIC_TERN_EVENTS: GameEvent[] = [
       {
         id: 'accept-edge',
         label: 'Accept a position on the colony edge',
-        description: 'No fight, but 3x higher skua predation on your eggs',
+        description: 'No fight, but at the edge the skuas come for your eggs.',
         narrativeResult: 'You bank away and settle on the periphery. Unclaimed scrapes in sparse gravel. Fewer neighbors. You begin to hollow out a depression, exposed to the open sky.',
         statEffects: [
           { stat: StatId.TRA, amount: 5, label: '+TRA' },
@@ -871,7 +871,7 @@ export const ARCTIC_TERN_EVENTS: GameEvent[] = [
       {
         id: 'fly-around',
         label: 'Fly around the slick',
-        description: 'Add miles to avoid contamination.',
+        description: 'Fly the long way around the slick.',
         narrativeResult: 'You fly wide around the slick. The detour burns energy, but your feathers stay clean and waterproof.',
         statEffects: [
           { stat: StatId.WIS, amount: 3, label: '+WIS' },

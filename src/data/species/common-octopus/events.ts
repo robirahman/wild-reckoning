@@ -458,7 +458,7 @@ export const COMMON_OCTOPUS_EVENTS: GameEvent[] = [
         id: 'ink-and-jet',
         label: 'Ink cloud and jet away',
         description: 'Release a cloud of ink and blast away with your siphon.',
-        narrativeResult: 'You fire a dense cloud of ink at the moray. Your siphon fires in the same instant, driving you backward. The moray lunges into the ink, biting at nothing. You squeeze into an unfamiliar crevice thirty meters away.',
+        narrativeResult: 'You fire a dense cloud of ink at the moray. Your siphon fires in the same instant, driving you backward. The moray lunges into the ink, biting at nothing. You squeeze into an unfamiliar crevice far along the reef.',
         statEffects: [
           { stat: StatId.TRA, amount: 5, duration: 3, label: '+TRA' },
           { stat: StatId.ADV, amount: -3, duration: 2, label: '-ADV' },
@@ -570,7 +570,7 @@ export const COMMON_OCTOPUS_EVENTS: GameEvent[] = [
     id: 'octopus-conger-eel',
     type: 'passive',
     category: 'predator',
-    narrativeText: 'A conger eel emerges from the deeper reef at dusk. Three meters of muscle with a gape wide enough to take you whole. It slides past your den entrance. Your chromatophores match the crevice interior. It does not see you.',
+    narrativeText: 'A conger eel emerges from the deeper reef at dusk. A rope of muscle many times your length, with a gape wide enough to take you whole. It slides past your den entrance. Your chromatophores match the crevice interior. It does not see you.',
     statEffects: [
       { stat: StatId.ADV, amount: 6, label: '+ADV' },
       { stat: StatId.TRA, amount: 4, label: '+TRA' },
@@ -612,7 +612,7 @@ export const COMMON_OCTOPUS_EVENTS: GameEvent[] = [
         id: 'jet-straight',
         label: 'Just jet away',
         description: 'Raw speed. No tricks.',
-        narrativeResult: 'Your siphon fires with everything your mantle can produce. The grouper chases for twenty meters, then stops. Your mantle is sore.',
+        narrativeResult: 'Your siphon fires with everything your mantle can produce. The grouper chases a short way, then stops. Your mantle is sore.',
         statEffects: [
           { stat: StatId.HEA, amount: -2, label: '-HEA' },
         ],
@@ -644,7 +644,7 @@ export const COMMON_OCTOPUS_EVENTS: GameEvent[] = [
     id: 'octopus-rival-encounter',
     type: 'active',
     category: 'social',
-    narrativeText: 'Another octopus has occupied a den thirty meters away. Its skin is dark with aggression patterns. Your suckers taste its chemical trace on the reef between you.',
+    narrativeText: 'Another octopus has taken a den a short way along the reef. Its skin is dark with aggression patterns. Your suckers taste its chemical trace on the reef between you.',
     statEffects: [],
     choices: [
       {
@@ -714,7 +714,7 @@ export const COMMON_OCTOPUS_EVENTS: GameEvent[] = [
         id: 'ink-retreat',
         label: 'Jet ink and retreat',
         description: 'Release ink and flee. Find another den.',
-        narrativeResult: 'You release a mucus-bound ink cloud. The rival strikes the decoy. You jet backward, skin blanching white. Twenty meters away, you squeeze into a crack. The den is lost. You are whole.',
+        narrativeResult: 'You release a mucus-bound ink cloud. The rival strikes the decoy. You jet backward, skin blanching white. Farther along the reef, you squeeze into a crack. The den is lost. You are whole.',
         statEffects: [
           { stat: StatId.TRA, amount: 5, label: '+TRA' },
         ],
@@ -871,7 +871,7 @@ export const COMMON_OCTOPUS_EVENTS: GameEvent[] = [
     id: 'octopus-den-competition',
     type: 'active',
     category: 'reproduction',
-    narrativeText: 'A deep crevice with steady current flowing through a crack behind it. Another female is wedged inside, chromatophores flashing dark red and white. She has not laid eggs yet either. The exposed crevice thirty meters away has sluggish flow.',
+    narrativeText: 'A deep crevice with steady current flowing through a crack behind it. Another female is wedged inside, chromatophores flashing dark red and white. She has not laid eggs yet either. The exposed crevice nearby has sluggish flow.',
     statEffects: [
       { stat: StatId.ADV, amount: 5, label: '+ADV' },
     ],
@@ -880,7 +880,7 @@ export const COMMON_OCTOPUS_EVENTS: GameEvent[] = [
         id: 'arm-wrestle-den',
         label: 'Arm-wrestle her out of the crevice',
         description: 'Better oxygen flow means more eggs hatch, but she will fight',
-        narrativeResult: 'You drive arms into the crevice mouth. Suckers grip and rip free and re-attach. She is strong. You are relentless. You drag her out inch by inch. She jets away in ink. The den is yours.',
+        narrativeResult: 'You drive arms into the crevice mouth. Suckers grip and rip free and re-attach. She is strong. You are relentless. You drag her out, a sucker\'s width at a time. She jets away in ink. The den is yours.',
         statEffects: [
           { stat: StatId.HOM, amount: 6, label: '+HOM' },
           { stat: StatId.ADV, amount: -5, label: '-ADV' },

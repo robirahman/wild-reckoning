@@ -179,7 +179,7 @@ const wolfEvents: GameEvent[] = [
     type: 'passive',
     category: 'foraging',
     narrativeText:
-      'The snow crust supports the deer but not you. Every stride punches through, the sharp edges cutting your legs. The deer floats across the surface ahead of you. After two hundred yards your lungs burn. The deer is gone. You stop, panting, legs bleeding. You burned more than you will replace today.',
+      'The snow crust supports the deer but not you. Every stride punches through, the sharp edges cutting your legs. The deer floats across the surface ahead of you. The chase goes on and on, and your lungs burn. The deer is gone. You stop, panting, legs bleeding. You burned more than you will replace today.',
     statEffects: [
       { stat: StatId.HOM, amount: 10, label: '+HOM' },
       { stat: StatId.ADV, amount: 6, label: '+ADV' },
@@ -246,7 +246,7 @@ const wolfEvents: GameEvent[] = [
       {
         id: 'gorge-kill',
         label: 'Gorge on everything you can hold',
-        description: 'A wolf can consume twenty pounds in one sitting',
+        description: 'Eat until your belly drags.',
         statEffects: [
           { stat: StatId.HOM, amount: 5, label: '+HOM' },
         ],
@@ -271,7 +271,7 @@ const wolfEvents: GameEvent[] = [
     type: 'passive',
     category: 'foraging',
     narrativeText:
-      'A snowshoe hare explodes from under a spruce bough. You lunge and catch it mid-leap. A quick crunch of bone. Barely two pounds. You swallow it in three bites, bones and all, and lick blood from your muzzle.',
+      'A snowshoe hare explodes from under a spruce bough. You lunge and catch it mid-leap. A quick crunch of bone. Barely a mouthful. You swallow it in three bites, bones and all, and lick blood from your muzzle.',
     statEffects: [
       { stat: StatId.HOM, amount: -2, label: '-HOM' },
     ],
@@ -421,7 +421,7 @@ const wolfEvents: GameEvent[] = [
     type: 'passive',
     category: 'social',
     narrativeText:
-      'The alpha begins. A single low note from his chest rising into the cold air. The others join: the alpha female a third higher, the yearlings adding wavering harmonics. You add your voice. The vibration fills your ribs, your teeth, your bones. The sound carries for miles.',
+      'The alpha begins. A single low note from his chest rising into the cold air. The others join: the breeding female higher, the yearlings adding wavering harmonics. You add your voice. The vibration fills your ribs, your teeth, your bones. The sound rolls out over the trees and keeps going.',
     statEffects: [
       { stat: StatId.WIS, amount: 4, label: '+WIS' },
       { stat: StatId.TRA, amount: -6, label: '-TRA' },
@@ -461,7 +461,7 @@ const wolfEvents: GameEvent[] = [
     type: 'passive',
     category: 'social',
     narrativeText:
-      'The pack moves single file along the territory boundary, each wolf stepping in the tracks ahead. You pause at a scent post, a spruce stump saturated with years of urine marks, and add your own. You mark seven more posts along fifteen miles of boundary.',
+      'The pack moves single file along the territory boundary, each wolf stepping in the tracks ahead. You pause at a scent post, a spruce stump saturated with years of urine marks, and add your own. You mark seven more posts along the boundary before the light goes.',
     statEffects: [
       { stat: StatId.HOM, amount: 4, label: '+HOM' },
       { stat: StatId.WIS, amount: 2, label: '+WIS' },
@@ -709,7 +709,7 @@ const wolfEvents: GameEvent[] = [
         style: 'danger',
         deathChance: {
           probability: 0.12,
-          cause: 'Tracked by GPS collar data. Shot from a helicopter.',
+          cause: 'A thudding roar came in low over the open ground and stayed on you however you ran. A crack from above, and your legs went.',
           statModifiers: [{ stat: StatId.HEA, factor: -0.002 }],
         },
       },
@@ -739,7 +739,7 @@ const wolfEvents: GameEvent[] = [
     type: 'active',
     category: 'predator',
     narrativeText:
-      'Six wolves on the ridge at first light. Tight formation. Their scent is wrong: different territory, different prey. Hackles raised. The two packs face each other across the open meadow, thirty yards apart. Every wolf snarling.',
+      'Six wolves on the ridge at first light. Tight formation. Their scent is wrong: different territory, different prey. Hackles raised. The two packs face each other across the open meadow, a short rush apart. Every wolf snarling.',
     statEffects: [
       { stat: StatId.TRA, amount: 12, label: '+TRA' },
       { stat: StatId.ADV, amount: 10, label: '+ADV' },
@@ -861,7 +861,7 @@ const wolfEvents: GameEvent[] = [
     type: 'passive',
     category: 'seasonal',
     narrativeText:
-      'Three weeks without a kill. Ribs showing through dull coats. You chew on a frozen moose bone, cracking it for the marrow. Snow four feet deep and still falling. The deer have yarded up in dense spruce where you cannot maneuver. Your body is consuming itself.',
+      'Three weeks without a kill. Ribs showing through dull coats. You chew on a frozen moose bone, cracking it for the marrow. Snow up to your chest and still falling. The deer have yarded up in dense spruce where you cannot maneuver. Your body is consuming itself.',
     statEffects: [
       { stat: StatId.HOM, amount: 10, label: '+HOM' },
       { stat: StatId.ADV, amount: 8, label: '+ADV' },
@@ -899,7 +899,7 @@ const wolfEvents: GameEvent[] = [
       {
         id: 'flee-fire-river',
         label: 'Flee toward the river',
-        description: 'Water is the only firebreak. Two miles east.',
+        description: 'Fire does not cross water. The river smell is faint, and far.',
         statEffects: [
           { stat: StatId.HOM, amount: 8, label: '+HOM' },
         ],
@@ -948,7 +948,7 @@ const wolfEvents: GameEvent[] = [
     type: 'passive',
     category: 'environmental',
     narrativeText:
-      'Three feet of fresh powder overnight. Trails gone. Scent posts buried. You push through with your chest, plowing a trench the pack follows in single file. The alpha breaks trail, then rotates to the back when spent. Your paws are balled with ice between the toes. Every step sinks to the belly.',
+      'Fresh powder overnight, chest-deep. Trails gone. Scent posts buried. You push through with your chest, plowing a trench the pack follows in single file. The alpha breaks trail, then rotates to the back when spent. Your paws are balled with ice between the toes. Every step sinks to the belly.',
     statEffects: [
       { stat: StatId.CLI, amount: 8, label: '+CLI' },
       { stat: StatId.HOM, amount: 8, label: '+HOM' },
@@ -971,7 +971,7 @@ const wolfEvents: GameEvent[] = [
     type: 'active',
     category: 'environmental',
     narrativeText:
-      'The lake stretches ahead. Ice and snow. It would cut three miles off the route to the deer yard. The ice groaned and cracked through the night. Dark pressure cracks radiate from the center. From the shore, there is no way to judge thickness.',
+      'The lake stretches ahead. Ice and snow. Across it is the short way to the deer yard. The ice groaned and cracked through the night. Dark pressure cracks radiate from the center. From the shore, there is no way to judge thickness.',
     statEffects: [
       { stat: StatId.NOV, amount: 5, label: '+NOV' },
       { stat: StatId.ADV, amount: 4, label: '+ADV' },
@@ -989,7 +989,7 @@ const wolfEvents: GameEvent[] = [
         style: 'danger',
         deathChance: {
           probability: 0.05,
-          cause: 'The ice gave way a hundred yards from shore.',
+          cause: 'The ice gave way far from shore.',
           statModifiers: [{ stat: StatId.HEA, factor: -0.003 }],
         },
       },
@@ -1160,7 +1160,7 @@ const wolfEvents: GameEvent[] = [
       {
         id: 'wolf-accept-mate',
         label: 'Accept the alpha male',
-        description: 'Mate and prepare for spring denning. Gestation is approximately nine weeks.',
+        description: 'Mate. If it takes, the pull to dig a den will come as the snow goes.',
         narrativeResult: 'The pack will now prioritize your protection and nutrition. In two months, the den will be your world.',
         statEffects: [
           { stat: StatId.WIS, amount: 2, label: '+WIS' },

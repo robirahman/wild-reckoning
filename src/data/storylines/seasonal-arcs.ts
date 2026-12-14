@@ -157,7 +157,7 @@ export const SEASONAL_STORYLINES: StorylineDefinition[] = [
         id: 'outbreak-3',
         delayMin: 4,
         delayMax: 8,
-        narrativeText: 'Fewer sick ones now. Your body feels stronger, appetite returning. The population is thin but the survivors move well. More food, more space.',
+        narrativeText: 'Fewer sick ones now. Your body feels stronger, appetite returning. There are fewer of your kind, but the ones left move well. More food, more space.',
         statEffects: [
           { stat: StatId.IMM, amount: -10, duration: 6, label: '-IMM (immunity gained)' },
           { stat: StatId.HEA, amount: 8, duration: 4, label: '+HEA (recovery)' },

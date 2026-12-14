@@ -80,7 +80,7 @@ export const CANID_PURSUITS: PursuitFragment[] = [
 ];
 
 export const FELID_PURSUITS: PursuitFragment[] = [
-  { locomotionThreshold: 0, escaped: false, text: 'There is no chase. The weight hits you from above and behind, a hundred pounds of coiled muscle slamming into your spine. The ambush is over in the space between one heartbeat and the next.' },
+  { locomotionThreshold: 0, escaped: false, text: 'There is no chase. The weight hits you from above and behind, all coiled muscle, slamming into your spine. The ambush is over in the space between one heartbeat and the next.' },
   { locomotionThreshold: 60, escaped: true, text: 'The cat launches and misses. Claws rake your flank but find no purchase on the winter coat. You bolt before the second strike can come. Cats do not chase. You feel the predator\'s gaze on your back for thirty strides, then the pressure lifts. It will not follow.' },
   { locomotionThreshold: 40, escaped: true, text: 'You stumble sideways at the last instant and the tawny shape hurtles past, hitting the ground where you stood. For one frozen moment you see its face, wide and flat, and then your legs are carrying you away. It does not pursue.' },
   { locomotionThreshold: 0, escaped: false, text: 'You never see it move. One moment the trail is empty; the next, an immense pressure clamps across the back of your neck and the world tilts. The cat\'s jaws have found the killing grip, and your legs fold beneath you.' },

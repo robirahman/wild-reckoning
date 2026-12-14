@@ -415,7 +415,7 @@ export const AFRICAN_ELEPHANT_EVENTS: GameEvent[] = [
       {
         id: 'accept-bull',
         label: 'Accept the bull',
-        description: 'Mate and conceive \u2014 pregnancy lasts nearly 22 months',
+        description: 'Let him mount. If it takes, you will carry the calf through two seasons of rain and more.',
         statEffects: [
           { stat: StatId.WIS, amount: 3, label: '+WIS' },
         ],
@@ -511,7 +511,7 @@ export const AFRICAN_ELEPHANT_EVENTS: GameEvent[] = [
         eventId: 'elephant-musth-tusk-break-sub',
         chance: 0.10,
         narrativeText:
-          'Your tusks lock. You twist against each other, thousands of pounds of torque on the ivory. A percussive crack travels through your skull. Your tusk has fractured. The broken end drops into the churned earth. The exposed nerve screams.',
+          'Your tusks lock. You twist against each other, the whole weight of both of you twisting at the tusks. A percussive crack travels through your skull. Your tusk has fractured. The broken end drops into the churned earth. The exposed nerve screams.',
         footnote: '(Tusk breakage, tusks do not regrow)',
         statEffects: [
           { stat: StatId.HEA, amount: -5, label: '-HEA' },

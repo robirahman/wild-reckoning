@@ -352,7 +352,7 @@ export const CHINOOK_SALMON_EVENTS: GameEvent[] = [
     id: 'salmon-waterfall-leap',
     type: 'active',
     category: 'migration',
-    narrativeText: "A ledge of basalt. Six feet of falling water. Other salmon hurl themselves at it, most falling back. A narrow side channel trickles around the falls with barely enough water to swim in.",
+    narrativeText: "A ledge of basalt. A wall of falling water, twice your length. Other salmon hurl themselves at it, most falling back. A narrow side channel trickles around the falls with barely enough water to swim in.",
     statEffects: [],
     choices: [
       {
@@ -1068,7 +1068,7 @@ export const CHINOOK_SALMON_EVENTS: GameEvent[] = [
     id: 'salmon-thermal-refuge',
     type: 'passive',
     category: 'environmental',
-    narrativeText: "Your lateral line detects a seam of cold water threading into the river from a hidden spring. The temperature drops several degrees in a body-length. Your gills open wide. Other salmon are gathered here, holding in the current.",
+    narrativeText: "Your lateral line detects a seam of cold water threading into the river from a hidden spring. The water turns sharply colder within a body-length. Your gills open wide. Other salmon are gathered here, holding in the current.",
     statEffects: [
       { stat: StatId.CLI, amount: -6, label: '-CLI' },
       { stat: StatId.HOM, amount: -5, label: '-HOM' },
@@ -1484,7 +1484,7 @@ export const CHINOOK_SALMON_EVENTS: GameEvent[] = [
     id: 'salmon-gravel-bar-stranding',
     type: 'active',
     category: 'migration',
-    narrativeText: "The bottom rises without warning. Your belly scrapes gravel. The water thins to an inch, running fast but flat. Your dorsal fin breaks the surface. Your gills labor. A heron stalks the far edge of the bar.",
+    narrativeText: "The bottom rises without warning. Your belly scrapes gravel. The water thins to a skin over the stones, running fast but flat. Your dorsal fin breaks the surface. Your gills labor. A heron stalks the far edge of the bar.",
     statEffects: [
       { stat: StatId.TRA, amount: 5, label: '+TRA' },
     ],
@@ -1535,7 +1535,7 @@ export const CHINOOK_SALMON_EVENTS: GameEvent[] = [
     id: 'salmon-temperature-shock',
     type: 'passive',
     category: 'health',
-    narrativeText: "A tributary feeds in, several degrees colder than the main channel. The thermal boundary hits your body. Your muscles seize. Your gills stutter, recalibrating to the shifted oxygen levels. Your lateral line tingles with phantom signals.",
+    narrativeText: "A side stream feeds in, much colder than the main channel. The thermal boundary hits your body. Your muscles seize. Your gills stutter, recalibrating to the shifted oxygen levels. Your lateral line tingles with phantom signals.",
     statEffects: [
       { stat: StatId.CLI, amount: 8, label: '+CLI' },
       { stat: StatId.HEA, amount: -5, label: '-HEA' },
@@ -1665,7 +1665,7 @@ export const CHINOOK_SALMON_EVENTS: GameEvent[] = [
         id: 'salmon-bear-rush',
         label: 'Leap immediately',
         description: 'Go now while the disturbance shifts to another fish.',
-        narrativeResult: "You surge forward and launch from the water. Jaws snap shut inches from your tail. You clear the cascade.",
+        narrativeResult: "You surge forward and launch from the water. Jaws snap shut just behind your tail. You clear the cascade.",
         statEffects: [{ stat: StatId.ADV, amount: 3, label: '+ADV' }],
         consequences: [],
         revocable: false,
@@ -1752,7 +1752,7 @@ export const CHINOOK_SALMON_EVENTS: GameEvent[] = [
         id: 'bolt-for-sea',
         label: 'Bolt for the open water',
         description: 'Get through the danger as fast as possible.',
-        narrativeResult: 'You put on a burst of speed through the shallows. An impact strikes the water inches behind you. You reach the deeper shelf.',
+        narrativeResult: 'You put on a burst of speed through the shallows. Something hits the water just behind you. You reach the deeper shelf.',
         statEffects: [
           { stat: StatId.STR, amount: -5, label: '-STR' },
         ],

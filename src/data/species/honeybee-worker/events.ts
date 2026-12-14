@@ -496,9 +496,9 @@ export const HONEYBEE_WORKER_EVENTS: GameEvent[] = [
     choices: [
       {
         id: 'fly-far',
-        label: 'Fly beyond the 3-mile range',
+        label: 'Fly past the usual flowers',
         description: 'Push into unknown territory. The colony is depending on you.',
-        narrativeResult: 'Five miles out, you find an untouched meadow in full bloom. Rich nectar. You fix the route by sun angle and landmarks, and race home to dance.',
+        narrativeResult: 'Far past where the others forage, you find an untouched meadow in full bloom. Rich nectar. You fix the route by sun angle and landmarks, and race home to dance.',
         statEffects: [
           { stat: StatId.WIS, amount: 6, label: '+WIS' },
           { stat: StatId.NOV, amount: 5, label: '+NOV' },
@@ -542,7 +542,7 @@ export const HONEYBEE_WORKER_EVENTS: GameEvent[] = [
     id: 'bee-swarm-decision',
     type: 'active',
     category: 'social',
-    narrativeText: 'The colony is splitting. The old queen has left with half the workers, forming a cluster of 20,000 bees on a tree branch. Scouts are searching for a new cavity. You have found a hollow in an old oak.',
+    narrativeText: 'The colony is splitting. The old queen has left with half the workers, forming a humming cluster on a tree branch, thousands of bodies deep. Scouts are searching for a new cavity. You have found a hollow in an old oak.',
     statEffects: [],
     choices: [
       {

@@ -311,7 +311,7 @@ export const allEvents: GameEvent[] = [
     type: 'active',
     category: 'predator',
     simulated: true,
-    narrativeText: "A twig snaps behind you. You spin. A cougar crouches in the underbrush less than thirty feet away, its amber eyes fixed on you, body low and still. Every muscle in your body locks at once.",
+    narrativeText: "A twig snaps behind you. You spin. A cougar crouches in the underbrush a few bounds away, its amber eyes fixed on you, body low and still. Every muscle in your body locks at once.",
     statEffects: [
       { stat: StatId.TRA, amount: 18, label: '+TRA' },
       { stat: StatId.ADV, amount: 15, label: '+ADV' },
@@ -594,7 +594,7 @@ export const allEvents: GameEvent[] = [
     id: 'passive-startle-response',
     type: 'passive',
     category: 'psychological',
-    narrativeText: "A branch snaps somewhere behind you and your whole body seizes. Your heart hammers so hard you can feel it in your skull. You sprint fifty yards before you stop, legs trembling, and look back. Nothing. Just the wind. But you can't stop shaking for the next hour.",
+    narrativeText: "A branch snaps somewhere behind you and your whole body seizes. Your heart hammers so hard you can feel it in your skull. You sprint a long way before you stop, legs trembling, and look back. Nothing. Just the wind. But the shaking does not stop for a long time.",
     statEffects: [
       { stat: StatId.TRA, amount: 5, label: '+TRA' },
       { stat: StatId.ADV, amount: 3, label: '+ADV' },
@@ -729,7 +729,7 @@ export const allEvents: GameEvent[] = [
       {
         id: 'accept-mating',
         label: 'Accept the buck',
-        description: 'Mate and conceive offspring, pregnancy lasts ~7 months',
+        description: 'Let him mount. If it takes, your belly will swell through the cold months.',
         narrativeResult: 'You stand still and let him approach. The mating is brief and rough. Afterward, he wanders off. Something has changed in your belly, a heaviness that was not there before.',
         statEffects: [
           { stat: StatId.WIS, amount: 3, label: '+WIS' },

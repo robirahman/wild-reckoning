@@ -618,7 +618,7 @@ export const MONARCH_BUTTERFLY_EVENTS: GameEvent[] = [
     id: 'monarch-tailwind-bonus',
     type: 'passive',
     category: 'migration',
-    narrativeText: "A cold front from the northwest pushes tailwinds south. You rise on a thermal, spread your wings, and glide. For miles you barely flap. The air current carries you.",
+    narrativeText: "A cold front from the northwest pushes tailwinds south. You rise on a thermal, spread your wings, and glide. For a long way you barely flap. The air current carries you.",
     statEffects: [
       { stat: StatId.HOM, amount: -5, label: '-HOM' },
       { stat: StatId.ADV, amount: -3, label: '-ADV' },

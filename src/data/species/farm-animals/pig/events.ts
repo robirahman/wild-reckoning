@@ -176,7 +176,7 @@ export const PIG_EVENTS: GameEvent[] = [
     narrativeText: 'A ramp. Unfamiliar pigs pressed against you. Hours of movement with no water. Then a concrete corridor. A heavy gas fills your lungs and burns.',
     statEffects: [],
     consequences: [
-      { type: 'death', cause: 'Slaughtered at processing plant after reaching market weight of approximately 280 lbs in 6 months.' },
+      { type: 'death', cause: 'Slaughtered. The ramp, the crowded truck, the concrete corridor, and the gas that burns.' },
     ],
     conditions: [
       { type: 'backstory', backstoryTypes: ['grower-pig'] },

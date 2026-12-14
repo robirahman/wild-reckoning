@@ -860,7 +860,7 @@ const turtleEvents: GameEvent[] = [
       {
         id: 'turtle-accept-mate',
         label: 'Accept a mate',
-        description: 'Initiate the egg-laying cycle. Gestation is ~4 weeks.',
+        description: 'Let him hold on. Soon after, the pull toward the beach to lay.',
         narrativeResult: 'A large bull clamps onto your shell. The coupling is rough and prolonged. You carry fertilized eggs now.',
         statEffects: [
           { stat: StatId.HOM, amount: 5, label: '+HOM' },
@@ -1032,7 +1032,7 @@ const turtleEvents: GameEvent[] = [
         id: 'turtle-cold-deep-water',
         label: 'Swim for deeper, warmer water',
         description: 'Deeper water holds heat longer. Push through the lethargy.',
-        narrativeResult: 'You force your stiffening flippers downward. The water warms slightly with depth. You hang motionless at ten meters, barely functional but no longer freezing.',
+        narrativeResult: 'You force your stiffening flippers downward. The water warms slightly with depth. You hang motionless in the deeper water, barely functional but no longer freezing.',
         statEffects: [{ stat: StatId.HOM, amount: 5, label: '+HOM' }],
         consequences: [{ type: 'modify_weight', amount: -3 }],
         revocable: false,
