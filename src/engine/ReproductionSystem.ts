@@ -124,7 +124,9 @@ export function rollDependentSurvival(offspring: Offspring, config: SpeciesConfi
   const repro = config.reproduction;
   if (repro.type !== 'iteroparous' || repro.dependentSurvival === undefined) return true;
   if (offspring.ageTurns <= 0) return true; // not born yet (a newborn is 1 on its birth turn)
-  let p = repro.dependentSurvival;
+  let p = offspring.siredByPlayer
+    ? repro.siredDependentSurvival ?? repro.dependentSurvival
+    : repro.dependentSurvival;
   if (offspring.ageTurns < repro.offspringSurvivalYoungThreshold) p -= repro.offspringSurvivalYoungPenalty;
   return rng.chance(Math.max(0, Math.min(1, p)));
 }

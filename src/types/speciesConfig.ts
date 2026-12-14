@@ -67,6 +67,12 @@ export interface IteroparousReproConfig {
    */
   dependentSurvival?: number;
   /**
+   * The same for a father's young, which also face losses a mother's own
+   * young only meet through her events: her death, infanticide. Defaults to
+   * dependentSurvival.
+   */
+  siredDependentSurvival?: number;
+  /**
    * Turns after giving birth before a female can breed again, for species
    * that must rebuild their reserves first (sea turtles nest every two to four
    * years). The 'reproductive-rest' flag marks the wait.
