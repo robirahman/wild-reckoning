@@ -12,11 +12,6 @@ interface StatBarProps {
   highlighted?: boolean;
 }
 
-// Stat color: red for negative-polarity stats (higher=worse), green for positive (higher=better)
-function getStatColor(polarity: 'positive' | 'negative'): string {
-  return polarity === 'negative' ? '#c04040' : '#4a8a4a';
-}
-
 export function StatBar({ statId, value, trend, modifiers, highlighted }: StatBarProps) {
   const [showTooltip, setShowTooltip] = useState(false);
   const name = STAT_NAMES[statId];
@@ -24,33 +19,21 @@ export function StatBar({ statId, value, trend, modifiers, highlighted }: StatBa
   const polarity = STAT_POLARITY[statId];
   const description = STAT_DESCRIPTIONS[statId];
 
-  const sign = statId === StatId.STR
-    ? (value > 50 ? '-' : '+')
-    : '+';
-
   // Trend arrow
   let trendArrow = '';
   let trendClass = styles.trendStable;
   if (trend === 'up') {
-    trendArrow = '\u25B2';
+    trendArrow = '▲';
     trendClass = polarity === 'negative' ? styles.trendBad : styles.trendGood;
   } else if (trend === 'down') {
-    trendArrow = '\u25BC';
+    trendArrow = '▼';
     trendClass = polarity === 'negative' ? styles.trendGood : styles.trendBad;
   }
 
   const activeModifiers = modifiers?.filter((m) => m.stat === statId) ?? [];
 
-  // Gradient bar: gray on left → stat color on right.
-  // The bar fills to value%, and opacity encodes the magnitude.
-  const statColor = getStatColor(polarity);
-  // Opacity ranges from 0.15 (at value=0) to 1.0 (at value=100)
-  const fillOpacity = 0.15 + (value / 100) * 0.85;
-  const barStyle = {
-    width: '100%',
-    background: `linear-gradient(to right, var(--color-bar-bg), ${statColor})`,
-    opacity: fillOpacity,
-  };
+  // The bar fills to value%. Red for stats where higher is worse, green where higher is better.
+  const fillClass = polarity === 'negative' ? styles.barFillNegative : styles.barFillPositive;
 
   return (
     <div
@@ -58,10 +41,11 @@ export function StatBar({ statId, value, trend, modifiers, highlighted }: StatBa
       onMouseEnter={() => setShowTooltip(true)}
       onMouseLeave={() => setShowTooltip(false)}
       role="meter"
-      aria-label={`${name}: ${value}`}
+      aria-label={name}
       aria-valuenow={value}
       aria-valuemin={0}
       aria-valuemax={100}
+      aria-valuetext={level}
     >
       <div className={styles.statNameRow}>
         <span className={styles.statName}>{name}</span>
@@ -71,11 +55,11 @@ export function StatBar({ statId, value, trend, modifiers, highlighted }: StatBa
       </div>
       <div className={styles.barContainer}>
         <div
-          className={styles.barFill}
-          style={barStyle}
+          className={`${styles.barFill} ${fillClass}`}
+          style={{ width: `${value}%` }}
         />
       </div>
-      <span className={styles.statLevel}>{sign} {level}</span>
+      <span className={styles.statLevel}>{level}</span>
 
       {showTooltip && (
         <div className={styles.tooltip}>

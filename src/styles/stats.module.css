@@ -180,11 +180,11 @@
 }
 
 .barFillPositive {
-  background: var(--color-bar-positive);
+  background: var(--color-gauge-good);
 }
 
 .barFillNegative {
-  background: var(--color-bar-negative);
+  background: var(--color-gauge-bad);
 }
 
 .statLevel {

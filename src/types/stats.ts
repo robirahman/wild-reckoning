@@ -62,7 +62,7 @@ export const STAT_DESCRIPTIONS: Record<StatId, string> = {
 };
 
 /** Display level derived from numeric value (0-100) */
-export type StatLevel = 'Low' | '- Medium' | 'Medium' | '+ Medium' | 'High' | '+ High';
+export type StatLevel = 'Very low' | 'Low' | 'Moderate' | 'High' | 'Very high' | 'Extreme';
 
 /**
  * Whether a stat's positive direction is good or bad for the animal.
@@ -105,26 +105,14 @@ export interface StatValue {
 
 export type StatBlock = Record<StatId, StatValue>;
 
-/** Convert a numeric stat value (0-100) to a display level */
+/** Convert a numeric stat value (0-100) to a display level, in plain words */
 export function getStatLevel(value: number): StatLevel {
-  if (value <= 15) return 'Low';
-  if (value <= 30) return '- Medium';
-  if (value <= 50) return 'Medium';
-  if (value <= 70) return '+ Medium';
-  if (value <= 85) return 'High';
-  return '+ High';
-}
-
-/** Get the sign prefix for display: "+" or "-" based on the stat bar direction */
-export function getStatSign(stat: StatId, value: number): '+' | '-' {
-  if (stat === StatId.STR) {
-    // STR under Fitness is an inverse aggregate — shows negative when stresses are present
-    return value > 50 ? '-' : '+';
-  }
-  if (STAT_POLARITY[stat] === 'positive') {
-    return '+';
-  }
-  return '+';
+  if (value <= 15) return 'Very low';
+  if (value <= 30) return 'Low';
+  if (value <= 50) return 'Moderate';
+  if (value <= 70) return 'High';
+  if (value <= 85) return 'Very high';
+  return 'Extreme';
 }
 
 /**
