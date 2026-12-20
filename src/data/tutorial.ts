@@ -10,7 +10,7 @@ export const TUTORIAL_STEPS: TutorialStep[] = [
     description:
       'You are an animal trying to survive in the wild. Each turn, things happen to you: some you simply live ' +
       'through, others ask you to decide. Your choices shape your body, your health, and whether you live ' +
-      'long enough to raise young.',
+      'or die.',
   },
   {
     title: 'Events & Choices',
