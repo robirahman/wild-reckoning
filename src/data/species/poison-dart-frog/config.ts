@@ -11,7 +11,10 @@ export const POISON_DART_FROG_CONFIG: SpeciesConfig = {
   defaultRegion: 'costa-rican-rainforest',
   defaultRegionDisplayName: 'Costa Rican Rainforest',
 
-  startingWeight: { male: 0.000022, female: 0.000024 },
+  // Weights were 100x too small (a 20 mm frog shown as 0.01 g). Strawberry
+  // poison frogs are 17.5-22 mm long; about 1 g is assumed (no field mass
+  // found), up to ~2 g.
+  startingWeight: { male: 0.0022, female: 0.0024 },
   startingAge: {
     'bromeliad-raised': 3,
     'forest-floor-hatched': 2,
@@ -30,30 +33,39 @@ export const POISON_DART_FROG_CONFIG: SpeciesConfig = {
   },
 
   weight: {
-    starvationDeath: 0.000008,
-    starvationDebuff: 0.000014,
-    vulnerabilityThreshold: 0.000018,
-    minFloor: 0.000006,
+    starvationDeath: 0.0008,
+    starvationDebuff: 0.0014,
+    vulnerabilityThreshold: 0.0018,
+    minFloor: 0.0006,
     debuffMaxPenalty: 15,
-    maximumBiologicalWeight: 0.00005,
+    maximumBiologicalWeight: 0.005,
   },
 
+  // No field estimate of wild lifespan or adult survival was found (Animal
+  // Diversity Web: "information regarding the life span ... is rare"; the
+  // 17 years often quoted is for a related species in captivity). Assumed:
+  // adults lose half or more of their number a year (survival 0.4-0.5), so
+  // few pass 4-5 years, and senescence from 6.
   age: {
-    oldAgeOnsetMonths: 96,
-    oldAgeBaseChance: 0.02,
-    oldAgeEscalation: 1.4,
+    oldAgeOnsetMonths: 72,
+    oldAgeBaseChance: 0.005,
+    oldAgeEscalation: 2.0,
     maxOldAgeChance: 0.80,
   },
 
   diseaseDeathChanceAtCritical: 0.001, // Parasites cause chronic drain but very rarely kill
 
+  // Death odds in the frog's events are the real odds: the cap sits above
+  // 0.05, so the long-lived species' blanket survival check doesn't apply
+  // (it cut every death to under 1% of its stated chance, flattening risky
+  // and careful choices). Chytrid and lungworm don't make a frog easier to catch.
   predationVulnerability: {
-    injuryProbIncrease: 0.05,
-    parasiteProbIncrease: 0.03,
+    injuryProbIncrease: 0.02,
+    parasiteProbIncrease: 0,
     underweightFactor: 0.004,
-    underweightThreshold: 0.000018,
-    deathChanceMin: 0.003,
-    deathChanceMax: 0.008,  // Toxin-protected; few predators risk eating them
+    underweightThreshold: 0.0018,
+    deathChanceMin: 0.001,
+    deathChanceMax: 0.30,
   },
 
   hydration: {
@@ -67,17 +79,22 @@ export const POISON_DART_FROG_CONFIG: SpeciesConfig = {
     heaPenalty: -12,
   },
 
+  // Weekly drift in lb for a ~0.0022 lb (~1 g) frog: a few percent a week in
+  // the wet months, a little lost in the dry season. Gains taper toward the
+  // maximum; the events add the rest.
   seasonalWeight: {
-    spring: 0.0000080,
-    summer: 0.0000100,
-    autumn: 0.0000070,
-    winter: 0.0000050,
-    foragingBonus: 0.0000030,
+    spring: 0.00001,
+    summer: 0.000015,
+    autumn: 0.00001,
+    winter: -0.00001,
+    foragingBonus: 0.000005,
   },
 
   turnUnit: 'week',
   naturalHealingRate: 15,  // Must outpace chytrid (~12 at moderate) + event damage
   attentionBudget: 14,
+  // Busy and quiet months: the rainy-season breeding; the dry season is quieter
+  activityByMonth: { February: 'quiet', March: 'quiet', June: 'busy', July: 'busy', August: 'busy', September: 'busy' },
 
   weightUnit: 'g',
   weightDisplayMultiplier: 453.592,
@@ -121,18 +138,20 @@ export const POISON_DART_FROG_CONFIG: SpeciesConfig = {
 
   reproduction: {
     type: 'iteroparous',
-    matingMinAge: 6,
-    matingOnsetAge: 8,
+    matingMinAge: 10,  // Sexually mature at about 10 months (Animal Diversity Web)
+    matingOnsetAge: 10,
     matingSeasons: 'any',
     matingSeasonResetMonth: 'January',
-    autoMatingProbability: 0.008,  // Year-round, moderate freq; 58% survival means fewer needed
+    // Most broods come from courtship (the female's choice); this engine
+    // mating can add at most one a year
+    autoMatingProbability: 0.05,
     maleCompetition: {
       enabled: true,
       baseWinProb: 0.40,
       maxWinProb: 0.65,
       minWinProb: 0.15,
       heaFactor: 0.003,
-      weightReferencePoint: 0.000018,
+      weightReferencePoint: 0.0018,
       weightFactor: 0.004,
       lowStressThreshold: 30,
       lowStressFactor: 0.002,
@@ -146,12 +165,16 @@ export const POISON_DART_FROG_CONFIG: SpeciesConfig = {
     },
     gestationTurns: 2,
     offspringCountFormula: {
-      weightReference: 0.000018,
-      weightDivisor: 0.000018,
+      weightReference: 0.0018,
+      weightDivisor: 0.0018,
       heaReference: 40,
       heaDivisor: 60,
-      singleThreshold: 0.6,
-      tripletThreshold: 0.05,
+      // Cumulative cut-offs: one tadpole below the first, two below the second,
+      // else three (the engine's most). Of 3-5 eggs a clutch only 5-12% become
+      // tadpoles (Pröhl & Hödl 1999), but a female raises several clutches'
+      // tadpoles at once (4-6, Haase & Pröhl 2002): two or three per brood.
+      singleThreshold: 0.15,
+      tripletThreshold: 0.65,
       maxOffspring: 5,
     },
     offspringLabel: 'tadpole',
@@ -159,21 +182,38 @@ export const POISON_DART_FROG_CONFIG: SpeciesConfig = {
     offspringLabelSingle: 'a tadpole',
     offspringLabelTwin: 'two tadpoles',
     offspringLabelTriple: 'three tadpoles',
-    dependenceTurns: 12,
-    maturationTurns: 48,
-    offspringBaseSurvival: 0.985,
-    offspringSurvivalWinterPenalty: 0.02,
-    offspringSurvivalSummerBonus: 0.05,
-    offspringSurvivalYoungPenalty: 0.01,
+    dependenceTurns: 7,   // Fed by their mother 6-8 weeks until metamorphosis
+    maturationTurns: 43,  // An adult at about 10 months
+    // The clutch hatching on its leaf; either parent can be there
+    birthNarrative: 'The eggs on the damp leaf have gone soft. Small dark bodies twist free of the jelly, tails beating.',
+    // Weekly survival of tadpoles in their pools until metamorphosis: assumed
+    // about half make it (pools dry out or flood, insect larvae and spiders
+    // eat them; no field data). Both parents' young come through a clutch,
+    // so they face the same rolls.
+    dependentSurvival: 0.89,
+    // Weekly survival of a froglet from metamorphosis until it breeds:
+    // assumed about a quarter, the same odds a froglet player faces. With the
+    // pool losses ~12% of tadpoles become adults.
+    offspringBaseSurvival: 0.963,
+    offspringSurvivalWinterPenalty: 0.01,
+    offspringSurvivalSummerBonus: 0.01,
+    offspringSurvivalYoungPenalty: 0,
     offspringSurvivalYoungThreshold: 12,
     offspringSurvivalMin: 0.80,
     offspringSurvivalMax: 0.995,
-    offspringDeathCauses: [
+    // Tadpoles die in their pools; froglets on the forest floor
+    dependentDeathCauses: [
       'Bromeliad pool dried out',
       'Eaten by a predatory insect larva',
       'Starved, mother stopped returning with eggs',
       'Washed out of pool by heavy rain',
       'Killed by a tadpole-eating spider',
+    ],
+    offspringDeathCauses: [
+      'Eaten by a wandering spider in the leaf litter',
+      'Taken by a ground-foraging bird',
+      'Dried out in the leaf litter during a dry spell',
+      'Eaten by a snake that tolerates the toxins',
     ],
     pregnantFlag: 'carrying-eggs',
     dependentFlag: 'carrying-tadpoles',

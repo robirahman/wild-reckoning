@@ -1,7 +1,9 @@
 import type { StateStorage } from 'zustand/middleware';
 import type { GameState } from './gameStore';
 import { createRng } from '../engine/RandomUtils';
-import { getSpeciesBundle } from '../data/species';
+import { getAllSpeciesBundles, getSpeciesBundle } from '../data/species';
+import { INITIAL_LIFETIME_STATS, type LifetimeStats } from '../types/stats';
+import { relabelLegacyFoodSources } from '../engine/foodSources';
 import type { WorldMemory, SeasonalTotals } from '../simulation/memory/types';
 import { createWorldMemory } from '../simulation/memory/types';
 import { generateRegionMap } from '../engine/MapSystem';
@@ -15,8 +17,9 @@ const STORAGE_KEY = 'wild-reckoning-save';
 /**
  * Bump when the serialized shape changes. Saves without a version are v1,
  * which predate the world fields below; they are backfilled on load.
+ * v3: lifetimeStats.foodSources is keyed by food label instead of event id.
  */
-export const SAVE_VERSION = 2;
+export const SAVE_VERSION = 3;
 
 /** Serialized form of SeasonalTotals (Set → array) */
 interface SerializedSeasonalTotals extends Omit<SeasonalTotals, 'nodesVisited'> {
@@ -117,12 +120,35 @@ export function serializeState(state: GameState): SerializedState {
   };
 }
 
+/**
+ * Lifetime stats from any save version: fields added since are filled in, and
+ * food sources counted by event id (before v3) move to the food labels those
+ * events now name.
+ */
+function migrateLifetimeStats(stats: Partial<LifetimeStats> | undefined, version: number): LifetimeStats {
+  const merged: LifetimeStats = {
+    ...INITIAL_LIFETIME_STATS,
+    ...stats,
+    regionsVisited: stats?.regionsVisited ?? [],
+    foodSources: stats?.foodSources ?? {},
+  };
+  if (version < 3) {
+    const allEvents = getAllSpeciesBundles().flatMap((bundle) => bundle.events);
+    merged.foodSources = relabelLegacyFoodSources(merged.foodSources, allEvents);
+  }
+  return merged;
+}
+
 /** Restore live game state from a serialized object */
 export function deserializeState(data: SerializedState): Partial<GameState> {
   const speciesBundle = getSpeciesBundle(data.animal.speciesId);
   const rng = createRng(data.seed);
   rng.setState(data.rngState);
-  const animal = hydrateAnimal(speciesBundle.config, data.animal);
+  const hydrated = hydrateAnimal(speciesBundle.config, data.animal);
+  const animal = {
+    ...hydrated,
+    lifetimeStats: migrateLifetimeStats(hydrated.lifetimeStats, data.version ?? 1),
+  };
   const isLegacy = (data.version ?? 1) < 2;
   const showingResults = !!(data.showingResults && data.turnResult);
 

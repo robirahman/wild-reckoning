@@ -80,7 +80,7 @@ export function introduceAllOfType(
 
   const matchingTemplates = templates.filter((t) => t.type === type);
   const result: NPC[] = [];
-  let npcs = [...existingNPCs];
+  const npcs = [...existingNPCs];
 
   for (const template of matchingTemplates) {
     const npc = spawnFromTemplate(template, type, speciesId, turn, npcs, rng);

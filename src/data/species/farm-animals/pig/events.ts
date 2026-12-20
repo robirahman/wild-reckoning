@@ -5,9 +5,15 @@ export const PIG_EVENTS: GameEvent[] = [
   // ── Industrial Feeding Events ──
   {
     id: 'pig-industrial-feeding',
+    foodSource: 'Grain feed',
     type: 'passive',
     category: 'foraging',
     narrativeText: 'A clatter from the feeder. The smell of grain hits before you see it. You shove toward the trough and eat until it is empty.',
+    narrativeVariants: [
+      'The feeder clatters. Grain smell, sudden and thick. You shove your way to the trough and eat until there is nothing left.',
+      'A rattle from the feeder and every pig is moving. You smell the grain before you reach it. You push in and eat until the trough is bare.',
+      'Clank, rattle: food. The grain smell fills your snout. You drive toward the trough and do not lift your head until it is empty.',
+    ],
     statEffects: [
       { stat: StatId.HOM, amount: -2, label: '-HOM' },
     ],
@@ -20,9 +26,14 @@ export const PIG_EVENTS: GameEvent[] = [
   },
   {
     id: 'pig-feed-competition',
+    foodSource: 'Grain feed',
     type: 'passive',
     category: 'social',
     narrativeText: 'A larger pig shoulders you off the trough. You grab mouthfuls between shoves, snout bruised against metal.',
+    narrativeVariants: [
+      'A bigger pig drives its shoulder into you and takes your place at the trough. You snatch mouthfuls in the gaps. Your snout knocks against the metal.',
+      'Shoved aside again by a heavier body. You dart back in for a mouthful, get pushed off, dart in again. Your snout is bruised from the trough\'s edge.',
+    ],
     statEffects: [
       { stat: StatId.TRA, amount: 3, label: '+TRA' },
       { stat: StatId.STR, amount: 2, label: '+STR' },
@@ -36,6 +47,7 @@ export const PIG_EVENTS: GameEvent[] = [
   },
   {
     id: 'pig-growth-promoters',
+    foodSource: 'Grain feed',
     type: 'passive',
     category: 'health',
     narrativeText: 'The feed smells wrong today. A sharp chemical note under the grain. Your heart races after eating. Your muscles twitch and ache.',
@@ -92,6 +104,10 @@ export const PIG_EVENTS: GameEvent[] = [
     type: 'passive',
     category: 'psychological',
     narrativeText: 'Your mouth finds the metal bar again. You bite and gnaw. The taste is iron and blood from your own gums. You cannot stop.',
+    narrativeVariants: [
+      'The bar is in your mouth again. You chew it, gnaw it. Metal, and blood from your own gums. You do not stop.',
+      'You bite the metal bar. Bite it again. Your gums bleed, and the iron taste mixes with the blood. Your jaw keeps working.',
+    ],
     statEffects: [
       { stat: StatId.HEA, amount: -2, label: '-HEA' },
       { stat: StatId.WIS, amount: -5, label: '-WIS' },
@@ -141,6 +157,10 @@ export const PIG_EVENTS: GameEvent[] = [
     type: 'passive',
     category: 'psychological',
     narrativeText: 'Your snout pushes at the concrete. You press harder, working side to side, but there is nothing to turn over, nothing to smell under. You scrape until the skin on your nose bleeds.',
+    narrativeVariants: [
+      'You push your snout against the concrete and dig, side to side, harder. Nothing turns over. Nothing underneath to smell. You keep at it until your nose bleeds.',
+      'The urge to root runs through your snout. You press it to the hard floor and shove. Nothing gives. You scrape and scrape until the skin of your nose is raw and bleeding.',
+    ],
     statEffects: [
       { stat: StatId.TRA, amount: 8, label: '+TRA' },
       { stat: StatId.HEA, amount: -2, label: '-HEA' }
@@ -176,7 +196,7 @@ export const PIG_EVENTS: GameEvent[] = [
     narrativeText: 'A ramp. Unfamiliar pigs pressed against you. Hours of movement with no water. Then a concrete corridor. A heavy gas fills your lungs and burns.',
     statEffects: [],
     consequences: [
-      { type: 'death', cause: 'Slaughtered at processing plant after reaching market weight of approximately 280 lbs in 6 months.' },
+      { type: 'death', cause: 'Slaughtered. The ramp, the crowded truck, the concrete corridor, and the gas that burns.' },
     ],
     conditions: [
       { type: 'backstory', backstoryTypes: ['grower-pig'] },

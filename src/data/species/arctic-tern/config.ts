@@ -35,25 +35,36 @@ export const ARCTIC_TERN_CONFIG: SpeciesConfig = {
     vulnerabilityThreshold: 0.18,
     minFloor: 0.08,
     debuffMaxPenalty: 20,
-    maximumBiologicalWeight: 0.33,
+    maximumBiologicalWeight: 0.28,  // ~127 g, the top of the real adult range
   },
 
+  // Adults die mostly of the sea and its hunters, about 12% a year (apparent
+  // adult survival 0.883, Nunavut 2007-2016, Mallory et al. 2018 Polar Research;
+  // 0.82-0.875 in older UK studies, >0.89 at three Gulf of Maine colonies,
+  // Devlin et al. 2008). Few live long enough to age: senescence from 25,
+  // and the oldest ringed terns reached their early-to-mid 30s.
   age: {
     oldAgeOnsetMonths: 300,
-    oldAgeBaseChance: 0.04,
-    oldAgeEscalation: 1.4,
+    oldAgeBaseChance: 0.002,
+    oldAgeEscalation: 1.6,
     maxOldAgeChance: 0.80,
   },
 
   diseaseDeathChanceAtCritical: 0.0008, // Parasites cause chronic drain but very rarely kill
 
   predationVulnerability: {
-    injuryProbIncrease: 0.06,
-    parasiteProbIncrease: 0.04,
+    // A wound slows a tern; the lice and low-grade malaria nearly every tern
+    // carries don't make it easier to catch
+    injuryProbIncrease: 0.03,
+    parasiteProbIncrease: 0,
     underweightFactor: 0.005,
     underweightThreshold: 0.18,
-    deathChanceMin: 0.005,
-    deathChanceMax: 0.01,  // Adult terns are extremely agile flyers; monthly death risk very low
+    // Death odds in the tern's events are the real odds. The cap sits above
+    // 0.05, so the long-lived species' blanket survival check (which cut every
+    // death to a fraction of its stated chance and flattened risky and careful
+    // choices to the same number) doesn't apply.
+    deathChanceMin: 0.001,
+    deathChanceMax: 0.25,
   },
 
   thermalProfile: {
@@ -74,17 +85,22 @@ export const ARCTIC_TERN_CONFIG: SpeciesConfig = {
     heaPenalty: -7,
   },
 
+  // Monthly drift in lb for a ~0.24 lb (~110 g) bird: a little lost on the
+  // spring and autumn crossings, gained at the colony and on the Antarctic
+  // summer krill. Gains taper toward the maximum; the events add the rest.
   seasonalWeight: {
-    spring: 0.05,
-    summer: 0.07,
-    autumn: 0.03,
-    winter: -0.01,
-    foragingBonus: 0.02,
+    spring: -0.004,
+    summer: 0.006,
+    autumn: -0.002,
+    winter: 0.012,
+    foragingBonus: 0.002,
   },
 
   turnUnit: 'month',
   naturalHealingRate: 35,  // Must outpace 2 parasites at moderate (~15 HEA drain) + event damage
   attentionBudget: 18,
+  // Busy and quiet months: the Arctic breeding season and the two migrations
+  activityByMonth: { April: 'busy', June: 'busy', July: 'busy', September: 'busy' },
 
   weightUnit: 'g',
   weightDisplayMultiplier: 453.592,
@@ -140,23 +156,25 @@ export const ARCTIC_TERN_CONFIG: SpeciesConfig = {
 
   reproduction: {
     type: 'iteroparous',
-    matingMinAge: 24,
+    matingMinAge: 36,  // Most terns first breed at 3-4 years
     matingOnsetAge: 36,
     matingSeasons: ['summer'],
     matingSeasonResetMonth: 'March',
     autoMatingProbability: 0,  // Reproduction handled by existing legacy events
     maleCompetition: {
       enabled: true,
-      baseWinProb: 0.45,
-      maxWinProb: 0.70,
-      minWinProb: 0.20,
+      // Terns pair for the season and most males that display well get a mate;
+      // the contest is the female's choice of the better provider
+      baseWinProb: 0.80,
+      maxWinProb: 0.95,
+      minWinProb: 0.30,
       heaFactor: 0.003,
       weightReferencePoint: 0.24,
       weightFactor: 0.004,
       lowStressThreshold: 30,
       lowStressFactor: 0.002,
       injuryPenalty: 0.08,
-      parasitePenalty: 0.05,
+      parasitePenalty: 0.01,  // Lice and low-grade malaria barely show
       lossInjuryChance: 0.15,
       lossInjuryId: 'wing-strain',
       lossInjuryBodyParts: ['left wing', 'right wing'],
@@ -169,8 +187,10 @@ export const ARCTIC_TERN_CONFIG: SpeciesConfig = {
       weightDivisor: 0.24,
       heaReference: 45,
       heaDivisor: 60,
-      singleThreshold: 0.55,
-      tripletThreshold: 0.08,
+      // Cumulative cut-offs: one chick below the first, two below the second,
+      // else three. Most clutches are two eggs, some one, a few three.
+      singleThreshold: 0.35,
+      tripletThreshold: 0.92,
       maxOffspring: 3,
     },
     offspringLabel: 'chick',
@@ -179,11 +199,23 @@ export const ARCTIC_TERN_CONFIG: SpeciesConfig = {
     offspringLabelTwin: 'two chicks',
     offspringLabelTriple: 'three chicks',
     dependenceTurns: 3,
-    maturationTurns: 24,
-    offspringBaseSurvival: 0.965,  // Real chick-to-fledging survival ~50-60%, to maturity ~35%
+    maturationTurns: 36,  // Counted as an adult when it can breed
+    // Eggs hatching under the incubating bird
+    birthNarrative: 'Tapping under your belly, then the shell gives way. Wet down against your bare skin, a thin peeping, a beak gaping up at you.',
+    // Monthly survival at the nest and in the weeks after fledging, while the
+    // parents still feed it: skuas, gulls and foxes take chicks and storms
+    // starve them, so about half of hatched chicks live to leave their parents
+    dependentSurvival: 0.74,
+    // Monthly survival of a fledgling on its own until it breeds at three:
+    // about 30%, the same odds a fledgling player faces (30-40% of fledglings
+    // recruit). With the nest losses ~15% of hatched chicks live to breed
+    // (survival from just after hatching to one year was 0.12 in Iceland,
+    // Petersen in Mallory et al. 2018), giving 0.5-0.8 fledglings per pair
+    // per year
+    offspringBaseSurvival: 0.968,
     offspringSurvivalWinterPenalty: 0.03,
     offspringSurvivalSummerBonus: 0.01,
-    offspringSurvivalYoungPenalty: 0.02,
+    offspringSurvivalYoungPenalty: 0,
     offspringSurvivalYoungThreshold: 6,
     offspringSurvivalMin: 0.80,
     offspringSurvivalMax: 0.985,

@@ -34,7 +34,7 @@ export const TERRITORY_EVENTS: GameEvent[] = [
     id: 'territory-intruder',
     type: 'active',
     category: 'social',
-    narrativeText: 'Fresh signs of another {{animal.species}} appear within your territory. The scent is unfamiliar, an outsider testing your boundaries.',
+    narrativeText: 'Fresh scent of another of your kind, inside your range. You do not know this one. It is testing your edges.',
     statEffects: [
       { stat: StatId.ADV, amount: 5, label: '+ADV' },
     ],

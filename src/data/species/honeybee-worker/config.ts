@@ -39,10 +39,11 @@ export const HONEYBEE_WORKER_CONFIG: SpeciesConfig = {
   },
 
   age: {
-    // Age is an integer (increments at month boundary). Onset 0.5 triggers at age=1 (~28 days).
-    // Real workers: ~42 days (summer), ~180 days (winter). At 1.5% per 6-hr turn,
-    // median survival from onset is ~46 turns (~11 days), giving ~39 day median total.
-    oldAgeOnsetMonths: 0.5,
+    // Ages are in 28-day months and advance a day at a time. Senescence and
+    // the worker's final act (spawningMinAge) start at day 28, as they did when
+    // age only advanced at the month boundary. Real summer workers live about
+    // 15-38 days; at 1.5% per 6-hour turn after onset, few pass 6 weeks.
+    oldAgeOnsetMonths: 1,
     oldAgeBaseChance: 0.015,
     oldAgeEscalation: 2.0,
     maxOldAgeChance: 0.90,
@@ -122,7 +123,7 @@ export const HONEYBEE_WORKER_CONFIG: SpeciesConfig = {
 
   reproduction: {
     type: 'semelparous',
-    spawningMinAge: 0.5,
+    spawningMinAge: 1,
     spawningSeasons: ['spring', 'summer', 'autumn', 'winter'],
     baseEggCount: 0,
     eggCountHeaFactor: 0,

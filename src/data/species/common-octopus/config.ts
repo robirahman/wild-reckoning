@@ -48,13 +48,15 @@ export const COMMON_OCTOPUS_CONFIG: SpeciesConfig = {
   diseaseDeathChanceAtCritical: 0.08,
   naturalHealingRate: 2,  // Weekly turns; limited recovery
   attentionBudget: 20,
+  // Busy and quiet months: spring spawning; less active in the cold months
+  activityByMonth: { January: 'quiet', February: 'quiet', April: 'busy', May: 'busy', June: 'busy' },
 
   predationVulnerability: {
-    injuryProbIncrease: 0.10,
-    parasiteProbIncrease: 0.06,
+    injuryProbIncrease: 0.05,
+    parasiteProbIncrease: 0.03,
     underweightFactor: 0.008,
     underweightThreshold: 3.0,
-    deathChanceMin: 0.03,
+    deathChanceMin: 0.01,
     deathChanceMax: 0.88,
   },
 
@@ -113,16 +115,27 @@ export const COMMON_OCTOPUS_CONFIG: SpeciesConfig = {
 
   reproduction: {
     type: 'semelparous',
-    spawningMinAge: 8,
-    spawningSeasons: ['spring', 'summer'],
+    // Mature in the second spring (about a year old). Mating and egg-laying
+    // events carry the spring-summer season; no season allows the engine's
+    // random spawn, which would skip mating and the den.
+    spawningMinAge: 12,
+    spawningSeasons: [],
     baseEggCount: 200000,
     eggCountHeaFactor: 5000,
     eggCountWeightFactor: 20000,
-    eggSurvivalBase: 0.000001,  // ~1-2 survivors from ~800K eggs (real: ~1-2 per brood)
-    eggSurvivalWisFactor: 0.00000002,
+    // Offspring counted are those expected to survive to spawn themselves: about
+    // 2 per spawner from ~1M eggs counted here, i.e. ~0.0002% egg-to-adult
+    // survival; den quality (nest-quality flags) moves it from half to 1.5x.
+    eggSurvivalBase: 0.0000012,
+    eggSurvivalWisFactor: 0.000000018,
     spawningMigrationFlag: 'den-search-begun',
     spawningGroundsFlag: 'brooding-den-found',
     spawningCompleteFlag: 'eggs-laid',
+    // A female guards her eggs without eating until they hatch (about a month
+    // in Mediterranean summer water) and dies soon after; a male declines for
+    // weeks after mating. The brooding and senescence events fill this time;
+    // these are upper limits
+    postSpawnTurns: { female: 8, male: 6 },
     maleCompetition: {
       enabled: true,
       baseWinProb: 0.30,

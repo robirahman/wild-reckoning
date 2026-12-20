@@ -1,3 +1,4 @@
+import type { GameFlag } from '../../../../types/flags';
 import type { ChaseParams, FightParams } from '../../../interactions/types';
 import type { NarrativeEntity } from '../../../narrative/types';
 import type { StatEffect } from '../../../../types/events';
@@ -74,6 +75,15 @@ export interface PredatorSpeciesProfile {
   seasons?: string[];
   /** Max month index for seasonal cutoff */
   maxMonthIndex?: number;
+  /** Months this predator is about (undefined = whenever its seasons allow). Hunters keep to the open season. */
+  months?: string[];
+  /** Chance per turn that this predator is near the animal even when its NPC is
+   *  elsewhere on the map: in firearms season, hunters are in nearly every wood. */
+  presence?: number;
+  /** Encounter-rate multipliers when the prey carries a flag: a refuge it chose, a winter yard. */
+  encounterFlagMultipliers?: { flag: GameFlag; multiplier: number; seasons?: string[] }[];
+  /** Kill-risk multipliers when the prey carries a flag: what it learned surviving before. */
+  riskFlagMultipliers?: { flag: GameFlag; multiplier: number }[];
 
   // ── Weight modifiers (how situations adjust probability) ──
   /** Base multiplier from time of day */
@@ -126,9 +136,14 @@ export const PREDATOR_SPECIES: Record<string, PredatorSpeciesProfile> = {
     speciesLabel: 'wolf',
     calibrationCauseId: 'predation-canid',
     threatMapKey: 'Gray Wolf',
-    rateFraction: 1.0,
+    rateFraction: 0.45,
     fallbackWeight: 0.02,
     tags: ['predator', 'danger'],
+    // Many eyes and packed trails in a winter yard; alone in deep snow, a deer is easy to run down
+    encounterFlagMultipliers: [
+      { flag: 'wintering-in-yard', multiplier: 0.6, seasons: ['winter'] },
+      { flag: 'wintering-alone', multiplier: 1.4, seasons: ['winter'] },
+    ],
 
     populationKey: 'Gray Wolf',
     minPopulationLevel: -1,
@@ -418,12 +433,20 @@ export const PREDATOR_SPECIES: Record<string, PredatorSpeciesProfile> = {
     speciesLabel: 'hunter',
     calibrationCauseId: 'hunting',
     threatMapKey: 'Human Hunter',
-    rateFraction: 1.0,
+    // Minnesota's firearms season is a few weeks in November, so the autumn
+    // hunting rate is concentrated there instead of spread over half the year
+    rateFraction: 20,
     fallbackWeight: 0.06,
     tags: ['predator', 'danger', 'human'],
 
-    seasons: ['autumn', 'winter'],
-    maxMonthIndex: 1,
+    seasons: ['autumn'],
+    months: ['November'],
+    presence: 1,
+    encounterFlagMultipliers: [
+      { flag: 'gun-season-refuge', multiplier: 0.45 },
+      { flag: 'gun-season-exposed', multiplier: 1.6 },
+    ],
+    riskFlagMultipliers: [{ flag: 'survived-gun-season', multiplier: 0.7 }],
 
     timeMultipliers: {},
     terrainMultipliers: {},
@@ -460,9 +483,18 @@ export const PREDATOR_SPECIES: Record<string, PredatorSpeciesProfile> = {
 
     choiceTemplates: [
       {
+        id: 'hold-position',
+        label: 'Lie still',
+        description: 'Flatten and freeze. In thick brush they walk right past you. In the open, they won\'t.',
+        style: 'default',
+        narrativeResult: 'You sink into the brush, lowering your body until your belly nearly touches the ground. Every muscle trembles with the effort of stillness. The orange shapes move past, footsteps crunching on dry leaves. They do not see you. This time.',
+        resolutionType: 'concealment',
+        statEffects: [],
+      },
+      {
         id: 'flee-deep-cover',
-        label: 'Flee to dense cover',
-        description: 'Run for the thickest brush you can find.',
+        label: 'Run for thick cover',
+        description: 'A running deer is hard to hit, and easy to see.',
         style: 'default',
         narrativeResult: 'You plunge into the densest thicket you can find, thorns raking your flanks as you force your way through the tangled undergrowth. The crashing sounds of pursuit do not follow — the brush is too thick. You stand panting in the green darkness, heart hammering, listening.',
         resolutionType: 'concealment',
@@ -471,11 +503,21 @@ export const PREDATOR_SPECIES: Record<string, PredatorSpeciesProfile> = {
         ],
       },
       {
-        id: 'hold-position',
-        label: 'Hold in the brush',
-        description: 'Stay low and motionless. Hunters look for movement.',
+        id: 'lie-up-until-dark',
+        label: 'Lie up until dark',
+        description: 'You know this smell. Bed down in the wettest, thickest ground and don\'t move until night.',
         style: 'default',
-        narrativeResult: 'You sink into the brush, lowering your body until your belly nearly touches the ground. Every muscle trembles with the effort of stillness. The orange shapes move past, footsteps crunching on dry leaves. They do not see you. This time.',
+        narrativeResult: 'You wade into the alders where the ground is wet and the stems are too close for anything upright to pass. You fold your legs in the cold mud and wait. Shots, far off, all afternoon. Nothing comes near. At dark you rise, stiff and hungry, and pick your way out.',
+        resolutionType: 'concealment',
+        statEffects: [{ stat: StatId.HOM, amount: 4, duration: 2, label: '+HOM' }],
+        available: (ctx) => ctx.animal.flags.has('survived-gun-season'),
+      },
+      {
+        id: 'keep-feeding',
+        label: 'Keep feeding',
+        description: 'The acorns are thick here. Keep your head down and eat.',
+        style: 'danger',
+        narrativeResult: 'You keep your nose in the leaves, cracking acorns, one ear turned toward the boots. They pass along the ridge above you. Your belly is full by the time the sounds fade.',
         resolutionType: 'concealment',
         statEffects: [],
       },

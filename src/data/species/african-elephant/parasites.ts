@@ -10,6 +10,10 @@ export const AFRICAN_ELEPHANT_PARASITES: Record<string, ParasiteDefinition> = {
       'A nematode that colonizes the large intestine of elephants, feeding on gut contents and causing progressive nutritional impairment. Heavy burdens lead to chronic wasting.',
     transmissionMethod: 'Ingesting larvae from contaminated mud or water while digging for water',
     affectedSpecies: ['african-elephant'],
+    // Per month at the critical stage. With the tick, ~10% of elephants die of
+    // disease; the old carry a heavier immune load (config agePhases), so it
+    // takes them more often
+    deathChanceAtCritical: 0.0009,
     // Real: elephants carry roundworms chronically with minimal clinical impact.
     // Parasites rarely kill adult elephants directly.
     stages: [
@@ -73,6 +77,8 @@ export const AFRICAN_ELEPHANT_PARASITES: Record<string, ParasiteDefinition> = {
       'A large, hard-bodied tick that preferentially parasitizes elephants, embedding in thin-skinned areas such as behind the ears, between the legs, and around the anus. Heavy infestations drain blood and suppress immune function.',
     transmissionMethod: 'Contact with tick-infested vegetation or mud at waterholes',
     affectedSpecies: ['african-elephant'],
+    // Per month at the critical stage (see the roundworm)
+    deathChanceAtCritical: 0.0008,
     stages: [
       {
         severity: 'minor',

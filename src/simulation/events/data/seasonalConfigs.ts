@@ -1,5 +1,6 @@
+import type { EmotionalTone } from '../../narrative/types';
 import type { SimulationContext, SimulationChoice } from '../types';
-import type { StatEffect } from '../../../types/events';
+import type { StatEffect, Consequence } from '../../../types/events';
 import { StatId } from '../../../types/stats';
 import { resolveExposure } from '../../interactions/exposure';
 
@@ -38,7 +39,7 @@ export interface SeasonalTriggerConfig {
   /** Stat effects applied when event fires */
   statEffects: StatEffect[] | ((ctx: SimulationContext) => StatEffect[]);
   /** Consequences applied when event fires */
-  consequences: any[] | ((ctx: SimulationContext) => any[]);
+  consequences: Consequence[] | ((ctx: SimulationContext) => Consequence[]);
 
   /** Narrative builder */
   narrative: (ctx: SimulationContext) => {
@@ -46,7 +47,7 @@ export interface SeasonalTriggerConfig {
     actionDetail: string;
     clinicalDetail: string;
     intensity: 'low' | 'medium' | 'high' | 'extreme';
-    emotionalTone: string;
+    emotionalTone: EmotionalTone;
     eventType: string;
   };
 
@@ -79,7 +80,7 @@ export const ANTLER_VELVET_CONFIG: SeasonalTriggerConfig = {
   consequences: (ctx) => {
     const bcs = ctx.animal.physiologyState?.bodyConditionScore ?? 3;
     return [
-      { type: 'set_flag', flag: 'antlers-growing' as any },
+      { type: 'set_flag', flag: 'antlers-growing' as const },
       // Antler growth costs calories -- more for larger racks
       { type: 'add_calories', amount: bcs >= 3 ? -150 : -80, source: 'antler growth' },
     ];
@@ -195,8 +196,8 @@ export const AUTUMN_RUT_CONFIG: SeasonalTriggerConfig = {
   },
 
   weight: {
-    // Guaranteed to fire once per autumn for eligible bucks
-    base: 0.2,
+    // Fires early in autumn for eligible bucks: the rut takes over their October and November
+    base: 0.6,
   },
 
   statEffects: [
@@ -206,8 +207,8 @@ export const AUTUMN_RUT_CONFIG: SeasonalTriggerConfig = {
   ],
 
   consequences: [
-    { type: 'set_flag', flag: 'rut-active' as any },
-    { type: 'remove_flag', flag: 'antlers-growing' as any },
+    { type: 'set_flag', flag: 'rut-active' as const },
+    { type: 'remove_flag', flag: 'antlers-growing' as const },
     { type: 'modify_weight', amount: -4 },
   ],
 
@@ -236,7 +237,8 @@ export const WINTER_YARD_CONFIG: SeasonalTriggerConfig = {
 
   plausibility: {
     seasons: ['winter'],
-    excludedFlags: ['wintering-in-yard'],
+    // Asked once a winter: a deer that chose to winter alone isn't asked again each week
+    excludedFlags: ['wintering-in-yard', 'wintering-alone'],
   },
 
   weight: {
@@ -271,14 +273,14 @@ export const WINTER_YARD_CONFIG: SeasonalTriggerConfig = {
     {
       id: 'join-yard',
       label: 'Join the winter yard',
-      description: 'Safety in numbers and shared warmth, but limited food.',
+      description: 'Many eyes and packed trails against wolves. The browse will be stripped bare.',
       style: 'default' as const,
       narrativeResult: 'You push through the last deep snow onto a packed trail. A doe lifts her head, watches you, then goes back to stripping bark. You are one more body in the shelter, one more mouth on the browse.',
       modifyOutcome(base) {
         return {
           ...base,
           consequences: [
-            { type: 'set_flag' as const, flag: 'wintering-in-yard' as any },
+            { type: 'set_flag' as const, flag: 'wintering-in-yard' as const },
           ],
         };
       },
@@ -286,7 +288,7 @@ export const WINTER_YARD_CONFIG: SeasonalTriggerConfig = {
     {
       id: 'stay-independent',
       label: 'Stay independent',
-      description: 'More browse, but no shelter and no herd warmth.',
+      description: 'Untouched browse, but deep snow, no shelter, and no one else watching for wolves.',
       style: 'default' as const,
       narrativeResult: 'You turn away from the yard and push back into open forest. The browse here is untouched. Balsam fir boughs heavy with needles, red maple twigs with dried buds. But the wind cuts through you and the snow is unbroken.',
       modifyOutcome(base, innerCtx) {
@@ -304,6 +306,7 @@ export const WINTER_YARD_CONFIG: SeasonalTriggerConfig = {
             { stat: StatId.NOV, amount: 3, duration: 2, label: '+NOV' },
           ],
           consequences: [
+            { type: 'set_flag' as const, flag: 'wintering-alone' as const },
             ...(exposure.caloriesCost > 0 ? [{ type: 'add_calories' as const, amount: -exposure.caloriesCost, source: 'winter exposure' }] : []),
           ],
         };
@@ -334,10 +337,10 @@ export const RUT_ENDS_CONFIG: SeasonalTriggerConfig = {
   ],
 
   consequences: [
-    { type: 'remove_flag', flag: 'rut-active' as any },
-    { type: 'remove_flag', flag: 'fought-rut-rival' as any },
-    { type: 'remove_flag', flag: 'lost-rut-contest' as any },
-    { type: 'remove_flag', flag: 'rut-challenge-won' as any },
+    { type: 'remove_flag', flag: 'rut-active' as const },
+    { type: 'remove_flag', flag: 'fought-rut-rival' as const },
+    { type: 'remove_flag', flag: 'lost-rut-contest' as const },
+    { type: 'remove_flag', flag: 'rut-challenge-won' as const },
   ],
 
   narrative: (ctx) => {

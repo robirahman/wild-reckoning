@@ -13,6 +13,7 @@ import { useAchievementStore } from '../store/achievementStore';
 import { ENCYCLOPEDIA_ENTRIES } from '../data/encyclopedia';
 import { useEncyclopediaStore } from '../store/encyclopediaStore';
 import { useScenarioStore } from '../store/scenarioStore';
+import { recordLifeIfEnded } from '../engine/lifeProgress';
 
 /** Unlock any encyclopedia entries whose conditions are now met */
 function unlockEncyclopediaEntries(): void {
@@ -34,6 +35,8 @@ function unlockEncyclopediaEntries(): void {
 function checkProgress(state: GameState): void {
   checkAchievements(state, 'turn');
   if (state.phase === 'dead') checkAchievements(state, 'death');
+  // A death (or a lineage moving on) completes a life, which can unlock species
+  recordLifeIfEnded(state);
   unlockEncyclopediaEntries();
 }
 
@@ -61,6 +64,8 @@ export function useGameEngine() {
   const startTurn = useCallback(() => {
     if (!beginTurn(useGameStore)) return;
     const state = useGameStore.getState();
+    // The animal can die between turns (starvation, age) before any event
+    recordLifeIfEnded(state);
     if (state.phase === 'dead') {
       checkAchievements(state, 'death');
       return;

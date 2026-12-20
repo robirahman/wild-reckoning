@@ -1,5 +1,6 @@
+import type { EventCategory, Consequence, StatEffect } from '../../../types/events';
+import type { EmotionalTone } from '../../narrative/types';
 import type { SimulationContext, SimulationChoice } from '../types';
-import type { StatEffect } from '../../../types/events';
 import { StatId } from '../../../types/stats';
 import { resolveExposure } from '../../interactions/exposure';
 
@@ -7,7 +8,7 @@ import { resolveExposure } from '../../interactions/exposure';
 
 export interface MigrationTriggerConfig {
   id: string;
-  category: string;
+  category: EventCategory;
   tags: string[];
 
   /** Quick-check: given context, is this trigger plausible? */
@@ -19,10 +20,10 @@ export interface MigrationTriggerConfig {
   /** Build the resolve payload from context */
   buildResolve: (ctx: SimulationContext) => {
     statEffects: StatEffect[];
-    consequences: any[];
+    consequences: Consequence[];
     narrativeText: string;
     /** emotional tone for narrative context */
-    emotionalTone: string;
+    emotionalTone: EmotionalTone;
     /** event type key for narrative context */
     eventType: string;
     /** short action narrative */
@@ -106,7 +107,7 @@ export const WINTER_YARD_SCOUT_CONFIG: MigrationTriggerConfig = {
               { stat: StatId.WIS, amount: 4, label: '+WIS' },
             ],
             consequences: [
-              { type: 'set_flag' as const, flag: 'scouting-winter-yard' as any },
+              { type: 'set_flag' as const, flag: 'scouting-winter-yard' as const },
             ],
           };
         },
@@ -120,8 +121,8 @@ export const WINTER_YARD_SCOUT_CONFIG: MigrationTriggerConfig = {
         modifyOutcome(base, innerCtx) {
           // Exploring unfamiliar territory has risks
           const roadCrossing = innerCtx.rng.chance(0.15);
-          const consequences: any[] = [
-            { type: 'set_flag' as const, flag: 'scouting-winter-yard' as any },
+          const consequences: Consequence[] = [
+            { type: 'set_flag' as const, flag: 'scouting-winter-yard' as const },
           ];
 
           if (roadCrossing) {
@@ -179,12 +180,12 @@ export const TRAVEL_HAZARDS_CONFIG: MigrationTriggerConfig = {
       ],
       consequences: [],
       narrativeText: isNight
-        ? 'The road appears suddenly. You smell asphalt, rubber, exhaust. Headlights sweep through the trees at irregular intervals. The other side is twenty meters away.'
+        ? 'The road appears suddenly. You smell asphalt, rubber, exhaust. Headlights sweep through the trees at irregular intervals. The other side is one open dash away.'
         : 'You smell the cedars from here, past the road. Machines, small and huge. The ground shakes when the big ones pass. The gaps between them are short.',
       emotionalTone: 'fear',
       eventType: 'travel-hazard-road',
       actionNarrative: isNight
-        ? 'The road appears suddenly. Headlights sweep through the trees. The other side is twenty meters away.'
+        ? 'The road appears suddenly. Headlights sweep through the trees. The other side is one open dash away.'
         : 'The road smells of asphalt and exhaust. The gap between vehicles is short.',
       clinicalDetail: `Road crossing hazard during ${ctx.animal.flags.has('scouting-winter-yard') ? 'migration' : 'dispersal'}. ${isNight ? 'Night crossing — headlight disorientation risk.' : 'Daytime — heavy traffic volume.'}`,
       urgency: 'high',
@@ -305,7 +306,7 @@ export const SPRING_RETURN_CONFIG: MigrationTriggerConfig = {
 
   isPlausible(ctx) {
     if (ctx.time.season !== 'spring') return false;
-    if (!ctx.animal.flags.has('wintering-in-yard')) return false;
+    if (!ctx.animal.flags.has('wintering-in-yard') && !ctx.animal.flags.has('wintering-alone')) return false;
     return true;
   },
 
@@ -331,10 +332,13 @@ export const SPRING_RETURN_CONFIG: MigrationTriggerConfig = {
         { stat: StatId.WIS, amount: 3, label: '+WIS' },
       ],
       consequences: [
-        { type: 'remove_flag', flag: 'wintering-in-yard' as any },
-        { type: 'remove_flag', flag: 'scouting-winter-yard' as any },
+        { type: 'remove_flag', flag: 'wintering-in-yard' as const },
+        { type: 'remove_flag', flag: 'scouting-winter-yard' as const },
+        { type: 'remove_flag', flag: 'wintering-alone' as const },
       ],
-      narrativeText: `The snow is patchy and grey. The packed trails are turning to slush. From the north, on a warm wind, comes the smell of green. New growth, tender shoots, herbs pushing through thawing soil. One by one, the deer drift away from the yard, following the retreating snow line. ${conditionNarrative}`,
+      narrativeText: ctx.animal.flags.has('wintering-alone')
+        ? `The snow is patchy and grey, slumping off the south slopes. From the north, on a warm wind, comes the smell of green. All winter you were alone in the drifts. Now your trails run wider each day. ${conditionNarrative}`
+        : `The snow is patchy and grey. The packed trails are turning to slush. From the north, on a warm wind, comes the smell of green. New growth, tender shoots, herbs pushing through thawing soil. One by one, the deer drift away from the yard, following the retreating snow line. ${conditionNarrative}`,
       emotionalTone: bcs <= 1 ? 'tension' : 'relief',
       eventType: 'spring-return',
       actionNarrative: `The snow is retreating. Green on the wind from the north. ${conditionNarrative}`,

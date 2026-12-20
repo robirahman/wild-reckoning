@@ -12,6 +12,8 @@ export interface AmbientTextEntry {
   regionIds?: string[];
   /** Restrict to specific weather types */
   weatherTypes?: string[];
+  /** Restrict to one sex, for lines about a body only that sex has (antlers, an udder) */
+  sexes?: ('male' | 'female')[];
   /** Settings this line fits (default: wild only, since most lines describe the outdoors) */
   settings?: Setting[];
   /** Selection weight (default 1) */
@@ -69,7 +71,7 @@ export const AMBIENT_TEXTS: AmbientTextEntry[] = [
   { id: 'clear-1', text: 'Open sky overhead. No cloud cover. You are visible from above.', weatherTypes: ['clear'] },
 
   // ── Deer-specific ──
-  { id: 'deer-spring-1', text: 'The velvet on your growing antlers itches, warm with blood underneath.', speciesIds: ['white-tailed-deer'], seasons: ['spring'] },
+  { id: 'deer-spring-1', text: 'The velvet on your growing antlers itches, warm with blood underneath.', speciesIds: ['white-tailed-deer'], seasons: ['spring'], sexes: ['male'] },
   { id: 'deer-autumn-1', text: 'Buck musk on the wind. Tarsal gland and urine. Antler-clack in the distance.', speciesIds: ['white-tailed-deer'], seasons: ['autumn'] },
   { id: 'deer-winter-1', text: 'Your winter coat holds heat against your body. Snow sits on your back without melting.', speciesIds: ['white-tailed-deer'], seasons: ['winter'] },
 
@@ -115,10 +117,10 @@ export const AMBIENT_TEXTS: AmbientTextEntry[] = [
   { id: 'savanna-summer-1', text: 'Tall mounds of baked earth rising from the ground. Insects moving on the surfaces.', regionIds: ['east-african-savanna'], seasons: ['summer'] },
 
   // ── Marine/Reef regions ──
-  { id: 'reef-1', text: 'Small soft things extending from the hard surfaces, swaying in the current. Food particles drifting past.', regionIds: ['mediterranean-reef', 'hawaiian-reef'] },
+  { id: 'reef-1', text: 'Small soft things extending from the hard surfaces, swaying in the current. Food particles drifting past.', regionIds: ['mediterranean-reef', 'caribbean-sea'] },
 
   // ── Arctic/Polar regions ──
-  { id: 'arctic-1', text: 'White ground meeting white sky. No edge between them. Wind.', regionIds: ['hudson-bay-coast', 'arctic-breeding-colony', 'antarctic-pack-ice-edge'] },
+  { id: 'arctic-1', text: 'White ground meeting white sky. No edge between them. Wind.', regionIds: ['western-hudson-bay', 'arctic-breeding-colony', 'antarctic-pack-ice-edge'], seasons: ['winter', 'spring'] },
 
   // ── General (no conditions — fill gaps) ──
   { id: 'general-1', text: 'A sound you do not recognize, distant. Then gone.', weight: 0.5 },

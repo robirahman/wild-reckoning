@@ -7,7 +7,7 @@
 import './node-polyfills';
 
 import { GameAPI } from '../src/api/GameAPI';
-import type { GameSnapshot, EventSummary, TurnResultSummary } from '../src/api/GameAPI';
+import type { TurnResultSummary } from '../src/api/GameAPI';
 
 interface PlaythroughResult {
   seed: number;
@@ -81,7 +81,6 @@ function runPlaythrough(seed: number, sex: 'male' | 'female'): PlaythroughResult
   let zeroEnergyTurns = 0;
   let unableToMoveTurns = 0;
   const templateBugSet = new Set<string>();
-  const seenNodes = new Set<string>();
 
   for (let i = 0; i < MAX_TURNS; i++) {
     if (!game.isAlive) break;
@@ -89,7 +88,7 @@ function runPlaythrough(seed: number, sex: 'male' | 'female'): PlaythroughResult
     let turnInfo;
     try {
       turnInfo = game.generateTurn();
-    } catch (e) {
+    } catch (_e) {
       break;
     }
 
@@ -120,16 +119,16 @@ function runPlaythrough(seed: number, sex: 'male' | 'female'): PlaythroughResult
       }
     }
     for (const { eventId, choiceId } of choices) {
-      try { game.makeChoice(eventId, choiceId); } catch (_) {}
+      try { game.makeChoice(eventId, choiceId); } catch { /* the choice may no longer be available */ }
     }
 
     // Auto-choose any remaining
-    try { game.autoChoose(); } catch (_) {}
+    try { game.autoChoose(); } catch { /* nothing left to choose */ }
 
     let turnResult: TurnResultSummary;
     try {
       turnResult = game.endTurn();
-    } catch (e) {
+    } catch (_e) {
       // If pending choices remain, auto-choose and retry
       try {
         game.autoChoose();
@@ -154,7 +153,7 @@ function runPlaythrough(seed: number, sex: 'male' | 'female'): PlaythroughResult
       }
     }
 
-    try { game.rawState.dismissResults(); } catch (_) {}
+    try { game.rawState.dismissResults(); } catch { /* no results showing */ }
 
     // Check for offspring in turn results
     for (const outcome of turnResult.eventOutcomes) {
@@ -210,7 +209,7 @@ function runPlaythrough(seed: number, sex: 'male' | 'female'): PlaythroughResult
     if (offspringTimeline.length > result.offspringCount) {
       result.offspringCount = offspringTimeline.length;
     }
-  } catch (_) {}
+  } catch { /* best effort: stats only */ }
 
   // Get final snapshot for explored nodes
   try {
@@ -219,8 +218,8 @@ function runPlaythrough(seed: number, sex: 'male' | 'female'): PlaythroughResult
       const visited = raw.map.nodes.filter((n: any) => n.visited);
       result.nodesExplored = visited.length;
     }
-    result.regionsExplored = raw.animal?.lifetimeStats?.regionsVisited ?? 0;
-  } catch (_) {}
+    result.regionsExplored = raw.animal?.lifetimeStats?.regionsVisited?.length ?? 0;
+  } catch { /* best effort: stats only */ }
 
   game.reset();
   return result;
@@ -349,7 +348,6 @@ console.log('\n--- STARTING CONDITIONS ---');
 const startFlags = results[0]?.startingFlags ?? [];
 console.log(`  Starting energy: ${results[0]?.startingEnergy ?? 'N/A'}`);
 console.log(`  Starting flags: ${startFlags.length > 0 ? startFlags.join(', ') : '(none)'}`);
-const startingWeight = results.map(r => r.minWeight === r.peakWeight ? r.finalWeight : r.peakWeight);
 console.log(`  Starting weight range: ${Math.min(...results.map(r => r.finalWeight)).toFixed(1)} - ${Math.max(...results.map(r => r.peakWeight)).toFixed(1)}`);
 
 // 10. MALE vs FEMALE comparison

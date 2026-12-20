@@ -4,7 +4,7 @@ export const HONEYBEE_WORKER_BACKSTORIES: Backstory[] = [
   {
     type: 'spring-brood',
     label: 'Spring Brood',
-    description: 'You emerged from your cell in April, when the colony is expanding rapidly. The queen is laying 2,000 eggs a day and every worker is needed. Nectar is flowing, pollen is abundant, and the hive hums with optimism. You are one of thousands born this week.',
+    description: 'You chewed out of your cell into a colony that is growing fast. The queen lays and lays, and every worker is needed. Nectar is flowing, pollen is everywhere, and the comb hums. Thousands of your sisters came out in the same few days you did.',
     monthsSinceEvent: 0,
     statAdjustments: [
       { stat: 'HEA', amount: 5 },
@@ -14,7 +14,7 @@ export const HONEYBEE_WORKER_BACKSTORIES: Backstory[] = [
   {
     type: 'summer-brood',
     label: 'Summer Brood',
-    description: 'You emerged in the peak of summer when the colony is at maximum strength, 60,000 workers. But summer broods live hard and die fast. The foragers before you wore their wings to translucent stubs in three weeks. The flowers are abundant but so are the pesticides, the predators, and the heat.',
+    description: 'You came out at the height of the warm season, into a colony packed with bodies. Bees born now work hard and die fast: the foragers before you wore their wings to ragged stubs. Flowers are everywhere, and so are the poisons, the predators and the heat.',
     monthsSinceEvent: 0,
     statAdjustments: [
       { stat: 'HOM', amount: 8 },
@@ -25,7 +25,7 @@ export const HONEYBEE_WORKER_BACKSTORIES: Backstory[] = [
   {
     type: 'winter-brood',
     label: 'Winter Brood',
-    description: 'You are a winter bee, born in October when the colony is preparing for the cold months. Unlike your summer sisters who live six weeks, you may survive five months. Your body is packed with fat reserves and vitellogenin. The colony needs you to form the winter cluster, vibrating your flight muscles to keep the queen warm through the frozen months ahead.',
+    description: 'You came out as the days were cooling. Your body is not like your summer sisters\': it is packed with fat, built to last through the cold instead of burning out. The colony needs you in the winter cluster, shivering your flight muscles to keep the queen warm until the flowers come back.',
     monthsSinceEvent: 0,
     statAdjustments: [
       { stat: 'CLI', amount: 10 },

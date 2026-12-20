@@ -1,6 +1,11 @@
 import type { GameEvent } from '../../../types/events';
 import { StatId } from '../../../types/stats';
 
+// Deadly choices. Each probability is about a healthy adult's odds. The engine
+// adds injuries (+0.015 each) and parasites (+0.01 each), subtracts a little
+// for Health (-0.0001 a point, so a weak wolf runs more risk), and scales the
+// result by Adversity (up to x1.3). A cautious choice listed at 0 still
+// carries a fraction of a percent.
 const wolfEvents: GameEvent[] = [
   // ══════════════════════════════════════════════
   //  HUNTING EVENTS
@@ -8,10 +13,15 @@ const wolfEvents: GameEvent[] = [
 
   {
     id: 'wolf-deer-chase',
+    foodSource: 'White-tailed deer',
     type: 'active',
     category: 'foraging',
     narrativeText:
       'A white-tailed doe bursts from the undergrowth. The scent of autumn fat hits your nose. She is running uphill, hooves tearing at the ground. Your muscles lock.',
+    narrativeVariants: [
+      'The undergrowth explodes and a doe breaks from it, white tail up. Her fat smell floods your nose. She drives uphill, hooves ripping the ground. Every muscle in you locks.',
+      'A doe, flushed from the brush, close enough to smell the fat on her. She is bounding uphill, hooves tearing at the dirt, white tail flashing. Your body goes rigid, ready.',
+    ],
     statEffects: [
       { stat: StatId.HOM, amount: 5, label: '+HOM' },
       { stat: StatId.ADV, amount: 3, label: '+ADV' },
@@ -65,6 +75,7 @@ const wolfEvents: GameEvent[] = [
 
   {
     id: 'wolf-moose-confrontation',
+    foodSource: 'Moose',
     type: 'active',
     category: 'foraging',
     narrativeText:
@@ -87,9 +98,9 @@ const wolfEvents: GameEvent[] = [
         revocable: false,
         style: 'danger',
         deathChance: {
-          probability: 0.10,
+          probability: 0.018,
           cause: 'Front hoof to the skull. Killed instantly.',
-          statModifiers: [{ stat: StatId.HEA, factor: -0.004 }],
+          statModifiers: [{ stat: StatId.HEA, factor: -0.0001 }],
         },
       },
       {
@@ -104,9 +115,9 @@ const wolfEvents: GameEvent[] = [
         revocable: false,
         style: 'default',
         deathChance: {
-          probability: 0.03,
+          probability: 0,
           cause: 'The moose charged without warning. Too close to dodge.',
-          statModifiers: [{ stat: StatId.HEA, factor: -0.003 }],
+          statModifiers: [{ stat: StatId.HEA, factor: -0.0001 }],
         },
       },
       {
@@ -125,13 +136,14 @@ const wolfEvents: GameEvent[] = [
     conditions: [
       { type: 'species', speciesIds: ['gray-wolf'] },
     ],
-    weight: 8,
-    cooldown: 8,
+    weight: 4,
+    cooldown: 12,
     tags: ['foraging', 'hunting', 'danger'],
   },
 
   {
     id: 'wolf-elk-ambush',
+    foodSource: 'Elk',
     type: 'active',
     category: 'foraging',
     narrativeText:
@@ -155,10 +167,15 @@ const wolfEvents: GameEvent[] = [
 
   {
     id: 'wolf-scavenge-kill',
+    foodSource: 'Deer carrion',
     type: 'active',
     category: 'foraging',
     narrativeText:
       'Ravens circling above the pines. Below, a deer carcass half-hidden in the brush. Ribs still red, the meat gone cold. No other predator scent on it yet.',
+    narrativeVariants: [
+      'Ravens wheeling and calling over the pines. Under them, half-hidden in the brush, a deer carcass. The ribs are still red. The meat is cold. Nothing else with teeth has been at it yet.',
+      'Raven noise overhead, and the smell of old blood under it. A deer lies half-hidden in the brush, ribs red and open, meat gone cold. No other hunter\'s scent on it. Not yet.',
+    ],
     statEffects: [
       { stat: StatId.HOM, amount: -4, label: '-HOM' },
       { stat: StatId.ADV, amount: -3, label: '-ADV' },
@@ -179,7 +196,7 @@ const wolfEvents: GameEvent[] = [
     type: 'passive',
     category: 'foraging',
     narrativeText:
-      'The snow crust supports the deer but not you. Every stride punches through, the sharp edges cutting your legs. The deer floats across the surface ahead of you. After two hundred yards your lungs burn. The deer is gone. You stop, panting, legs bleeding. You burned more than you will replace today.',
+      'The snow crust supports the deer but not you. Every stride punches through, the sharp edges cutting your legs. The deer floats across the surface ahead of you. The chase goes on and on, and your lungs burn. The deer is gone. You stop, panting, legs bleeding. You burned more than you will replace today.',
     statEffects: [
       { stat: StatId.HOM, amount: 10, label: '+HOM' },
       { stat: StatId.ADV, amount: 6, label: '+ADV' },
@@ -199,6 +216,7 @@ const wolfEvents: GameEvent[] = [
 
   {
     id: 'wolf-pack-takedown',
+    foodSource: 'White-tailed deer',
     type: 'passive',
     category: 'foraging',
     narrativeText:
@@ -221,6 +239,7 @@ const wolfEvents: GameEvent[] = [
 
   {
     id: 'wolf-surplus-kill',
+    foodSource: 'White-tailed deer',
     type: 'active',
     category: 'foraging',
     narrativeText:
@@ -246,7 +265,7 @@ const wolfEvents: GameEvent[] = [
       {
         id: 'gorge-kill',
         label: 'Gorge on everything you can hold',
-        description: 'A wolf can consume twenty pounds in one sitting',
+        description: 'Eat until your belly drags.',
         statEffects: [
           { stat: StatId.HOM, amount: 5, label: '+HOM' },
         ],
@@ -268,10 +287,15 @@ const wolfEvents: GameEvent[] = [
 
   {
     id: 'wolf-rabbit-hunt',
+    foodSource: 'Snowshoe hare',
     type: 'passive',
     category: 'foraging',
     narrativeText:
-      'A snowshoe hare explodes from under a spruce bough. You lunge and catch it mid-leap. A quick crunch of bone. Barely two pounds. You swallow it in three bites, bones and all, and lick blood from your muzzle.',
+      'A snowshoe hare explodes from under a spruce bough. You lunge and catch it mid-leap. A quick crunch of bone. Not much meat on it. You swallow it in three bites, bones and all, and lick blood from your muzzle.',
+    narrativeVariants: [
+      'A hare bursts from under a spruce bough. You lunge and take it in the air. Bone crunches. There is not much of it. Three bites, bones and all, and you lick the blood from your muzzle.',
+      'Something small and fast breaks from the spruce: a hare. You snap it out of its leap. A crunch, a kick, stillness. You eat it in three bites, fur and bones, and lick your muzzle clean. Not much meat.',
+    ],
     statEffects: [
       { stat: StatId.HOM, amount: -2, label: '-HOM' },
     ],
@@ -316,9 +340,9 @@ const wolfEvents: GameEvent[] = [
         revocable: false,
         style: 'danger',
         deathChance: {
-          probability: 0.04,
+          probability: 0.002,
           cause: 'The alpha\'s jaws closed on your throat.',
-          statModifiers: [{ stat: StatId.HEA, factor: -0.003 }],
+          statModifiers: [{ stat: StatId.HEA, factor: -0.0001 }],
         },
       },
       {
@@ -336,6 +360,9 @@ const wolfEvents: GameEvent[] = [
     ],
     conditions: [
       { type: 'species', speciesIds: ['gray-wolf'] },
+      // Winning sires a litter: only at breeding age, and once per breeding year
+      { type: 'age_range', min: 22 },
+      { type: 'no_flag', flag: 'mated-this-season' },
     ],
     weight: 9,
     cooldown: 10,
@@ -349,7 +376,7 @@ const wolfEvents: GameEvent[] = [
     narrativeText:
       'The beta approaches you stiff-legged, hackles raised from skull to tail, ears pinned forward. He stops three body-lengths away and stands rigid. Every tooth visible. The pack has gone silent.',
     statEffects: [
-      { stat: StatId.ADV, amount: 10, label: '+ADV' },
+      { stat: StatId.ADV, amount: 6, label: '+ADV' },
       { stat: StatId.NOV, amount: 5, label: '+NOV' },
     ],
     choices: [
@@ -369,9 +396,9 @@ const wolfEvents: GameEvent[] = [
         revocable: false,
         style: 'danger',
         deathChance: {
-          probability: 0.02,
+          probability: 0.002,
           cause: 'His jaws found your throat and crushed the trachea.',
-          statModifiers: [{ stat: StatId.HEA, factor: -0.002 }],
+          statModifiers: [{ stat: StatId.HEA, factor: -0.0001 }],
         },
       },
       {
@@ -410,8 +437,8 @@ const wolfEvents: GameEvent[] = [
       { type: 'sex', sex: 'male' },
       { type: 'age_range', min: 24 },
     ],
-    weight: 8,
-    cooldown: 6,
+    weight: 5,
+    cooldown: 10,
     tags: ['social', 'pack', 'hierarchy', 'danger', 'rival'],
     footnote: 'Wolf pack dominance hierarchies are maintained through ritualized challenges: stiff-legged approaches, direct stares, standing over, and pinning. Most challenges are resolved without serious injury, but escalation to biting (especially throat holds) occurs in roughly one in five encounters and can occasionally prove fatal.',
   },
@@ -421,7 +448,11 @@ const wolfEvents: GameEvent[] = [
     type: 'passive',
     category: 'social',
     narrativeText:
-      'The alpha begins. A single low note from his chest rising into the cold air. The others join: the alpha female a third higher, the yearlings adding wavering harmonics. You add your voice. The vibration fills your ribs, your teeth, your bones. The sound carries for miles.',
+      'The alpha begins. A single low note from his chest rising into the cold air. The others join: the breeding female higher, the yearlings adding wavering harmonics. You add your voice. The vibration fills your ribs, your teeth, your bones. The sound rolls out over the trees and keeps going.',
+    narrativeVariants: [
+      'One low note from the alpha\'s chest, rising. The breeding female comes in above it. The yearlings add their wavering voices. Yours rises before you choose it. The sound fills your ribs and teeth and rolls out over the trees.',
+      'The alpha lifts his head and starts low. The others join one by one, the breeding female high, the yearlings wavering between. You throw your voice in with theirs. Your chest hums with it. The sound goes out over the trees and does not come back.',
+    ],
     statEffects: [
       { stat: StatId.WIS, amount: 4, label: '+WIS' },
       { stat: StatId.TRA, amount: -6, label: '-TRA' },
@@ -461,7 +492,7 @@ const wolfEvents: GameEvent[] = [
     type: 'passive',
     category: 'social',
     narrativeText:
-      'The pack moves single file along the territory boundary, each wolf stepping in the tracks ahead. You pause at a scent post, a spruce stump saturated with years of urine marks, and add your own. You mark seven more posts along fifteen miles of boundary.',
+      'The pack moves single file along the territory boundary, each wolf stepping in the tracks ahead. You pause at a scent post, a spruce stump saturated with years of urine marks, and add your own. You mark seven more posts along the boundary before the light goes.',
     statEffects: [
       { stat: StatId.HOM, amount: 4, label: '+HOM' },
       { stat: StatId.WIS, amount: 2, label: '+WIS' },
@@ -503,9 +534,9 @@ const wolfEvents: GameEvent[] = [
         revocable: false,
         style: 'danger',
         deathChance: {
-          probability: 0.02,
+          probability: 0.01,
           cause: 'The stranger was more dangerous than it appeared.',
-          statModifiers: [{ stat: StatId.HEA, factor: -0.002 }],
+          statModifiers: [{ stat: StatId.HEA, factor: -0.0001 }],
         },
       },
       {
@@ -534,6 +565,21 @@ const wolfEvents: GameEvent[] = [
         style: 'default',
       },
     ],
+    subEvents: [
+      {
+        eventId: 'wolf-stranger-mange-sub',
+        chance: 0.02,
+        conditions: [
+          { type: 'no_parasite', parasiteId: 'sarcoptic-mange' },
+        ],
+        narrativeText:
+          'Its bed under the spruce reeks of sour skin and scabs. You nose through it. Days later your ears begin to itch, then your flanks, and the itch does not stop.',
+        statEffects: [],
+        consequences: [
+          { type: 'add_parasite', parasiteId: 'sarcoptic-mange', startStage: 0 },
+        ],
+      },
+    ],
     conditions: [
       { type: 'species', speciesIds: ['gray-wolf'] },
     ],
@@ -548,11 +594,30 @@ const wolfEvents: GameEvent[] = [
     category: 'social',
     narrativeText:
       'The pack converges at dusk. One by one they appear from the timber. Tails wagging, muzzles pushed together, high-pitched whines. You press your face against the alpha\'s neck. Everyone is accounted for.',
+    narrativeVariants: [
+      'Dusk, and the pack comes back together. One shape, then another, out of the timber. Tails sweeping, muzzles pushed into muzzles, thin high whines. You push your face into the alpha\'s neck. Every smell you know is here.',
+      'They come out of the timber one by one as the light goes. Wagging, whining, licking at mouths. You shove in among them and press your face against the alpha\'s neck. All of them, all here.',
+    ],
     statEffects: [
       { stat: StatId.TRA, amount: -8, label: '-TRA' },
       { stat: StatId.ADV, amount: -5, label: '-ADV' },
       { stat: StatId.NOV, amount: -4, label: '-NOV' },
       { stat: StatId.WIS, amount: 2, label: '+WIS' },
+    ],
+    subEvents: [
+      {
+        eventId: 'wolf-pack-mange-sub',
+        chance: 0.006,
+        conditions: [
+          { type: 'no_parasite', parasiteId: 'sarcoptic-mange' },
+        ],
+        narrativeText:
+          'One of them has bare patches at the hips and smells of sour, crusted skin. You sleep pressed together. Soon you are scratching too.',
+        statEffects: [],
+        consequences: [
+          { type: 'add_parasite', parasiteId: 'sarcoptic-mange', startStage: 0 },
+        ],
+      },
     ],
     conditions: [
       { type: 'species', speciesIds: ['gray-wolf'] },
@@ -589,9 +654,9 @@ const wolfEvents: GameEvent[] = [
         revocable: false,
         style: 'danger',
         deathChance: {
-          probability: 0.04,
+          probability: 0,
           cause: 'A single swipe of the bear\'s paw broke your spine.',
-          statModifiers: [{ stat: StatId.HEA, factor: -0.003 }],
+          statModifiers: [{ stat: StatId.HEA, factor: -0.0001 }],
         },
       },
       {
@@ -612,8 +677,8 @@ const wolfEvents: GameEvent[] = [
       { type: 'species', speciesIds: ['gray-wolf'] },
       { type: 'season', seasons: ['spring', 'summer', 'autumn'] },
     ],
-    weight: 8,
-    cooldown: 8,
+    weight: 3,
+    cooldown: 12,
     tags: ['predator', 'danger', 'food'],
   },
 
@@ -651,9 +716,9 @@ const wolfEvents: GameEvent[] = [
         revocable: false,
         style: 'danger',
         deathChance: {
-          probability: 0.08,
+          probability: 0.022,
           cause: 'The trap snapped shut on your leg. The trapper returned at dawn.',
-          statModifiers: [{ stat: StatId.HEA, factor: -0.003 }],
+          statModifiers: [{ stat: StatId.HEA, factor: -0.0001 }],
         },
       },
     ],
@@ -685,6 +750,7 @@ const wolfEvents: GameEvent[] = [
 
   {
     id: 'wolf-livestock-raid',
+    foodSource: 'Cattle',
     type: 'active',
     category: 'predator',
     narrativeText:
@@ -708,9 +774,9 @@ const wolfEvents: GameEvent[] = [
         revocable: false,
         style: 'danger',
         deathChance: {
-          probability: 0.12,
-          cause: 'Tracked by GPS collar data. Shot from a helicopter.',
-          statModifiers: [{ stat: StatId.HEA, factor: -0.002 }],
+          probability: 0.036,
+          cause: 'A thudding roar came in low over the open ground and stayed on you however you ran. A crack from above, and your legs went.',
+          statModifiers: [{ stat: StatId.HEA, factor: -0.0001 }],
         },
       },
       {
@@ -739,7 +805,7 @@ const wolfEvents: GameEvent[] = [
     type: 'active',
     category: 'predator',
     narrativeText:
-      'Six wolves on the ridge at first light. Tight formation. Their scent is wrong: different territory, different prey. Hackles raised. The two packs face each other across the open meadow, thirty yards apart. Every wolf snarling.',
+      'Six wolves on the ridge at first light. Tight formation. Their scent is wrong: different territory, different prey. Hackles raised. The two packs face each other across the open meadow, a short rush apart. Every wolf snarling.',
     statEffects: [
       { stat: StatId.TRA, amount: 12, label: '+TRA' },
       { stat: StatId.ADV, amount: 10, label: '+ADV' },
@@ -759,9 +825,9 @@ const wolfEvents: GameEvent[] = [
         revocable: false,
         style: 'danger',
         deathChance: {
-          probability: 0.08,
+          probability: 0.04,
           cause: 'The rival pack overwhelmed you. Multiple wolves pinned you and the alpha tore your throat.',
-          statModifiers: [{ stat: StatId.HEA, factor: -0.004 }],
+          statModifiers: [{ stat: StatId.HEA, factor: -0.0001 }],
         },
       },
       {
@@ -777,6 +843,13 @@ const wolfEvents: GameEvent[] = [
         ],
         revocable: false,
         style: 'default',
+        // Most wolves killed by other wolves die in clashes like this one,
+        // fighting or not: a pack that wants you dead can run you down
+        deathChance: {
+          probability: 0.009,
+          cause: 'The rival pack ran you down before you reached the trees.',
+          statModifiers: [{ stat: StatId.HEA, factor: -0.0001 }],
+        },
       },
     ],
     conditions: [
@@ -861,7 +934,7 @@ const wolfEvents: GameEvent[] = [
     type: 'passive',
     category: 'seasonal',
     narrativeText:
-      'Three weeks without a kill. Ribs showing through dull coats. You chew on a frozen moose bone, cracking it for the marrow. Snow four feet deep and still falling. The deer have yarded up in dense spruce where you cannot maneuver. Your body is consuming itself.',
+      'Three weeks without a kill. Ribs showing through dull coats. You chew on a frozen moose bone, cracking it for the marrow. Snow up to your chest and still falling. The deer have yarded up in dense spruce where you cannot maneuver. Your body is consuming itself.',
     statEffects: [
       { stat: StatId.HOM, amount: 10, label: '+HOM' },
       { stat: StatId.ADV, amount: 8, label: '+ADV' },
@@ -899,7 +972,7 @@ const wolfEvents: GameEvent[] = [
       {
         id: 'flee-fire-river',
         label: 'Flee toward the river',
-        description: 'Water is the only firebreak. Two miles east.',
+        description: 'Fire does not cross water. The river smell is faint, and far.',
         statEffects: [
           { stat: StatId.HOM, amount: 8, label: '+HOM' },
         ],
@@ -909,9 +982,9 @@ const wolfEvents: GameEvent[] = [
         revocable: false,
         style: 'default',
         deathChance: {
-          probability: 0.03,
+          probability: 0,
           cause: 'The fire crowned and cut off the escape route to the river.',
-          statModifiers: [{ stat: StatId.HEA, factor: -0.002 }],
+          statModifiers: [{ stat: StatId.HEA, factor: -0.0001 }],
         },
       },
       {
@@ -928,9 +1001,9 @@ const wolfEvents: GameEvent[] = [
         revocable: false,
         style: 'danger',
         deathChance: {
-          probability: 0.05,
+          probability: 0.008,
           cause: 'The fire jumped the road. Smoke and heat overwhelmed you.',
-          statModifiers: [{ stat: StatId.HEA, factor: -0.002 }],
+          statModifiers: [{ stat: StatId.HEA, factor: -0.0001 }],
         },
       },
     ],
@@ -938,8 +1011,9 @@ const wolfEvents: GameEvent[] = [
       { type: 'species', speciesIds: ['gray-wolf'] },
       { type: 'season', seasons: ['summer', 'autumn'] },
     ],
-    weight: 4,
-    cooldown: 20,
+    // Crown fires reach a pack's range rarely; at most once a year
+    weight: 2,
+    cooldown: 52,
     tags: ['environmental', 'danger', 'fire'],
   },
 
@@ -948,7 +1022,7 @@ const wolfEvents: GameEvent[] = [
     type: 'passive',
     category: 'environmental',
     narrativeText:
-      'Three feet of fresh powder overnight. Trails gone. Scent posts buried. You push through with your chest, plowing a trench the pack follows in single file. The alpha breaks trail, then rotates to the back when spent. Your paws are balled with ice between the toes. Every step sinks to the belly.',
+      'Fresh powder overnight, chest-deep. Trails gone. Scent posts buried. You push through with your chest, plowing a trench the pack follows in single file. The alpha breaks trail, then rotates to the back when spent. Your paws are balled with ice between the toes. Every step sinks to the belly.',
     statEffects: [
       { stat: StatId.CLI, amount: 8, label: '+CLI' },
       { stat: StatId.HOM, amount: 8, label: '+HOM' },
@@ -971,7 +1045,7 @@ const wolfEvents: GameEvent[] = [
     type: 'active',
     category: 'environmental',
     narrativeText:
-      'The lake stretches ahead. Ice and snow. It would cut three miles off the route to the deer yard. The ice groaned and cracked through the night. Dark pressure cracks radiate from the center. From the shore, there is no way to judge thickness.',
+      'The lake stretches ahead. Ice and snow. Across it is the short way to the deer yard. The ice groaned and cracked through the night. Dark pressure cracks radiate from the center. From the shore, there is no way to judge thickness.',
     statEffects: [
       { stat: StatId.NOV, amount: 5, label: '+NOV' },
       { stat: StatId.ADV, amount: 4, label: '+ADV' },
@@ -988,9 +1062,9 @@ const wolfEvents: GameEvent[] = [
         revocable: false,
         style: 'danger',
         deathChance: {
-          probability: 0.05,
-          cause: 'The ice gave way a hundred yards from shore.',
-          statModifiers: [{ stat: StatId.HEA, factor: -0.003 }],
+          probability: 0,
+          cause: 'The ice gave way far from shore.',
+          statModifiers: [{ stat: StatId.HEA, factor: -0.0001 }],
         },
       },
       {
@@ -1021,7 +1095,7 @@ const wolfEvents: GameEvent[] = [
     type: 'active',
     category: 'environmental',
     narrativeText:
-      'Four lanes of asphalt cut through the forest. The smell is acrid: rubber, exhaust, heated metal. Headlights sweep past. You stand in the ditch at the tree line. The deer are on the far side. A dead wolf lies stiff on the shoulder a quarter mile north.',
+      'Four lanes of asphalt cut through the forest. The smell is acrid: rubber, exhaust, heated metal. Headlights sweep past. You stand in the ditch at the tree line. The deer are on the far side. Further along the edge, a dead wolf lies stiff on the gravel.',
     statEffects: [
       { stat: StatId.TRA, amount: 8, label: '+TRA' },
       { stat: StatId.NOV, amount: 6, label: '+NOV' },
@@ -1038,9 +1112,9 @@ const wolfEvents: GameEvent[] = [
         revocable: false,
         style: 'danger',
         deathChance: {
-          probability: 0.07,
+          probability: 0.011,
           cause: 'A truck crested the hill. You never saw the headlights.',
-          statModifiers: [{ stat: StatId.HEA, factor: -0.003 }],
+          statModifiers: [{ stat: StatId.HEA, factor: -0.0001 }],
         },
       },
       {
@@ -1160,7 +1234,7 @@ const wolfEvents: GameEvent[] = [
       {
         id: 'wolf-accept-mate',
         label: 'Accept the alpha male',
-        description: 'Mate and prepare for spring denning. Gestation is approximately nine weeks.',
+        description: 'Mate. If it takes, the pull to dig a den will come as the snow goes.',
         narrativeResult: 'The pack will now prioritize your protection and nutrition. In two months, the den will be your world.',
         statEffects: [
           { stat: StatId.WIS, amount: 2, label: '+WIS' },
@@ -1194,6 +1268,8 @@ const wolfEvents: GameEvent[] = [
       { type: 'no_flag', flag: 'pregnant' },
       { type: 'no_flag', flag: 'mated-this-season' },
       { type: 'no_flag', flag: 'pups-dependent' },
+      // The breeding female suppresses the females who submitted to her this season
+      { type: 'no_flag', flag: 'nest-quality-poor' },
     ],
     weight: 15,
     cooldown: 12,
@@ -1325,6 +1401,7 @@ const wolfEvents: GameEvent[] = [
 
   {
     id: 'wolf-coordinated-elk-hunt',
+    foodSource: 'Elk',
     type: 'active',
     category: 'foraging',
     narrativeText: 'Elk herd grazing in the valley below. The scent of them fills the air. {{npc.ally.name}} is with you. Together you can drive and ambush.',
@@ -1391,6 +1468,7 @@ const wolfEvents: GameEvent[] = [
   },
   {
     id: 'wolf-coordinated-moose-hunt',
+    foodSource: 'Moose',
     type: 'active',
     category: 'foraging',
     narrativeText: 'A bull moose in a frozen streambed. The smell of it is overwhelming: rut, browse, wet hide. You and {{npc.ally.name}} are starving. A moose can kill a wolf with a single kick. But the reward is weeks of food.',
@@ -1407,9 +1485,9 @@ const wolfEvents: GameEvent[] = [
         revocable: false,
         style: 'danger',
         deathChance: {
-          probability: 0.06,
+          probability: 0.026,
           cause: 'Killed by a moose during a pack hunt',
-          statModifiers: [{ stat: StatId.HEA, factor: -0.0005 }],
+          statModifiers: [{ stat: StatId.HEA, factor: -0.0001 }],
         },
       },
       {
@@ -1445,6 +1523,7 @@ const wolfEvents: GameEvent[] = [
   },
   {
     id: 'wolf-lone-hunt-penalty',
+    foodSource: 'Snowshoe hare',
     type: 'passive',
     category: 'foraging',
     narrativeText: 'Hunting alone. No packmates to drive prey or take turns at the chase. You catch a snowshoe hare. A few mouthfuls for an animal that needs elk.',
@@ -1518,9 +1597,13 @@ const wolfEvents: GameEvent[] = [
     conditions: [
       { type: 'species', speciesIds: ['gray-wolf'] },
       { type: 'has_flag', flag: 'pups-dependent' },
+      // While the pups are still in the den, and only a weakened mother is
+      // challenged for them: takeovers are rare, and most litters never face one
+      { type: 'season', seasons: ['spring'] },
+      { type: 'stat_below', stat: StatId.HEA, threshold: 50 },
     ],
-    weight: 4,
-    cooldown: 12,
+    weight: 2,
+    cooldown: 104,
     tags: ['social', 'confrontation'],
     footnote: 'Infanticide by rival wolves has been documented in wild populations. When pack leadership changes, the new dominant pair may kill the previous alpha\'s offspring, a behavior shared with many social mammals including lions and langur monkeys.',
   },
@@ -1602,7 +1685,7 @@ const wolfEvents: GameEvent[] = [
         revocable: false,
         style: 'danger',
         deathChance: {
-          probability: 0.06,
+          probability: 0.053,
           cause: 'Struck by a vehicle while crossing a highway',
           statModifiers: [{ stat: StatId.WIS, factor: -0.0004 }],
         },

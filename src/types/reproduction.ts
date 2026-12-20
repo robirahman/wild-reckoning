@@ -11,6 +11,8 @@ export interface Offspring {
   matured: boolean;
   ageTurns: number;
   siredByPlayer: boolean;
+  /** Its fate was decided after its parent died (it was already independent). */
+  outlivedParent?: boolean;
 }
 
 export interface PregnancyState {
@@ -30,6 +32,8 @@ export interface IteroparousReproductionState {
 export interface SemelparousReproductionState {
   type: 'semelparous';
   spawned: boolean;
+  /** The turn it spawned, for species that live on for a while after */
+  spawnedOnTurn?: number;
   eggCount: number;
   estimatedSurvivors: number;
   totalFitness: number;

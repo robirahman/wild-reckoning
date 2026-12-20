@@ -310,7 +310,7 @@ const FOREST_FIRE: HazardProfile = {
       {
         id: 'crosswind-flank',
         label: 'Run crosswind to flank the fire',
-        description: `Try to outrun the fire\'s edge.${loco < 60 ? ' Risky with your injuries.' : ''}`,
+        description: `Try to outrun the fire's edge.${loco < 60 ? ' Risky with your injuries.' : ''}`,
         style: (loco < 50 ? 'danger' : 'default') as 'default' | 'danger',
         narrativeResult: 'You turn perpendicular to the advancing wall of flame and run — not away from it, but along its edge, looking for a gap, a break, anywhere the fire has not yet reached—',
         modifyOutcome: (base, innerCtx) => {

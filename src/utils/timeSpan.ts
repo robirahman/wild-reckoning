@@ -17,6 +17,15 @@ export function describeTurnSpan(turns: number, turnUnit: TurnUnit = 'week'): st
  * started life in the game, the time it actually lived ("1 day", "18 hours").
  */
 export function formatAge(ageMonths: number, turnsLived: number, turnUnit: TurnUnit = 'week'): string {
+  if (turnUnit === 'day' && ageMonths < 12) {
+    // Day-turn species age a day at a time; the game's months have 28 days
+    const days = Math.round(ageMonths * 28);
+    if (days < 1) return describeTurnSpan(Math.max(1, turnsLived), turnUnit);
+    const months = Math.floor(days / 28);
+    const rest = days % 28;
+    if (months === 0) return pluralize(rest, 'day');
+    return rest > 0 ? `${pluralize(months, 'month')}, ${pluralize(rest, 'day')}` : pluralize(months, 'month');
+  }
   if (ageMonths >= 12) {
     const years = Math.floor(ageMonths / 12);
     const months = ageMonths % 12;

@@ -36,7 +36,7 @@ export const STORYLINES: StorylineDefinition[] = [
         id: 'drought-2',
         delayMin: 3,
         delayMax: 6,
-        narrativeText: 'Vegetation across {{region.name}} is brown and brittle. Your sides feel hollow, gaps between your ribs when you breathe. Every feeding spot has others already there.',
+        narrativeText: 'Everywhere you walk, the browse is brown and brittle. Your sides feel hollow, gaps between your ribs when you breathe. Every feeding spot has others already there.',
         statEffects: [
           { stat: StatId.HEA, amount: -8, duration: 4, label: '-HEA (drought)' },
         ],
@@ -49,7 +49,7 @@ export const STORYLINES: StorylineDefinition[] = [
         id: 'drought-3',
         delayMin: 4,
         delayMax: 8,
-        narrativeText: 'The smell of rain arrives before the drops. Water falls heavy across {{region.name}}, soaking the cracked ground. Within days, green shoots push through the wet soil.',
+        narrativeText: 'The smell of rain arrives before the drops. Water falls heavy across the ridges, soaking the cracked ground. Within days, green shoots push through the wet soil.',
         statEffects: [
           { stat: StatId.HEA, amount: 10, duration: 4, label: '+HEA (rain relief)' },
           { stat: StatId.TRA, amount: -8, duration: 4, label: '-TRA (relief)' },
@@ -104,7 +104,7 @@ export const STORYLINES: StorylineDefinition[] = [
         id: 'poacher-3',
         delayMin: 3,
         delayMax: 7,
-        narrativeText: 'Different humans move through {{region.name}} now, their crackling devices audible from a distance. The engine sounds and sharp cracks have stopped. Normal sounds return.',
+        narrativeText: 'Different humans move through the trees now. Things on them crackle and hiss, loud from a long way off. The engine sounds and sharp cracks have stopped. Normal sounds return.',
         statEffects: [
           { stat: StatId.TRA, amount: -6, duration: 4, label: '-TRA (safety returns)' },
         ],
@@ -208,7 +208,7 @@ export const STORYLINES: StorylineDefinition[] = [
         id: 'winter-survival-1',
         delayMin: 0,
         delayMax: 0,
-        narrativeText: 'Ice crusts over the snow across {{region.name}}. The food beneath it is unreachable. You scrape at the frozen surface and find nothing.',
+        narrativeText: 'Ice crusts over the snow everywhere you walk. The food beneath it is unreachable. You scrape at the frozen surface and find nothing.',
         statEffects: [
           { stat: StatId.TRA, amount: 8, duration: 4, label: '+TRA (early freeze)' },
           { stat: StatId.CLI, amount: 6, duration: 4, label: '+CLI (bitter cold)' },
@@ -236,7 +236,7 @@ export const STORYLINES: StorylineDefinition[] = [
         id: 'winter-survival-3',
         delayMin: 4,
         delayMax: 8,
-        narrativeText: 'Warm air moves across {{region.name}}. Meltwater runs in channels through the softening ground. Green shoots push through. The {{species.groupNoun}} moves out from the sheltered ground, thin but standing.',
+        narrativeText: 'Warm air moves up the slopes. Meltwater runs in channels through the softening ground. Green shoots push through. The {{species.groupNoun}} moves out from the sheltered ground, thin but standing.',
         statEffects: [
           { stat: StatId.HEA, amount: 12, duration: 4, label: '+HEA (spring recovery)' },
           { stat: StatId.TRA, amount: -10, duration: 4, label: '-TRA (thaw relief)' },
@@ -267,7 +267,7 @@ export const STORYLINES: StorylineDefinition[] = [
         id: 'fire-season-1',
         delayMin: 0,
         delayMax: 0,
-        narrativeText: 'Smoke hangs in the air over {{region.name}}, acrid and thickening. Other animals move past you in the same direction, away from something. The air burns in your nostrils.',
+        narrativeText: 'Smoke hangs in the air over the ridges, acrid and thickening. Other animals move past you in the same direction, away from something. The air burns in your nostrils.',
         statEffects: [
           { stat: StatId.ADV, amount: 10, duration: 3, label: '+ADV (smoke alert)' },
           { stat: StatId.TRA, amount: 8, duration: 3, label: '+TRA (flight instinct)' },
@@ -279,7 +279,7 @@ export const STORYLINES: StorylineDefinition[] = [
         id: 'fire-season-2',
         delayMin: 2,
         delayMax: 4,
-        narrativeText: 'Heat and noise hit at once. The fire is a wall of orange across {{region.name}}. Embers fall from a dark sky. You run through choking smoke, every familiar path blocked or burning.',
+        narrativeText: 'Heat and noise hit at once. The fire is a wall of glare and roaring heat across the slope. Embers fall from a dark sky. You run through choking smoke, every familiar path blocked or burning.',
         statEffects: [
           { stat: StatId.HOM, amount: 12, duration: 4, label: '+HOM (displacement)' },
           { stat: StatId.CLI, amount: 8, duration: 4, label: '+CLI (scorched land)' },
@@ -322,7 +322,7 @@ export const STORYLINES: StorylineDefinition[] = [
         id: 'elephant-drought-1',
         delayMin: 0,
         delayMax: 0,
-        narrativeText: 'The watering holes of {{region.name}} are shrinking, muddy rims cracking in the heat. Dust blows across the dry floodplain. The {{species.groupNoun}} clusters at the diminishing pools, bodies tense.',
+        narrativeText: 'The watering holes are shrinking, muddy rims cracking in the heat. Dust blows across the dry floodplain. The {{species.groupNoun}} clusters at the diminishing pools, bodies tense.',
         statEffects: [
           { stat: StatId.CLI, amount: 8, duration: 4, label: '+CLI (drought heat)' },
           { stat: StatId.HOM, amount: 6, duration: 4, label: '+HOM (water anxiety)' },
@@ -336,7 +336,7 @@ export const STORYLINES: StorylineDefinition[] = [
         id: 'elephant-drought-2',
         delayMin: 3,
         delayMax: 7,
-        narrativeText: 'The oldest female raises her trunk, sampling the dry wind. She turns and walks. The {{species.groupNoun}} follows, moving across parched ground across ground with no scent marks, no familiar smells.',
+        narrativeText: 'The oldest female raises her trunk, sampling the dry wind. She turns and walks. The {{species.groupNoun}} follows her across parched ground with no scent marks, no familiar smells.',
         statEffects: [
           { stat: StatId.HEA, amount: -8, duration: 4, label: '-HEA (exhausting march)' },
           { stat: StatId.HOM, amount: 12, duration: 4, label: '+HOM (far from home)' },
@@ -484,7 +484,7 @@ export const STORYLINES: StorylineDefinition[] = [
         id: 'spawning-grounds-2',
         delayMin: 1,
         delayMax: 3,
-        narrativeText: 'The redd is yours. Your tail sweeps gravel aside, hollowing a depression in the streambed. Eggs release into the cold current. Your muscles barely respond.',
+        narrativeText: 'A hollow in the gravel, cold current pouring through it. You press in beside another, flank to flank, and shudder. The water clouds around you both. Your muscles barely respond.',
         statEffects: [
           { stat: StatId.WIS, amount: 10, duration: 4, label: '+WIS (purpose fulfilled)' },
           { stat: StatId.TRA, amount: -5, duration: 3, label: '-TRA (journey complete)' },

@@ -17,6 +17,9 @@
   --color-bar-positive: #a8d5a2;
   --color-bar-negative: #e8a0a0;
   --color-bar-bg: #eee;
+  /* Gauge fills: at least 3:1 against --color-bar-bg in both themes */
+  --color-gauge-good: #3d7a4a;
+  --color-gauge-bad: #b53d35;
   --color-panel-bg: #fff;
   --color-severity-minor: #6c757d;
   --color-severity-moderate: #e67e22;
@@ -52,6 +55,8 @@
   --color-bar-positive: #4a8a4a;
   --color-bar-negative: #8a4040;
   --color-bar-bg: #2a2a2e;
+  --color-gauge-good: #5cb071;
+  --color-gauge-bad: #e0685d;
   --color-panel-bg: #222226;
   --color-severity-minor: #888;
   --color-severity-moderate: #d4940b;
@@ -88,9 +93,16 @@ h1, h2, h3, h4 {
 button {
   font-family: var(--font-ui);
   cursor: pointer;
+  /* Buttons don't inherit text colour; without this they stay black in dark mode */
+  color: var(--color-text);
 }
 
 img {
   max-width: 100%;
   height: auto;
+}
+
+/* The hidden attribute wins over any display set by a class */
+[hidden] {
+  display: none !important;
 }

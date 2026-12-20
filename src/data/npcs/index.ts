@@ -174,8 +174,8 @@ export const NPC_TEMPLATES: Record<string, NPCTemplate[]> = {
     },
     {
       type: 'predator',
-      speciesLabel: 'bee-eater',
-      namePool: ['Green Flash', 'The Swooper', 'Branch Beater', 'The Quick One'],
+      speciesLabel: 'kingbird',
+      namePool: ['Fence Post', 'The Snapper', 'Dark Back', 'The Quick One'],
     },
     {
       type: 'mate',

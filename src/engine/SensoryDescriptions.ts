@@ -215,8 +215,10 @@ export function describeSurroundings(
   const baseDesc = locationPool[rng.int(0, locationPool.length - 1)];
 
   const parts = [baseDesc];
-  if (wisdom > 25) parts.push(foodCue(currentNode.resources.food));
-  if (wisdom > 35) parts.push(coverCue(currentNode.resources.cover));
+  // Whether there's food here is something any animal can smell and see;
+  // judging cover against what hunts you is learned
+  parts.push(foodCue(currentNode.resources.food));
+  if (wisdom > 15) parts.push(coverCue(currentNode.resources.cover));
 
   // Weather overlay
   if (weather) {
@@ -229,10 +231,16 @@ export function describeSurroundings(
     }
   }
 
-  // Directions
+  // Directions: two neighbouring places of the same kind get different
+  // wording, so the player can tell the options apart
+  const usedLabels = new Set<string>();
   const directions: SensoryDirection[] = adjacentNodes.map(node => {
     const labelPool = DIRECTION_LABELS[node.type] ?? DIRECTION_LABELS.plain;
-    const label = labelPool[rng.int(0, labelPool.length - 1)];
+    const fresh = labelPool.filter((l) => !usedLabels.has(l));
+    const pool = fresh.length > 0 ? fresh : labelPool;
+    let label = pool[rng.int(0, pool.length - 1)];
+    if (usedLabels.has(label)) label = `${label}, another way`;
+    usedLabels.add(label);
 
     const nodeMemory = worldMemory.nodeMemory[node.id];
     const danger = wisdom > 20 ? dangerCue(nodeMemory, wisdom) : undefined;

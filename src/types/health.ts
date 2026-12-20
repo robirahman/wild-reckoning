@@ -25,6 +25,10 @@ export interface ParasiteDefinition {
   affectedSpecies: string[]; // Species IDs that can be infected
   stages: ParasiteStage[];
   image?: string;
+  /** Chance per turn of dying at the final stage, overriding the species'
+   *  diseaseDeathChanceAtCritical. 0 for parasites that wear an animal down
+   *  but don't kill it outright (ticks on deer). */
+  deathChanceAtCritical?: number;
 }
 
 export interface ActiveParasite {

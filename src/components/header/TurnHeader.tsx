@@ -27,9 +27,11 @@ export function TurnHeader({ onToggleHistory }: Props) {
   return (
     <div className={styles.turnHeader}>
       <span className={styles.date}>
-        {(config.turnUnit ?? 'week') === 'month'
-          ? `${time.month}, Year ${time.year}`
-          : `Week ${time.week}, ${time.month}, Year ${time.year}`}
+        <span className={styles.dateText}>
+          {(config.turnUnit ?? 'week') === 'month'
+            ? `${time.month}, Year ${time.year}`
+            : `Week ${time.week}, ${time.month}, Year ${time.year}`}
+        </span>
         {currentPhase && config.phases && config.phases.length > 1 && (
           <span style={{ color: 'var(--color-text-muted)', marginLeft: 8 }}>
             — {currentPhase.label}
@@ -38,7 +40,7 @@ export function TurnHeader({ onToggleHistory }: Props) {
         <WeatherBadge />
       </span>
       {fastForward && (
-        <div role="status" style={{
+        <div role="status" className={styles.note} style={{
           fontFamily: 'var(--font-ui)',
           fontSize: '0.78rem',
           marginTop: 4,
@@ -50,7 +52,7 @@ export function TurnHeader({ onToggleHistory }: Props) {
         </div>
       )}
       {scenario && (
-        <div style={{
+        <div className={styles.note} style={{
           fontFamily: 'var(--font-ui)',
           fontSize: '0.78rem',
           marginTop: 4,
@@ -64,7 +66,7 @@ export function TurnHeader({ onToggleHistory }: Props) {
         </div>
       )}
       {ambientText && (
-        <div style={{
+        <div className={styles.note} style={{
           fontFamily: 'var(--font-narrative)',
           fontSize: '0.82rem',
           fontStyle: 'italic',
@@ -78,19 +80,7 @@ export function TurnHeader({ onToggleHistory }: Props) {
       )}
       <span className={styles.turn}>
         {onToggleHistory && (
-          <button
-            onClick={onToggleHistory}
-            style={{
-              background: 'none',
-              border: '1px solid var(--color-border)',
-              borderRadius: 4,
-              padding: '2px 8px',
-              cursor: 'pointer',
-              fontFamily: 'var(--font-ui)',
-              fontSize: '0.75rem',
-              marginRight: 10,
-            }}
-          >
+          <button type="button" onClick={onToggleHistory} className={`${styles.headerButton} ${styles.historyButton}`}>
             History
           </button>
         )}

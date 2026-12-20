@@ -263,7 +263,7 @@ export const REGION_DEFINITIONS: Record<string, RegionDefinition> = {
       { id: 'alfalfa', name: 'Alfalfa', availableSeasons: ['spring', 'summer'], nutritiveValue: 75, abundanceByMonth: [0, 0, 0.1, 0.4, 0.8, 1.0, 1.0, 0.8, 0.5, 0.2, 0, 0] },
     ],
     fauna: ['honeybee', 'bumblebee', 'monarch-butterfly', 'meadowlark', 'grasshopper'],
-    predators: ['bee-eater', 'spider', 'dragonfly', 'robber-fly'],
+    predators: ['kingbird', 'crab-spider', 'dragonfly', 'robber-fly'],
     parasitePrevalence: [
       { parasiteId: 'varroa-mite', baseChance: 0.10, seasonalModifier: { spring: 0.8, summer: 1.5, autumn: 1.3, winter: 0.4 } },
       { parasiteId: 'nosema-ceranae', baseChance: 0.06, seasonalModifier: { spring: 1.3, summer: 0.8, autumn: 0.9, winter: 1.5 } },
@@ -372,7 +372,9 @@ export const REGION_DEFINITIONS: Record<string, RegionDefinition> = {
 
   'farmstead': {
     id: 'farmstead',
-    name: 'The Old Farmstead',
+    // Both farm species are kept indoors in intensive confinement; the climate
+    // is the outdoor weather the buildings sit in
+    name: 'Intensive Livestock Facility',
     climate: {
       temperatureByMonth: [25, 30, 42, 55, 65, 75, 80, 78, 68, 55, 42, 30],
       precipitationByMonth: [1.5, 1.2, 2.5, 3.5, 4.0, 4.2, 3.5, 3.2, 3.0, 2.5, 2.0, 1.5],
@@ -380,15 +382,11 @@ export const REGION_DEFINITIONS: Record<string, RegionDefinition> = {
       lastFrostMonth: 4,
     },
     flora: [
-      { id: 'corn-spillage', name: 'Spilled Corn', availableSeasons: ['autumn', 'winter'], nutritiveValue: 90, abundanceByMonth: [0, 0, 0, 0, 0, 0, 0, 0.2, 0.8, 1.0, 0.8, 0.5] },
-      { id: 'pasture-grass', name: 'Pasture Grass', availableSeasons: ['spring', 'summer', 'autumn'], nutritiveValue: 50, abundanceByMonth: [0, 0, 0.2, 0.6, 0.8, 1.0, 0.9, 0.8, 0.6, 0.3, 0, 0] },
-      { id: 'kitchen-scraps', name: 'Kitchen Scraps', availableSeasons: ['spring', 'summer', 'autumn', 'winter'], nutritiveValue: 70, abundanceByMonth: [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5] },
+      { id: 'formulated-feed', name: 'Formulated Feed', availableSeasons: ['spring', 'summer', 'autumn', 'winter'], nutritiveValue: 90, abundanceByMonth: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1] },
     ],
-    fauna: ['chicken', 'pig', 'barn-cat', 'rat'],
-    predators: ['fox', 'coyote', 'hawk', 'raccoon'],
-    parasitePrevalence: [
-      { parasiteId: 'gi-roundworm', baseChance: 0.05, seasonalModifier: { spring: 1.2, summer: 1.5, autumn: 1.0, winter: 0.5 } },
-    ],
+    fauna: ['chicken', 'pig', 'rat', 'house-fly', 'darkling-beetle'],
+    predators: ['rat'],
+    parasitePrevalence: [],
   },
 };
 
