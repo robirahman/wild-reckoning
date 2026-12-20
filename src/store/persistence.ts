@@ -17,9 +17,27 @@ const STORAGE_KEY = 'wild-reckoning-save';
 /**
  * Bump when the serialized shape changes. Saves without a version are v1,
  * which predate the world fields below; they are backfilled on load.
- * v3: lifetimeStats.foodSources is keyed by food label instead of event id.
+ * v3: lifetimeStats.foodSources is keyed by food label instead of event id,
+ *     and poison dart frog weights are on a scale 100x larger.
  */
 export const SAVE_VERSION = 3;
+
+/**
+ * Species whose weights were put on a new scale. A save older than `version`
+ * holds the old scale, so its weights are multiplied by `factor` on load;
+ * otherwise the animal would sit below the new starvation threshold and die
+ * on its next turn.
+ */
+const WEIGHT_RESCALES: { speciesId: string; version: number; factor: number }[] = [
+  // Frog weights were 100x too small (a 20 mm frog shown as 0.01 g)
+  { speciesId: 'poison-dart-frog', version: 3, factor: 100 },
+];
+
+function weightScaleFor(speciesId: string, version: number): number {
+  return WEIGHT_RESCALES
+    .filter((r) => r.speciesId === speciesId && version < r.version)
+    .reduce((scale, r) => scale * r.factor, 1);
+}
 
 /** Serialized form of SeasonalTotals (Set → array) */
 interface SerializedSeasonalTotals extends Omit<SeasonalTotals, 'nodesVisited'> {
@@ -145,9 +163,12 @@ export function deserializeState(data: SerializedState): Partial<GameState> {
   const rng = createRng(data.seed);
   rng.setState(data.rngState);
   const hydrated = hydrateAnimal(speciesBundle.config, data.animal);
+  const lifetimeStats = migrateLifetimeStats(hydrated.lifetimeStats, data.version ?? 1);
+  const weightScale = weightScaleFor(data.animal.speciesId, data.version ?? 1);
   const animal = {
     ...hydrated,
-    lifetimeStats: migrateLifetimeStats(hydrated.lifetimeStats, data.version ?? 1),
+    weight: hydrated.weight * weightScale,
+    lifetimeStats: { ...lifetimeStats, maxWeight: lifetimeStats.maxWeight * weightScale },
   };
   const isLegacy = (data.version ?? 1) < 2;
   const showingResults = !!(data.showingResults && data.turnResult);

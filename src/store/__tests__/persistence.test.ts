@@ -132,6 +132,31 @@ describe('save / resume round trip', () => {
     expect(() => legacyApi.endTurn()).not.toThrow();
   });
 
+  it('moves frog weights from a pre-v3 save onto the new scale', () => {
+    const store = createGameStore();
+    const api = new GameAPI(store);
+    api.start({ species: 'poison-dart-frog', backstory: 'bromeliad-raised', sex: 'female', seed: 7 });
+    const config = store.getState().speciesBundle.config;
+    const current = serializeState(store.getState());
+    const weight = current.animal.weight;
+
+    // The same frog as an older version saved it: weights 100x smaller
+    const old: SerializedState = JSON.parse(JSON.stringify(current));
+    old.version = 2;
+    old.animal.weight = weight / 100;
+    old.animal.lifetimeStats = { ...old.animal.lifetimeStats, maxWeight: weight / 100 };
+
+    const migrated = createGameStore(deserializeState(old)).getState().animal;
+    expect(migrated.weight).toBeCloseTo(weight, 10);
+    expect(migrated.lifetimeStats.maxWeight).toBeCloseTo(weight, 10);
+    expect(migrated.weight).toBeGreaterThan(config.weight.starvationDeath);
+
+    // A current save, and other species' old saves, keep their weights
+    expect(deserializeState(current).animal!.weight).toBe(weight);
+    const doe = serializeState(startDoe().store.getState());
+    expect(deserializeState({ ...doe, version: 2 }).animal!.weight).toBe(doe.animal.weight);
+  });
+
   it('saves to and loads from localStorage', () => {
     const { store, api } = startDoe();
     playTurns(store, api, 1);
