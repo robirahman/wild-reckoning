@@ -59,7 +59,7 @@ export function ScenarioSelect({ onSelect, onBack }: Props) {
                   </div>
                   {best && (
                     <div className={styles.bestScore}>
-                      Best: {best.turnsCompleted} turns, fitness {best.fitness}
+                      Best: {best.turnsCompleted} turns
                     </div>
                   )}
                 </>

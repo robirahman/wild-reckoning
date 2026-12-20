@@ -135,7 +135,21 @@ describe('life outcome', () => {
     const deer = start('white-tailed-deer', 'wild-born').getState();
     const youngDeath = getLifeOutcome({ age: 3 }, deer.reproduction, deer.speciesBundle.config);
     expect(youngDeath.grade).toBeNull();
-    expect(youngDeath.note).toMatch(/old enough to breed/);
+    expect(youngDeath.note).toMatch(/too short/);
+  });
+
+  it('never tells the player the score is about reproduction', () => {
+    const chicken = getSpeciesBundle('chicken').config;
+    const chick = start('chicken', 'layer', 'male').getState();
+    const deer = start('white-tailed-deer', 'wild-born').getState();
+    const notes = [
+      getLifeOutcome(chick.animal, chick.reproduction, chicken).note,
+      getLifeOutcome({ age: 3 }, deer.reproduction, deer.speciesBundle.config).note,
+    ];
+    for (const note of notes) {
+      expect(note).toBeTruthy();
+      expect(note).not.toMatch(/breed|young|offspring|reproduc|mate|mating|fitness|fawn|calf|litter|spawn|egg/i);
+    }
   });
 
   it('grades a breeding-age animal by offspring raised', () => {

@@ -3,6 +3,7 @@ import { useGameStore } from '../store/gameStore';
 import type { TurnRecord } from '../store/slices/types';
 import { pluralize } from '../utils/pluralize';
 import { describeTurnSpan, formatAge } from '../utils/timeSpan';
+import { getLifeOutcome } from '../engine/LifeOutcome';
 import type { SpeciesConfig } from '../types/speciesConfig';
 import styles from '../styles/runsummary.module.css';
 
@@ -169,13 +170,14 @@ function generateTextSummary(
   turnCount: number,
   turnUnit: SpeciesConfig['turnUnit'],
   causeOfDeath: string | undefined,
-  fitness: number,
+  scoreLetter: string | undefined,
 ): string {
   let text = `WILD RECKONING \u2014 Life of a ${speciesName}\n`;
   text += `${'='.repeat(40)}\n`;
   text += `Sex: ${sex} | Survived: ${describeTurnSpan(turnCount, turnUnit)} (${pluralize(turnCount, 'turn')}) | Age: ${formatAge(age, turnCount, turnUnit)}\n`;
   text += `Cause of death: ${causeOfDeath || 'Unknown'}\n`;
-  text += `Fitness score: ${fitness}\n\n`;
+  if (scoreLetter) text += `Score: ${scoreLetter}\n`;
+  text += `\n`;
   text += `LIFE TIMELINE:\n`;
   text += `${'-'.repeat(40)}\n`;
   for (const entry of entries) {
@@ -195,7 +197,8 @@ export function RunSummary() {
   const sex = useGameStore((s) => s.animal.sex);
   const age = useGameStore((s) => s.animal.age);
   const turnCount = useGameStore((s) => s.time.turn);
-  const fitness = useGameStore((s) => s.reproduction.totalFitness);
+  const reproduction = useGameStore((s) => s.reproduction);
+  const config = useGameStore((s) => s.speciesBundle.config);
 
   const entries = useMemo(
     () => extractTimelineEntries(turnHistory, causeOfDeath),
@@ -207,7 +210,8 @@ export function RunSummary() {
   const sexLabel = sex === 'female' ? 'Female' : 'Male';
 
   function getTextSummary(): string {
-    return generateTextSummary(entries, speciesName, sexLabel, age, turnCount, turnUnit, causeOfDeath, fitness);
+    return generateTextSummary(entries, speciesName, sexLabel, age, turnCount, turnUnit, causeOfDeath,
+      getLifeOutcome({ age }, reproduction, config).grade?.letter);
   }
 
   function handleCopy() {

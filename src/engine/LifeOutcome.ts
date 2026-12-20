@@ -1,7 +1,9 @@
 /**
- * How a life ended, in reproductive terms. The letter grade measures a
- * biological outcome (offspring that reached adulthood), not how well the
- * player played, so it's withheld for animals that never had a chance to breed.
+ * The letter grade shown as the player's score when a life ends. It is
+ * computed from offspring that reached adulthood, but the UI must never say
+ * so: no label, caption or note may tie the score to reproduction. Players
+ * work out what it rewards by trying different behaviors across lives.
+ * It's withheld for animals that died before they could ever breed.
  */
 
 import type { SpeciesConfig } from '../types/speciesConfig';
@@ -57,8 +59,8 @@ export function getLifeOutcome(
     return {
       grade: null,
       note: isCaptive(config)
-        ? 'Your life was decided for you. You never had a chance to grow up or raise young.'
-        : 'You died before you were old enough to breed, so you never had a chance to raise young.',
+        ? 'Your life was decided for you.'
+        : 'Your life was too short to be scored.',
     };
   }
   return { grade: gradeForFitness(reproduction.totalFitness, reproduction.type) };

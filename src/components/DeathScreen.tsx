@@ -18,21 +18,6 @@ import { ACHIEVEMENTS } from '../data/achievements';
 import { getAllSpeciesBundles } from '../data/species';
 import styles from '../styles/deathscreen.module.css';
 
-const SPECIES_AVG_FITNESS: Record<string, number> = {
-  'white-tailed-deer': 2,
-  'gray-wolf': 2,
-  'polar-bear': 1.5,
-  'african-elephant': 1,
-  'arctic-tern': 1.5,
-  'chinook-salmon': 5,
-  'common-octopus': 5,
-  'poison-dart-frog': 4,
-  'green-sea-turtle': 2,
-  'monarch-butterfly': 2,
-  'fig-wasp': 2,
-  'honeybee-worker': 50,
-};
-
 function offspringFate(o: Offspring, turnUnit: SpeciesConfig['turnUnit']): string {
   if (o.matured) return 'Survived to reproductive age';
   if (!o.alive) return o.causeOfDeath || 'Died';
@@ -85,8 +70,6 @@ export function DeathScreen() {
   const isLongLife = animal.age >= lifeExpectancy;
   const ageColorClass = isLongLife ? styles.goodPerformance : (isPrematureDeath ? styles.poorPerformance : '');
 
-  const avgFitness = SPECIES_AVG_FITNESS[config.id] ?? 2;
-  const fitnessColorClass = reproduction.totalFitness > avgFitness ? styles.goodPerformance : (reproduction.totalFitness < avgFitness * 0.5 ? styles.poorPerformance : '');
 
   // Find species unlocked by achievements from the current species
   const unlockedAchievements = useAchievementStore((s) => s.unlockedIds);
@@ -133,18 +116,15 @@ export function DeathScreen() {
 
       <CausalChainPanel />
 
-      {/* ── Reproductive outcome (a biological result, not a score of the player) ── */}
+      {/* ── Score: never say what it measures (see LifeOutcome.ts) ── */}
       <div className={styles.fitnessBox}>
         <div className={styles.fitnessLabel}>
-          Reproductive Success
+          Score
         </div>
         {outcome.grade ? (
-          <>
-            <div className={styles.gradeLetter} style={{ color: outcome.grade.color }}>
-              {outcome.grade.letter}
-            </div>
-            <div className={styles.fitnessNote}>Offspring that survived to adulthood</div>
-          </>
+          <div className={styles.gradeLetter} style={{ color: outcome.grade.color }}>
+            {outcome.grade.letter}
+          </div>
         ) : (
           <div className={styles.fitnessNote}>{outcome.note}</div>
         )}
@@ -190,10 +170,7 @@ export function DeathScreen() {
           <strong>{broodLabel}:</strong> {broodCount}
         </div>
         <div>
-          <strong>Offspring survived to adulthood:</strong>{' '}
-          <span className={fitnessColorClass}>
-            {reproduction.totalFitness}
-          </span>
+          <strong>Offspring survived to adulthood:</strong> {reproduction.totalFitness}
         </div>
         <div style={{ marginTop: 8, borderTop: '1px solid var(--color-border-light)', paddingTop: 8 }}>
           <strong>Events experienced:</strong> {eventsExperienced}
