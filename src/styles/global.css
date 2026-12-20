@@ -1,4 +1,7 @@
 :root {
+  /* Native controls (button text, disabled text, scrollbars, inputs) follow the theme */
+  color-scheme: light;
+
   /* Colors */
   --color-bg: #fafaf8;
   --color-text: #1a1a1a;
@@ -34,6 +37,7 @@
 }
 
 [data-theme="dark"] {
+  color-scheme: dark;
   --color-bg: #1a1a1e;
   --color-text: #d8d8d8;
   --color-text-muted: #999;
