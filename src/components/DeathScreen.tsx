@@ -4,6 +4,7 @@ import { AchievementList } from './achievements/AchievementList';
 import { RunSummary } from './RunSummary';
 import { DebriefingPanel } from './DebriefingPanel';
 import { CausalChainPanel } from './CausalChainPanel';
+import { DeathEpigraph } from './DeathEpigraph';
 import { formatWeight } from '../utils/formatWeight';
 import { pluralize } from '../utils/pluralize';
 import { describeTurnSpan, formatAge } from '../utils/timeSpan';
@@ -317,6 +318,8 @@ export function DeathScreen() {
       <RunSummary />
 
       <AchievementList />
+
+      <DeathEpigraph />
 
       <button
         onClick={() => {

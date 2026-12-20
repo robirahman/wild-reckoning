@@ -241,6 +241,39 @@
   font-weight: 600;
 }
 
+/* ── Closing Epigraph ── */
+
+.epigraph {
+  margin: 40px auto 32px;
+  padding-top: 32px;
+  border-top: 1px solid var(--color-border-light);
+  max-width: 52ch;
+}
+
+.epigraphVerse {
+  margin: 0;
+  font-family: var(--font-narrative);
+  font-style: italic;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--color-text-muted);
+}
+
+.epigraphVerse p {
+  margin: 0;
+}
+
+.epigraphCredit {
+  margin-top: 16px;
+  font-family: var(--font-ui);
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+}
+
+.epigraphCredit a {
+  color: inherit;
+}
+
 /* ── Start Over Button ── */
 
 .startOverButton {
