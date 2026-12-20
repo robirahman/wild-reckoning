@@ -11,9 +11,10 @@ export function HealthComplications() {
   return (
     <section className={styles.healthSection}>
       <h3 className={styles.sectionTitle}>Health Complications</h3>
-      {injuries.map((injury) => (
+      {injuries.map((injury, i) => (
         <InjuryCard
-          key={`${injury.definitionId}-${injury.bodyPartDetail}`}
+          // The same injury can land on the same body part twice
+          key={`${injury.definitionId}-${injury.bodyPartDetail}-${injury.acquiredOnTurn}-${i}`}
           injuryId={injury.definitionId}
           name={definitions[injury.definitionId]?.name
             ?? injury.definitionId.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase())}
