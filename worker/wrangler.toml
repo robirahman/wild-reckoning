@@ -2,6 +2,10 @@ name = "wild-reckoning-api"
 main = "src/index.ts"
 compatibility_date = "2025-01-01"
 
+# Game sessions. No `id` on purpose: the first `wrangler deploy` creates a KV
+# namespace ("wild-reckoning-api-game-state") and binds it, and later deploys
+# keep the namespace already bound to the Worker. The deploy token needs the
+# "Workers KV Storage: Edit" permission for that first deploy.
+# To pin an existing namespace instead, add its ID here: id = "<namespace id>"
 [[kv_namespaces]]
 binding = "GAME_STATE"
-id = "PLACEHOLDER_NAMESPACE_ID"
